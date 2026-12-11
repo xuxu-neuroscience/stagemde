@@ -71,7 +71,7 @@ CIL	D07
 | `paper_*.md` | manuscript source, one file per section |
 | `manuscript_genome_biology.md` | the assembled submission |
 | `portal/index.html` | self-contained, offline portal; no external requests |
-| `additional_file_1.xlsx` | Supplementary Tables S1–S9 |
+| `additional_file_1.xlsx` | Supplementary Tables S1–S26 (each an exact copy of a source table) |
 
 ## Reproduce every check
 
@@ -88,13 +88,16 @@ python scripts/p29_section_number_audit.py   # every number in the text traced t
 python scripts/p9_skeleton_claims_check.py   # 168 assertions over the headline numbers
 python scripts/p45_manuscript_check.py       # journal format, citations, figure legends
 python scripts/p50_count_probe.py            # the word count must be single-valued
+python scripts/p46_additional_file.py        # build Additional file 1
+python scripts/p51_supplementary_check.py    # every sheet is an exact copy of its source
 python scripts/p27_check_portal.py           # portal contents
 python -m pytest -q
 ```
 
 The audits are the point. `p29` builds a per-section pool of the tables a section cites and
 fails on any number it cannot trace; `p9` re-derives each headline number from its source
-table and compares, so a stale sentence fails the build rather than the review.
+table and compares, so a stale sentence fails the build rather than the review; `p51`
+compares every supplementary sheet cell by cell against the table it claims to copy.
 
 ## Data
 
@@ -118,10 +121,22 @@ Fill them, then:
 
 ```bash
 python scripts/p49_apply_metadata.py     # validates, renders the title page and Declarations,
-                                         # writes CITATION.cff and submission_title_page.txt
+                                         # writes CITATION.cff, .zenodo.json and the title page
 python scripts/p44_build_manuscript.py   # rebuild
 python scripts/p45_manuscript_check.py --submission-ready
 ```
+
+Then build the deposit:
+
+```bash
+python scripts/p52_zenodo_package.py     # dist/stagemde_v<version>_zenodo.zip + .sha256
+```
+
+The archive is the git-tracked tree, so `.gitignore` decides what can enter it and the 315 MB
+of downloaded GEO archives cannot drift in. It is written with a fixed timestamp and a sorted
+file list, so two runs on the same tree produce identical bytes, and it carries a MANIFEST.txt
+with a SHA256 per file. `CITATION.cff` and `.zenodo.json` are generated from the same three
+tables as the manuscript, so the deposit cannot name a different author list than the paper.
 
 `p49` refuses to write anything while a required field is empty, and
 `scripts/p49_selftest.py` exercises the whole path with dummy authors and restores the files

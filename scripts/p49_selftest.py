@@ -24,7 +24,8 @@ TOUCHED = [
     os.path.join(ROOT, "paper_front_matter.md"),
     os.path.join(ROOT, "cover_letter.md"),
 ]
-GENERATED = [os.path.join(ROOT, "CITATION.cff"), os.path.join(ROOT, "submission_title_page.txt")]
+GENERATED = [os.path.join(ROOT, "CITATION.cff"), os.path.join(ROOT, "submission_title_page.txt"),
+             os.path.join(ROOT, ".zenodo.json")]
 MS = os.path.join(ROOT, "manuscript_genome_biology.md")
 
 INFO_DUMMY = """key\tvalue\tnote
@@ -60,6 +61,13 @@ def main():
     tmp = tempfile.mkdtemp(prefix="p49_selftest_")
     for f in TOUCHED:
         shutil.copy2(f, os.path.join(tmp, os.path.basename(f)))
+    # Generated files may already hold real submission metadata; deleting them after the test
+    # would destroy work, so back up whatever exists and restore it, and only delete the ones
+    # this test itself created.
+    had_generated = {f: os.path.exists(f) for f in GENERATED}
+    for f in GENERATED:
+        if had_generated[f]:
+            shutil.copy2(f, os.path.join(tmp, "gen_" + os.path.basename(f)))
     try:
         open(TOUCHED[0], "w", encoding="utf-8", newline="\n").write(INFO_DUMMY)
         open(TOUCHED[1], "w", encoding="utf-8", newline="\n").write(AUTH_DUMMY)
@@ -95,12 +103,16 @@ def main():
 
         cff = open(GENERATED[0], encoding="utf-8").read() if os.path.exists(GENERATED[0]) else ""
         tp = open(GENERATED[1], encoding="utf-8").read() if os.path.exists(GENERATED[1]) else ""
+        zj = open(GENERATED[2], encoding="utf-8").read() if os.path.exists(GENERATED[2]) else ""
         extra = {
             "CITATION.cff has both authors": "Lovelace" in cff and "Hopper" in cff,
             "CITATION.cff carries ORCID": "0000-0002-1825-0097" in cff,
             "CITATION.cff carries repository": "zenodo.0000000" in cff,
             "title page has word counts": "words (limit 250)" in tp,
             "title page lists affiliation": "Example University" in tp,
+            "zenodo json is valid": bool(zj) and __import__("json").loads(zj)["upload_type"] == "software",
+            "zenodo creators match": "Lovelace" in zj and "Hopper" in zj,
+            "zenodo carries ORCID": "0000-0002-1825-0097" in zj,
         }
         bad += [k for k, v in extra.items() if not v]
         for k, v in extra.items():
@@ -113,7 +125,10 @@ def main():
         for f in TOUCHED:
             shutil.copy2(os.path.join(tmp, os.path.basename(f)), f)
         for f in GENERATED:
-            if os.path.exists(f):
+            backup = os.path.join(tmp, "gen_" + os.path.basename(f))
+            if had_generated[f] and os.path.exists(backup):
+                shutil.copy2(backup, f)
+            elif os.path.exists(f):
                 os.remove(f)
         shutil.rmtree(tmp, ignore_errors=True)
         run("p44_build_manuscript.py")

@@ -984,8 +984,14 @@ optimistic (lower-bound) floors.
 
 ## Additional file 1
 
-**Additional file 1: Supplementary Tables S1–S9.** S1 variance decomposition; S2
+**Additional file 1: Supplementary Tables S1–S26.** S1 variance decomposition; S2
 oligodendrocyte substate statistics; S3 six-state scores; S4 marker-heatmap values; S5
 snATAC barcode-to-sample mapping; S6 design table; S7 census classification; S8
-within-cohort transfer; S9 cross-cohort transfer. Each sheet is an unmodified copy of the
-source table, with the file name recorded in the README sheet.
+within-cohort transfer; S9 cross-cohort transfer. S10–S26 are the per-claim tables behind
+the remaining numbers: the 500-permutation null, the two per-bank decompositions, the two
+MDE predictions, the positive-control composition contrast, OPC weighting, per-donor
+composition, the audit of the ten series without a processed matrix, the within- and
+cross-cohort confusion matrices, leave-one-bank-out transfer, the conformal alpha sweep,
+the 92-sample design table, the stage-by-bank collinearity, the field-by-field value scan,
+the lesion-only confusion matrix and the snATAC power result. Each sheet is an unmodified
+copy of the source table, with the file name recorded in the README sheet.

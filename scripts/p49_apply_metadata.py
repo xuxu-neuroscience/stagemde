@@ -26,6 +26,7 @@ AUTH = os.path.join(DATA, "submission_authors.tsv")
 AFFIL = os.path.join(DATA, "submission_affiliations.tsv")
 FRONT = os.path.join(ROOT, "paper_front_matter.md")
 CFF = os.path.join(ROOT, "CITATION.cff")
+ZENODO = os.path.join(ROOT, ".zenodo.json")
 TITLE_PAGE = os.path.join(ROOT, "submission_title_page.txt")
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$")
@@ -221,6 +222,57 @@ def build_cff(info, auth):
     return "\n".join(out) + "\n"
 
 
+def build_zenodo_json(info, auth):
+    """Zenodo deposition metadata, generated from the same record as the manuscript.
+
+    Hand-editing this file is how a DOI ends up attached to a different author list than the
+    paper; generating it keeps one source of truth.
+    """
+    import json
+
+    def split_name(nm):
+        if "," in nm:
+            fam, giv = [x.strip() for x in nm.split(",", 1)]
+            return fam, giv
+        parts = nm.split()
+        return (parts[-1], " ".join(parts[:-1])) if len(parts) > 1 else (nm, "")
+
+    creators = []
+    for _, a in auth.iterrows():
+        fam, giv = split_name(str(a["name"]).strip())
+        c = {"name": ("%s, %s" % (fam, giv)).strip(", ")}
+        idx = str(a["affiliation_numbers"]).split(",")[0].strip()
+        m = read_tsv(AFFIL)[[str(x).strip() == idx for x in read_tsv(AFFIL)["number"]]]
+        if len(m):
+            c["affiliation"] = str(m.iloc[0]["affiliation"]).strip()
+        if str(a["orcid"]).strip():
+            c["orcid"] = str(a["orcid"]).strip()
+        creators.append(c)
+
+    doc = {
+        "title": info["title"],
+        "upload_type": "software",
+        "access_right": "open",
+        "license": info.get("license", "MIT"),
+        "version": info.get("package_version", ""),
+        "creators": creators,
+        "description": (
+            "<p>Code, design tables and manuscript source for a measurement audit of the "
+            "multiple sclerosis lesion-stage axis. The package computes the minimum detectable "
+            "lesion-stage effect for a donor-blocked design from two columns of labels, and "
+            "performs conformal stage transfer with an explicit abstention rate. It ships the "
+            "twelve design tables it reproduces, the expected-values table used to check them, "
+            "and a self-test that regenerates the published table offline.</p>"
+        ),
+        "keywords": ["multiple sclerosis", "lesion staging", "detection floor",
+                     "power analysis", "conformal prediction", "single-nucleus RNA sequencing",
+                     "data reuse"],
+        "related_identifiers": [{"identifier": info["repository_url"],
+                                 "relation": "isIdenticalTo", "scheme": "url"}],
+    }
+    return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+
+
 def build_title_page(info, auth, n_abs, n_body):
     lines = [info["title"], "", "Running title: " + info["running_title"], "", "Authors"]
     for _, a in auth.iterrows():
@@ -300,6 +352,7 @@ def main():
         n_body = word_count(_re.sub(r"^#+.*$", "", body, flags=_re.M))
 
     open(CFF, "w", encoding="utf-8", newline="\n").write(build_cff(info, auth))
+    open(ZENODO, "w", encoding="utf-8", newline="\n").write(build_zenodo_json(info, auth))
     open(TITLE_PAGE, "w", encoding="utf-8", newline="\n").write(build_title_page(info, auth, n_abs, n_body))
 
     # Sign the cover letter from the same record, so the letter cannot name a different person
@@ -316,6 +369,7 @@ def main():
             print("signed", cl)
     print("\nwrote", FRONT)
     print("wrote", CFF)
+    print("wrote", ZENODO)
     print("wrote", TITLE_PAGE)
     print("\nnow rebuild the manuscript:  python scripts/p44_build_manuscript.py")
     return 0
