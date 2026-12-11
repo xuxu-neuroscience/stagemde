@@ -1,0 +1,83 @@
+﻿{
+  "query": "multiple sclerosis single-nucleus atlas",
+  "mode": "all",
+  "synonym_source": "core.SYNONYMS + 内置增强表",
+  "fts_query": "(\"multiple\"*) AND (\"sclerosis\"*) AND (\"single-nucleus\"*) AND (\"atlas\"*)",
+  "expanded": [],
+  "unmapped_chinese_terms": [],
+  "filters": {
+    "year": null,
+    "journal": null,
+    "author": null,
+    "status": null
+  },
+  "total_docs": 23,
+  "returned": 5,
+  "results": [
+    {
+      "doc_id": "7a3e3df4031eea93d103f7217574ac474191af36a4348230881d6a1018ca60bd",
+      "title": "Conservation and divergence of myelin proteome and oligodendrocyte transcriptome profiles between humans and mice",
+      "year": "2022",
+      "journal": "eLife",
+      "review_status": "未精读",
+      "best_page": 21,
+      "section": "正文或其他",
+      "snippet": " … D, ffrench\u0002Constant C, Williams \nA, Castelo-Branco G\n2019 Altered oligodendrocyte \nheterogeneity in [Multiple] \n[sclerosis]\nhttps://www.ncbi.\nnlm.nih.gov/geo/\nquery/acc.cgi?acc=\nGSE118257\nNCBI Gene … ",
+      "pages_hit": 1,
+      "authors": [],
+      "pdf_path": "D:/研究生/taolab/文献/2012-2026.8/测序/人和小鼠的髓鞘基因比较.pdf"
+    },
+    {
+      "doc_id": "b56774f607d63780c6e2e60d2970e38b53f175c13a8b1135a2208f2fa6553c46",
+      "title": "Single-nucleus atlas of cell-type specific genetic regulation in the human brain",
+      "year": "2026",
+      "journal": "Nat Genet",
+      "review_status": "未精读",
+      "best_page": 2,
+      "section": "正文或其他",
+      "snippet": " … In analysis at the class level, \nwhere there is increased power to detect effects shared across many \nsubclasses, Parkinson’s disease, [multiple] [sclerosis] and amyotrophic \nlateral [sclerosis] show enrichment in … ",
+      "pages_hit": 1,
+      "authors": [],
+      "pdf_path": "D:/研究生/taolab/文献/2026.12/PMID42778721_NatGenet_2026_Zeng.pdf"
+    },
+    {
+      "doc_id": "9c1fa53c644d42391a9fe9a84c3afaed6de33453a03a09476c8166324eaae9df",
+      "title": "A comparative transcriptomic analysis of mouse demyelination models and multiple sclerosis lesions.",
+      "year": "2026",
+      "journal": "Nature communications",
+      "review_status": "未精读",
+      "best_page": 1,
+      "section": "正文或其他",
+      "snippet": "Article https://doi.org/10.1038/s41467-026-72383-y\nA comparative transcriptomic analysis of\nmouse demyelination models and [multiple]\n[sclerosis] lesions\nErin L. Aboelnour 1, Veronica R. Vanoverbeke 1 … ",
+      "pages_hit": 2,
+      "authors": [],
+      "pdf_path": "D:/研究生/taolab/文献/2026.10/PMID42151131_NatCommun_2026_Aboelnour.pdf"
+    },
+    {
+      "doc_id": "ca04079c5417faeab15e0e469b28e53813b4f643022bacad490dc03c32b67188",
+      "title": "Microglia regulation of central nervous system myelin health and regeneration",
+      "year": "2024",
+      "journal": "Nature Reviews Immunology",
+      "review_status": "正文已阅读",
+      "best_page": 13,
+      "section": "正文或其他",
+      "snippet": " … Disease-specific oligodendrocyte lineage cells arise in [multiple] \n[sclerosis]. Nat. Med. 24, 1837–1844 (2018).\n83. Zhou, Y. et al. Human and mouse [single-nucleus] transcriptomics reveal TREM2-dependent \nand … ",
+      "pages_hit": 1,
+      "authors": [],
+      "pdf_path": "D:/研究生/taolab/文献/2012-2026.8/OL综述对应文章/发育机制/s41577-023-00907-4.pdf"
+    },
+    {
+      "doc_id": "9cbebc7c549c556c48699d224fd2a51d3f050dc5870d56aa2d3c7fb1c0f0646d",
+      "title": "2022-Oligodendrocyte lineage cells Advances in development, disease, and heterogeneity",
+      "year": "",
+      "journal": "",
+      "review_status": "未精读",
+      "best_page": 11,
+      "section": "正文或其他",
+      "snippet": " … Altered human oligodendrocyte heteroge\u0002neity in [multiple] [sclerosis]. Nature, 566(7745), 543–547.\nKarussis, D. (2014). The diagnosis of [multiple] [sclerosis] and the vari\u0002ous related demyelinating syndromes: A critical … ",
+      "pages_hit": 1,
+      "authors": [],
+      "pdf_path": "D:/研究生/taolab/文献/毕业文献_2026补充/myelin development and function/异质性/2022-Oligodendrocyte lineage cells Advances in development, disease, and heterogeneity.pdf"
+    }
+  ]
+}

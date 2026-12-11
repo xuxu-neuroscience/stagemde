@@ -1,0 +1,79 @@
+[
+ {
+  "accession": "GSE118257",
+  "n_samples": 20,
+  "stage_key": "?",
+  "stages": "",
+  "donor_key": "title_prefix",
+  "n_donor_total": 9,
+  "n_ms_donor": 4,
+  "ms_donor_ids": "MS121|MS122|MS176|MS242",
+  "diag": ""
+ },
+ {
+  "accession": "GSE277435",
+  "n_samples": 12,
+  "stage_key": "tissue pathology",
+  "stages": "CAL + cortex;CAL +cortex;CI lesion;CI lesion+cortex;NAWM;NAWM+cortex;active lesion;remyelinated lesion",
+  "donor_key": "case id",
+  "n_donor_total": 7,
+  "n_ms_donor": 7,
+  "ms_donor_ids": "2004-055|2006-041|2007-069|2011-110|2015-082|2017-001|2018-056",
+  "diag": "primary progressive MS;progressive MS;secondary progressive MS"
+ },
+ {
+  "accession": "GSE277430",
+  "n_samples": 23,
+  "stage_key": "pathological stage",
+  "stages": "Demyelinated cortex;Myelinated cortex;Normal White Matter;Normal cortex",
+  "donor_key": "case id",
+  "n_donor_total": 21,
+  "n_ms_donor": 19,
+  "ms_donor_ids": "1994_060|1996_014|2004_055|2006_041|2008_074|2009_003|2009_034|2009_067|2011_069|2011_110|2012_002|2012_113|2013_015|201",
+  "diag": "Non-neurological control;Progressive MS"
+ },
+ {
+  "accession": "GSE149326",
+  "n_samples": 43,
+  "stage_key": "area",
+  "stages": "GML;NAGM;NAWM;WML",
+  "donor_key": "title_prefix",
+  "n_donor_total": 12,
+  "n_ms_donor": 11,
+  "ms_donor_ids": "Patient 1|Patient 10|Patient 11|Patient 2|Patient 3|Patient 4|Patient 5|Patient 6|Patient 7|Patient 8|Patient 9",
+  "diag": ""
+ },
+ {
+  "accession": "GSE231584",
+  "n_samples": 9,
+  "stage_key": "lesion",
+  "stages": "CA;NAWM;RL;WM",
+  "donor_key": "title_prefix",
+  "n_donor_total": 6,
+  "n_ms_donor": 4,
+  "ms_donor_ids": "MS1|MS3|MS6|MS7",
+  "diag": ""
+ },
+ {
+  "accession": "GSE279181",
+  "n_samples": 18,
+  "stage_key": "lesion type",
+  "stages": "Chronic Active;Chronic Inactive;Control",
+  "donor_key": "title_prefix",
+  "n_donor_total": 1,
+  "n_ms_donor": null,
+  "ms_donor_ids": "",
+  "diag": ""
+ },
+ {
+  "accession": "GSE231586",
+  "n_samples": 8,
+  "stage_key": "lesion type",
+  "stages": "CA;NAWM;RL",
+  "donor_key": "title_prefix",
+  "n_donor_total": 3,
+  "n_ms_donor": null,
+  "ms_donor_ids": "",
+  "diag": ""
+ }
+]

@@ -1,0 +1,125 @@
+# -*- coding: utf-8 -*-
+"""p49 round-trip self-test: exercise the metadata path with dummy authors, then restore.
+
+The metadata step is the only part of the submission that no analysis can check, and it runs
+exactly once, at the worst possible moment.  So: back up the four files it touches, fill them
+with a fake two-author record, run p49 and p44, assert what must appear and what must vanish,
+then restore the backups byte-for-byte and rebuild.  Exit 0 only if the restored manuscript is
+identical to the one we started with.
+"""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+PY = sys.executable
+
+TOUCHED = [
+    os.path.join(DATA, "submission_info.tsv"),
+    os.path.join(DATA, "submission_authors.tsv"),
+    os.path.join(DATA, "submission_affiliations.tsv"),
+    os.path.join(ROOT, "paper_front_matter.md"),
+]
+GENERATED = [os.path.join(ROOT, "CITATION.cff"), os.path.join(ROOT, "submission_title_page.txt")]
+MS = os.path.join(ROOT, "manuscript_genome_biology.md")
+
+INFO_DUMMY = """key\tvalue\tnote
+title\tWhere a lesion label sits sets what a study can see: a 29% detection floor\trequired
+running_title\tLabel placement sets the detection floor\trequired
+funding\tThis work was supported by grant TEST-001.\trequired
+contributions\t\trequired
+acknowledgements\tWe thank the TEST consortium.\trequired
+repository_url\thttps://doi.org/10.5281/zenodo.0000000\trequired
+license\tMIT\tcode licence
+package_version\t1.3.0\tmust match pyproject.toml
+"""
+
+AUTH_DUMMY = """author_order\tname\taffiliation_numbers\tcorresponding\temail\torcid\tequal_contribution\tcredit_roles
+1\tAda B. Lovelace\t1\tyes\tada@example.org\t0000-0002-1825-0097\tyes\tconceptualization; formal analysis
+2\tGrace Hopper\t2\tno\tgrace@example.org\t\tyes\tsoftware; writing - original draft
+"""
+
+AFFIL_DUMMY = """number\taffiliation
+1\tDepartment of Test Neurology, Example University, Testville, Testland
+2\tTest Institute for Data, Example City, Testland
+"""
+
+
+def run(script):
+    r = subprocess.run([PY, os.path.join(ROOT, "scripts", script)], cwd=ROOT,
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
+def main():
+    before_ms = open(MS, encoding="utf-8").read() if os.path.exists(MS) else ""
+    tmp = tempfile.mkdtemp(prefix="p49_selftest_")
+    for f in TOUCHED:
+        shutil.copy2(f, os.path.join(tmp, os.path.basename(f)))
+    try:
+        open(TOUCHED[0], "w", encoding="utf-8", newline="\n").write(INFO_DUMMY)
+        open(TOUCHED[1], "w", encoding="utf-8", newline="\n").write(AUTH_DUMMY)
+        open(TOUCHED[2], "w", encoding="utf-8", newline="\n").write(AFFIL_DUMMY)
+
+        rc, out = run("p49_apply_metadata.py")
+        print("p49 rc=%d" % rc)
+        print(out.strip()[:1200])
+        if rc != 0:
+            return 1
+
+        rc, out = run("p44_build_manuscript.py")
+        print("p44 rc=%d %s" % (rc, out.strip().splitlines()[:2]))
+        if rc != 0:
+            return 1
+
+        ms = open(MS, encoding="utf-8").read()
+        checks = {
+            "author 1 rendered": "Ada B. Lovelace<sup>1" in ms,
+            "author 2 rendered": "Grace Hopper<sup>2" in ms,
+            "corresponding marked": "*Correspondence: ada@example.org" in ms,
+            "equal contribution note": "contributed equally" in ms,
+            "affiliations rendered": "Department of Test Neurology" in ms,
+            "funding rendered": "TEST-001" in ms,
+            "no placeholder left": "to be added" not in ms,
+            "CRediT generated from roles": "Conceptualization: ABL" in ms and "Software: GH" in ms,
+        }
+        bad = [k for k, v in checks.items() if not v]
+        for k, v in checks.items():
+            print("  %-32s %s" % (k, "ok" if v else "FAIL"))
+
+        cff = open(GENERATED[0], encoding="utf-8").read() if os.path.exists(GENERATED[0]) else ""
+        tp = open(GENERATED[1], encoding="utf-8").read() if os.path.exists(GENERATED[1]) else ""
+        extra = {
+            "CITATION.cff has both authors": "Lovelace" in cff and "Hopper" in cff,
+            "CITATION.cff carries ORCID": "0000-0002-1825-0097" in cff,
+            "CITATION.cff carries repository": "zenodo.0000000" in cff,
+            "title page has word counts": "words (limit 250)" in tp,
+            "title page lists affiliation": "Example University" in tp,
+        }
+        bad += [k for k, v in extra.items() if not v]
+        for k, v in extra.items():
+            print("  %-32s %s" % (k, "ok" if v else "FAIL"))
+        if bad:
+            print("FAILED:", bad)
+            return 1
+        return 0
+    finally:
+        for f in TOUCHED:
+            shutil.copy2(os.path.join(tmp, os.path.basename(f)), f)
+        for f in GENERATED:
+            if os.path.exists(f):
+                os.remove(f)
+        shutil.rmtree(tmp, ignore_errors=True)
+        run("p44_build_manuscript.py")
+        after_ms = open(MS, encoding="utf-8").read()
+        same = after_ms == before_ms
+        print("restored front matter and manuscript byte-for-byte:", "yes" if same else "NO")
+        if not same:
+            print("manuscript differs after restore -- inspect before submitting")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

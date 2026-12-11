@@ -1,0 +1,17 @@
+{
+ "total": 54,
+ "with_stage": 20,
+ "by_modality": {
+  "multiome": 0,
+  "scRNA": 6,
+  "scRNA;spatial": 2,
+  "snATAC": 1,
+  "snRNA": 4,
+  "snRNA;multiome": 0,
+  "snRNA;scRNA": 1,
+  "snRNA;scRNA;snATAC;multiome": 2,
+  "snRNA;scRNA;spatial": 1,
+  "snRNA;spatial": 1,
+  "spatial": 2
+ }
+}

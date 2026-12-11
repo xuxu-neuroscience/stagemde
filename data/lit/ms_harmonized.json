@@ -1,0 +1,109 @@
+﻿{
+  "query": "multiple sclerosis harmonized",
+  "mode": "all",
+  "synonym_source": "core.SYNONYMS + 内置增强表",
+  "fts_query": "(\"multiple\"*) AND (\"sclerosis\"*) AND (\"harmonized\"*)",
+  "expanded": [],
+  "unmapped_chinese_terms": [],
+  "filters": {
+    "year": null,
+    "journal": null,
+    "author": null,
+    "status": null
+  },
+  "total_docs": 7,
+  "returned": 7,
+  "results": [
+    {
+      "doc_id": "585999f65249cd3e124de2e33bda61d1745a2e15f4de5aab91707fc7c68d2a13",
+      "title": "PMID36382566 Glia 2023 Jahanbazi",
+      "year": "2023",
+      "journal": "",
+      "review_status": "未精读",
+      "best_page": 14,
+      "section": "参考文献",
+      "snippet": " … Role of oligodendrocyte dysfunction in demyelin\u0002ation, remyelination and neurodegeneration in [multiple] [sclerosis].\nAdvances in Experimental Medicine and Biology, 958, 91–127. https://\ndoi.org/10.1007/978-3-319 … ",
+      "pages_hit": 1,
+      "authors": [],
+      "pdf_path": "D:/研究生/taolab/文献/2026.10/PMID36382566_Glia_2023_Jahanbazi.pdf"
+    },
+    {
+      "doc_id": "78df02755994a870e76ebe8ec419becc24ab4cc74a356f1684b1e40747afbd22",
+      "title": "PMID39400198 Brain 2024 Petersen",
+      "year": "2024",
+      "journal": "",
+      "review_status": "未精读",
+      "best_page": 3,
+      "section": "方法候选页",
+      "snippet": " … excessive alcohol use disorder, cerebral malignancies, [multiple] \n[sclerosis]) or monogenic disorders (e.g. CADASIL) were excluded. \nFurther details on each cohort, including sample-specific inclusion \nand exclusion criteria were reported … ",
+      "pages_hit": 1,
+      "authors": [],
+      "pdf_path": "D:/研究生/taolab/文献/2026.10/PMID39400198_Brain_2024_Petersen.pdf"
+    },
+    {
+      "doc_id": "08c152098fe48225aefe83d2594f901642358431ddfe76b3af2949ef82fd46cb",
+      "title": "PMID39217340 JNeuroinflammation 2024 Li",
+      "year": "2024",
+      "journal": "",
+      "review_status": "未精读",
+      "best_page": 22,
+      "section": "参考文献",
+      "snippet": " … Oligodendrocyte progenitor cell recruitment \nand remyelination in [multiple] [sclerosis]: the more, the merrier? Brain. \n2022;145:4178–92.\n10. Bonetto G, Belin D, Káradóttir RT. Myelin: a gatekeeper of activity … ",
+      "pages_hit": 1,
+      "authors": [],
+      "pdf_path": "D:/研究生/taolab/文献/2026.10/PMID39217340_JNeuroinflammation_2024_Li.pdf"
+    },
+    {
+      "doc_id": "154d971813daceb53ae47113cbba9b02d10be452638b5e6e92ba9a82a0419e60",
+      "title": "PMID32646955 Neurology 2020 Kalra",
+      "year": "2020",
+      "journal": "",
+      "review_status": "未精读",
+      "best_page": 8,
+      "section": "图注候选页",
+      "snippet": " … [sclerosis] (ALS) progressors vs\n38 slow ALS progressors. Major alterations are\nlocalized along the corticospinal tract (CST). Sig\u0002nificance level is coded according to the color bar.\nCorrections for [multiple] … ",
+      "pages_hit": 1,
+      "authors": [],
+      "pdf_path": "D:/研究生/taolab/文献/2026.10/PMID32646955_Neurology_2020_Kalra.pdf"
+    },
+    {
+      "doc_id": "511d60760f31fb1a11af838df7eb6becb85dc6f8fa177fde33dd3e2bf5a7e30d",
+      "title": "PMID32814957 Brain 2020 Hatton",
+      "year": "2020",
+      "journal": "",
+      "review_status": "未精读",
+      "best_page": 4,
+      "section": "正文或其他",
+      "snippet": " … TLE is associated with hippocampal [sclerosis] (HS) in\n60–70% of cases (Coan and Cendes, 2013). Among adult\nepilepsy patients, up to 20% have genetic generalized epi\u0002lepsy (GGE), with … ",
+      "pages_hit": 1,
+      "authors": [],
+      "pdf_path": "D:/研究生/taolab/文献/2026.10/PMID32814957_Brain_2020_Hatton.pdf"
+    },
+    {
+      "doc_id": "bab368abb21002fa4e7d4e5fc95ac35721ffac01a27efa21ba878fc3cb870b9b",
+      "title": "PMID36408715 Brain 2023 van",
+      "year": "2023",
+      "journal": "",
+      "review_status": "未精读",
+      "best_page": 12,
+      "section": "正文或其他",
+      "snippet": " … SWI/QSM), ihMT and diffusion MRI in [multiple] [sclerosis] would \nprovide information on myelin integrity of WM (ihMT); high sensi\u0002tivity to changes in myelin of lesions, deep GM iron … ",
+      "pages_hit": 1,
+      "authors": [],
+      "pdf_path": "D:/研究生/taolab/文献/2026.10/PMID36408715_Brain_2023_van.pdf"
+    },
+    {
+      "doc_id": "b6ba55b9476f95bf6b90ebd65d20f854678119a24cbc809fe752bce90e99d53d",
+      "title": "TMEM106B regulates microglial proliferation and survival in response to demyelination.",
+      "year": "2023",
+      "journal": "SciAdv",
+      "review_status": "未精读",
+      "best_page": 20,
+      "section": "正文或其他",
+      "snippet": " … Amor, Activation status of human\nmicroglia is dependent on lesion formation stage and remyelination in [multiple] [sclerosis].\nJ. Neuropathol. Exp. Neurol. 74, 48–63 (2015).\n67. D. Y. Vogel, E … ",
+      "pages_hit": 1,
+      "authors": [],
+      "pdf_path": "D:/研究生/taolab/文献/2026.10/PMID37146150_SciAdv_2023_Zhang.pdf"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+﻿claim	got	want	ok	note
+census total datasets	54	54	OK	
+census keyword staged	7	7	OK	
+census no series matrix	10	10	OK	
+value-scan rows scanned	44	44	OK	
+GSE279180 found only via value scan (field=genotype)	True	True	OK	n_activity=10
+GSE281805 found only via value scan (field=location)	True	True	OK	n_activity=114
+Table 1 rows	10	10	OK	
+activity-axis resources	7	7	OK	
+activity-axis resources with explicit donor counts	4	4	OK	values=[47.0, 4.0, 4.0, 7.0]
+activity-axis median explicit donors	5.5	5.5	OK	values=[47.0, 4.0, 4.0, 7.0]
+activity-axis max donors (Macnair)	47.0	47	OK	
+not-exposed donor fields	2	2	OK	
+inferred single donor	1	1	OK	
+GSE281805 mde50	0.0275	0.0275	OK	
+GSE281805 mde80	0.0587	0.05875	OK	
+GSE281805 focused mde80	0.04	0.04	OK	
+Macnair 2025 (WM) mde50	0.1815	0.182	OK	
+Macnair 2025 (WM) mde80	0.2875	0.2875	OK	
+Macnair 2025 (WM) focused mde80	0.1625	0.162	OK	
+GSE149326 mde50	0.1557	0.156	OK	
+GSE149326 mde80	0.3	0.3	OK	
+GSE149326 focused mde80	0.2	0.2	OK	
+GSE277430 mde50	0.2614	0.261	OK	
+GSE277430 mde80	0.3937	0.394	OK	
+GSE277430 focused mde80	0.3187	0.319	OK	
+GSE279181 mde50	0.2725	0.273	OK	
+GSE279181 mde80	0.4313	0.431	OK	
+GSE279181 focused mde80	0.3563	0.356	OK	
+GSE279180 mde50	0.2915	0.291	OK	
+GSE279180 mde80	0.4875	0.488	OK	
+GSE279180 focused mde80	0.3937	0.394	OK	
+GSE118257 mde50	0.4078	0.408	OK	
+GSE118257 mde80	0.6	0.6	OK	
+GSE118257 focused mde80	0.6	0.6	OK	
+unreachable designs	3	3	OK	GSE231584,GSE231586,GSE277435
+GSE231584 peak power in 0.60-0.69	0.685	0.60-0.69	OK	
+GSE231586 peak power in 0.60-0.69	0.605	0.60-0.69	OK	
+GSE277435 peak power in 0.60-0.69	0.62	0.60-0.69	OK	
+designs with MDE80 < 30%	2	2	OK	GSE281805,Macnair 2025 (WM)
+designs with MDE80 <= 30%	3	3	OK	GSE281805,Macnair 2025 (WM),GSE149326
+min GEO activity-axis MDE80	0.4313	0.43125	OK	GSE279181,GSE279180,GSE118257
+min GEO activity-axis focused MDE80	0.3563	0.35625	OK	
+both favourable GEO designs hide donors	True	True	OK	
+zone floor below activity floor	True	True	OK	
+zone design uses fewer donors than Macnair	True	True	OK	
+zone/activity floor ratio	4.89	4.9x	OK	
+Macnair curve mde80	0.2875	0.2875	OK	
+Macnair curve mde50	0.1815	0.1815	OK	
+Macnair df (stage/resid)	4/41	4/41	OK	
+Macnair curve n / donors	92/47	92/47	OK	
+GSE281805 curve mde80	0.0587	0.0587	OK	
+GSE281805 curve mde50	0.0275	0.0275	OK	
+GSE281805 n / donors	232/26	232/26	OK	
+GSE281805 df (stage/resid)	3/203	3/203	OK	
+unique stage R2 0.005 present in variance summary	True	True	OK	['[0]/w_unique_stage', '[1]/w_unique_stage']
+unique donor R2 0.648 present in variance summary	True	True	OK	['[0]/w_unique_donor']
+substate median unique stage -0.019	True	True	OK	['[1]/unique_stage', '[3]/unique_stage']
+composition KW p 0.78	True	True	OK	['/amsterdam_kruskal_p']
+snATAC null p95 0.470	0.47	0.47	OK	
+snATAC R2 0.126	0.126	0.126	OK	
+snATAC p 0.525	0.525	0.525	OK	
+snATAC 7 samples / 4 donors	7/4	7/4	OK	
+Visium R2 0.225	True	True	OK	
+Visium p 0.089	True	True	OK	
+positive control OLIGO demyelinated 0.079 present	True	True	OK	
+positive control OLIGO myelinated 0.350 present	True	True	OK	
+positive control delta -0.271 present	True	True	OK	
+positive control p 0.0006 present	True	True	OK	
+stage x bank table rows	True	True	OK	6 rows
+stage6 top1	0.37	0.37	OK	
+stage6 chance	0.228	0.228	OK	
+stage4_lesion top1	0.29	0.29	OK	
+stage4_lesion chance	0.339	0.339	OK	
+diagnosis top1	0.946	0.946	OK	
+diagnosis chance	0.859	0.859	OK	
+bank top1	0.739	0.739	OK	
+bank chance	0.707	0.707	OK	
+lesion_vs_ctrl top1	0.75	0.75	OK	
+lesion_vs_ctrl chance	0.674	0.674	OK	
+stage4_lesion at chance	True	True	OK	
+stage4_lesion perm p > 0.05	True	True	OK	p=0.2459016393442623, n_perm=60
+stage6 set size at alpha=0.1	5.96	5.96	OK	
+stage6 abstains on every sample	1.0	1.0	OK	
+diagnosis selective accuracy reported	True	True	OK	
+CIL recall (never recovered)	0	0	OK	
+CIL predicted only 3 times	3	3	OK	
+WM recovered 11/13	11	11	OK	
+WM is the best-recovered class	0.8461538461538461	True	OK	
+UK bank stage6 top1	0.095	0.095	OK	
+UK bank stage6 below chance	True	True	OK	top1 0.095 vs chance 0.381
+stage6 set size at alpha=0.5	2.24	2.24	OK	
+core version	1.3.0	1.3.0	OK	
+pyproject version matches core	1.3.0	1.3.0	OK	
+built wheel present	1	1	OK	stagemde-1.3.0-py3-none-any.whl
+bundled design tables (+expected)	13	13	OK	expected.tsv,gse118257_ol_5stage.tsv,gse118257_ol_binary.tsv...
+cross-cohort six: target n	16	16	OK	
+cross-cohort six: top1	0.188	0.188	OK	
+cross-cohort six: baseline	0.312	0.312	OK	
+cross-cohort six: no better than permuted training labels	0.51	0.51	OK	
+cross-cohort six: conformal set nearly full	5.62	5.63	OK	
+cross-cohort six: coverage 94%	0.94	0.94	OK	
+cross-cohort four: top1 == baseline	0.375	0.375	OK	
+cross-cohort four: p	0.36	0.36	OK	
+cross-cohort four: CAL recall 0	0.0	0	OK	
+cross-cohort four: RL recall 0	0.0	0	OK	
+reverse: train 8 GSE118257 -> 62 Macnair	8	8	OK	
+reverse: top1 below baseline	0.21	0.21	OK	
+reverse: one class predicted for all	62	62	OK	
+cohort identity top1	0.991	0.991	OK	
+cohort identity abstains on nothing	0.0	0.0	OK	
+shared genes Macnair x GSE118257	12510	12510	OK	
+cross-cohort six: every target answered NAWM	15	15	OK	NAWM 15 of 16
+Fig2 null: OL observed stage	0.0052	0.0052	OK	
+Fig2 null: OL stage p	0.804	0.804	OK	
+Fig2 null: OL observed donor	0.6482	0.6482	OK	
+Fig2 null: 500 permutations	500	500	OK	
+six main figures x png+pdf	12	12	OK	
+draft contains Results 4	True	True	OK	
+draft contains Results 6	True	True	OK	
+AOI: MS donors with >=4 NAWM and >=4 lesion ROIs	23	23	OK	
+AOI: total ROIs	232	232	OK	
+AOI: donors	26	26	OK	
+AOI: control donors carry NAWM only	3	3	OK	
+census: lesion_stage rows	7	7	OK	
+census: the stage-bearing key names	['area', 'lesion', 'lesion type', 'pathological stage', 'tissue pathology', 'tissue subtype']	['area', 'lesion', 'lesion type', 'pathological stage', 'tissue pathology', 'tissue subtype']	OK	
+census: GSE281805 key is not name-matched	nan	nan	OK	
+census: GSE279180 key is not name-matched	nan	nan	OK	
+value scan: GSE281805 recovered under location	location	location	OK	
+value scan: GSE279180 recovered under genotype	genotype	genotype	OK	
+OPC cell-weighted AL	0.0434	0.0434	OK	
+OPC cell-weighted RL	0.0314	0.0314	OK	
+OPC donor-level AL	0.0483	0.0483	OK	
+OPC donor-level RL	0.0302	0.0302	OK	
+OPC donor-level decline (points)	1.8	1.8	OK	
+cluster coverage / OL nuclei	191161 / 191804	191161 / 191804	OK	
+visium lesion:control	8:4	8:4	OK	
+visium pure-WM samples	6	6	OK	
+visium donors	7	7	OK	
+visium all: R2 / null p95 / p	0.2245 / 0.2478 / 0.0887	0.2245 / 0.2478 / 0.0887	OK	
+visium WM-only: R2 / null p95 / p	0.1291 / 0.5074 / 0.6640	0.1291 / 0.5074 / 0.6640	OK	
+prediction 1: MDE80 / observed / p	0.243 / 0.271 / 0.00058	0.243 / 0.271 / 0.00058	OK	
+prediction 2: MDE80 / observed / p	0.038 / 0.018 / 0.69700	0.038 / 0.018 / 0.697	OK	
+rounding: 0.2875 -> pct	28.8	28.8	OK	
+rounding: 0.1625 -> pct	16.3	16.3	OK	
+rounding: 0.05875 -> pct	5.9	5.9	OK	
+Table 1 prints the rounded ties	True	True	OK	
+draft: no stale 'single-cell or spatial' claim	True	True	OK	
+draft: activity-axis donor median is scoped	True	True	OK	
+draft: stage-bearing keys named exactly	True	True	OK	
+GSE281805: ROIs / donors / sections	232 / 26 / 5	232 / 26 / 5	OK	
+GSE281805: MS donors with a co-section NAWM+lesion pair	23	23	OK	
+GSE281805: MS donors with every lesion ROI on a shared section	20	20	OK	
+GSE281805: lesion ROIs on a shared section	106 / 118	106 / 118	OK	
+GSE281805: no donor lacks a shared section	0	0	OK	
+GSE281805: donors per section 5-7	[5, 6, 6, 6, 7]	[5, 6, 6, 6, 7]	OK	
+draft: section geometry stated, adjacency still caveated	True	True	OK	
+Fig3B: clusters and markers	10 / 20	10 / 20	OK	
+Fig3B: MBP/PLP1/MOG high in every Oligo cluster	-0.324	> -0.5	OK	
+Fig3B: OPC genes below the mean in every Oligo cluster	-0.48	< 0	OK	
+ATAC: barcode suffixes	9	9	OK	
+ATAC: cells vs SRA spots rho	0.7	0.70	OK	
+ATAC: cells vs SRA spots p	0.036	0.036	OK	
+ATAC: same-donor vs different-donor profile r	0.45 / 0.27	0.45 / 0.27	OK	
+references: count	20	20	OK	
+references: every entry numbered and cited	20	20	OK	
+manuscript: GB section order	True	True	OK	
+manuscript: declarations and numbered references	True	True	OK	
+manuscript: no unrendered citation placeholders	False	False	OK	

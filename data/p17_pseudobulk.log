@@ -1,0 +1,21 @@
+cells 335694  (1s)
+flagged for pseudobulk exclusion: 6853
+matrix (335694, 33939)  genes 33939  (28s)
+samples 92  donors 47  OL cells 191804
+ol: 92 samples x 16622 genes -> F:\工作区\Others\resource_recon_20261210\data\pb_ol.tsv.gz  (17s)
+all: 92 samples x 19221 genes -> F:\工作区\Others\resource_recon_20261210\data\pb_all.tsv.gz  (20s)
+design: 92 samples x 47 donors
+        n  donors
+stage            
+AL     21      14
+CAL    17      13
+CIL    13       8
+NAWM   17      17
+RL     11       8
+WM     13      13
+               n  donors
+bank                    
+Amsterdam BB  65      34
+Edinburgh BB   6       6
+UK MS TB      21       7
+done 65s

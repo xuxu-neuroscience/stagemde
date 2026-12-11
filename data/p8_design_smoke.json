@@ -1,0 +1,25 @@
+{
+ "n": 12,
+ "n_donor": 7,
+ "n_stage": 2,
+ "df_stage": 1,
+ "df_donor": 6,
+ "df_resid": 4,
+ "df_stage_nested": 1,
+ "df_resid_nested": 4,
+ "df_stage_between": 1,
+ "df_resid_between": 10,
+ "max_share": 0.6666666666666666,
+ "min_arm": 4,
+ "samples_per_donor": 1.7142857142857142,
+ "cramers_v": 0.7288689868556626,
+ "stage_sizes": {
+  "lesion": 8,
+  "NAWM": 4
+ },
+ "testable_stage_df_lost": 0,
+ "confounded": false,
+ "mode": "nested",
+ "scale": "unique stage R2 on the donor-residual scale",
+ "warnings": []
+}

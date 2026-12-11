@@ -1,0 +1,9 @@
+key	value	note
+title	Where a lesion label sits sets what a study can see: a 29% detection floor for multiple sclerosis lesion-stage studies and 6% for lesion-zone studies	required
+running_title	Label placement sets the detection floor	required; <= 60 characters
+funding		required; grant numbers, or "This work received no specific funding."
+contributions		required; CRediT statement, or leave empty if every author has credit_roles
+acknowledgements		required; or "Not applicable."
+repository_url		required; https URL or DOI for code + design tables + portal
+license	MIT	code licence; the article text and figures are CC BY 4.0
+package_version	1.3.0	must match pyproject.toml

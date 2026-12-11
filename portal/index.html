@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesion-label measurement atlas</title>
+<style>
+:root { --ink:#1a1a1a; --mut:#666; --line:#e2e2e2; --bg:#fdfdfc; --acc:#0072B2; --warn:#B23A48; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+header { padding:28px 20px 18px; border-bottom:1px solid var(--line); }
+.wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+h1 { font-size:21px; margin:0 0 6px; letter-spacing:-0.01em; }
+h2 { font-size:15px; margin:30px 0 8px; }
+p.sub { color:var(--mut); margin:0; max-width:70ch; }
+.claim { margin:16px 0 0; padding:12px 14px; background:#fff; border-left:3px solid var(--acc);
+  border-radius:0 4px 4px 0; font-size:13.5px; }
+.claim b { font-variant-numeric:tabular-nums; }
+.stats { display:flex; gap:26px; flex-wrap:wrap; margin:16px 0 0; }
+.stat { font-variant-numeric:tabular-nums; }
+.stat .v { font-size:19px; font-weight:600; display:block; }
+.stat .k { color:var(--mut); font-size:12px; }
+input[type=search] { padding:6px 9px; border:1px solid var(--line); border-radius:5px;
+  font:inherit; min-width:240px; background:#fff; }
+.hint { color:var(--mut); font-size:12px; margin:6px 0 10px; }
+table { border-collapse:collapse; width:100%; background:#fff; font-size:12.5px;
+  border:1px solid var(--line); }
+th, td { padding:5px 7px; border-bottom:1px solid var(--line); text-align:left;
+  vertical-align:top; }
+th { background:#f5f5f3; font-weight:600; cursor:pointer; white-space:nowrap; position:sticky; top:0; }
+th.n, td.n { text-align:right; font-variant-numeric:tabular-nums; }
+td.res { font-weight:600; white-space:nowrap; }
+td.note { color:var(--mut); font-size:11.5px; }
+tr:hover td { background:#fcfcfb; }
+td.yes { background:#eef6f1; }
+td.no { color:#c9c9c9; text-align:center; }
+.unreach { color:var(--warn); }
+.tbl { overflow-x:auto; }
+code { background:#f4f4f2; padding:1px 5px; border-radius:3px; font-size:12px; }
+pre { background:#f7f7f5; border:1px solid var(--line); border-radius:6px; padding:12px;
+  overflow-x:auto; font-size:12px; }
+footer { color:var(--mut); font-size:12px; padding:34px 0 46px; }
+a { color:var(--acc); }
+</style></head>
+<body>
+<header><div class="wrap">
+<h1>The lesion-label measurement atlas</h1>
+<p class="sub">Every public resource that annotates multiple-sclerosis lesions per sample,
+placed on one ruler: what the design can detect, which labels it carries, and whether those
+labels transfer.</p>
+<div class="claim">A lesion-stage label attached to a whole tissue block needs a <b>28.8%</b>
+true effect to be seen at 80% power in the largest public resource; a <b>zone</b> label inside
+the same donor needs <b>5.9%</b>, with 21 fewer donors. The same model trained across studies
+answers a constant, while the cohort it came from remains decodable at <b>0.991</b>.</div>
+<div class="stats">
+  <div class="stat"><span class="v">10</span><span class="k">staged designs</span></div>
+  <div class="stat"><span class="v">3</span><span class="k">cannot reach 80% power</span></div>
+  <div class="stat"><span class="v">1</span><span class="k">floors below 10%</span></div>
+  <div class="stat"><span class="v">0.5%</span><span class="k">observed stage variance</span></div>
+</div>
+</div></header>
+
+<div class="wrap">
+
+<h2>1. Design ledger</h2>
+<p class="hint">Floors are percentages of within-donor variance; <em>unreachable</em> means no
+effect size reaches 80% power. <code>r2_threshold</code> lives on a different scale (minimum
+significant sample R&sup2;, not a population share) and is shown so the two are never confused.
+Click a header to sort; type to filter.</p>
+<p><input type="search" id="q" placeholder="filter by resource, axis, modality...">
+<span class="hint" id="cnt"></span></p>
+<div class="tbl"><table id="ledger">
+<thead><tr>
+<th>resource</th><th class="n">samples</th><th class="n">MS donors</th><th>donor field</th>
+<th>axis</th><th class="n">labels</th><th>modality</th><th class="n">df</th>
+<th class="n">MDE50 %</th><th class="n">MDE80 %</th><th class="n">MDE80 1-df %</th>
+<th class="n">r2_threshold</th><th class="n">peak power</th><th>note</th>
+</tr></thead>
+<tbody><tr data-axis='zone'><td class='res'>GSE281805</td><td class='n'>232</td><td class='n'>26</td><td>title prefix</td><td>zone</td><td class='n'>4</td><td>GeoMx spatial</td><td class='n'>3/203</td><td class='n'>2.7</td><td class='n'>5.9</td><td class='n'>4.0</td><td class='n'>3.8</td><td class='n'>1.00</td><td class='note'>rim / centre / NAWM AOIs inside blocks; 26 donors from title prefixes</td></tr>
+<tr data-axis='activity'><td class='res'>Macnair 2025 (WM)</td><td class='n'>92</td><td class='n'>47</td><td>explicit</td><td>activity</td><td class='n'>6</td><td>snRNA (10x 3&#x27;)</td><td class='n'>4/41</td><td class='n'>18.2</td><td class='n'>28.8</td><td class='n'>16.3</td><td class='n'>20.2</td><td class='n'>1.00</td><td class='note'>reference design; 4 of 5 stage contrasts are testable within donor</td></tr>
+<tr data-axis='area'><td class='res'>GSE149326</td><td class='n'>43</td><td class='n'>11</td><td>explicit</td><td>area</td><td class='n'>4</td><td>LCM bulk</td><td class='n'>3/29</td><td class='n'>15.6</td><td class='n'>30.0</td><td class='n'>20.0</td><td class='n'>23.3</td><td class='n'>1.00</td><td class='note'>WML/GML/NAWM/NAGM, not the activity axis</td></tr>
+<tr data-axis='cortex'><td class='res'>GSE277430</td><td class='n'>19</td><td class='n'>13</td><td>explicit</td><td>cortex</td><td class='n'>3</td><td>snRNA</td><td class='n'>2/16</td><td class='n'>26.1</td><td class='n'>39.4</td><td class='n'>31.9</td><td class='n'>31.2</td><td class='n'>0.99</td><td class='note'>cortical demyelination, not the activity axis; 1 sample/donor</td></tr>
+<tr data-axis='activity'><td class='res'>GSE279181</td><td class='n'>18</td><td class='n'></td><td>none</td><td>activity</td><td class='n'>3</td><td>Visium</td><td class='n'>2/15</td><td class='n'>27.2</td><td class='n'>43.1</td><td class='n'>35.6</td><td class='n'>32.9</td><td class='n'>0.99</td><td class='note'>no donor field; 12 MS sections from &lt;=6 donors by age -&gt; MDE is optimistic</td></tr>
+<tr data-axis='activity'><td class='res'>GSE279180</td><td class='n'>16</td><td class='n'></td><td>none</td><td>activity</td><td class='n'>3</td><td>snRNA</td><td class='n'>2/13</td><td class='n'>29.1</td><td class='n'>48.8</td><td class='n'>39.4</td><td class='n'>36.9</td><td class='n'>0.94</td><td class='note'>activity axis hidden under the key &#x27;genotype&#x27;; no donor field</td></tr>
+<tr data-axis='activity'><td class='res'>GSE118257</td><td class='n'>11</td><td class='n'>4</td><td>explicit</td><td>activity</td><td class='n'>5</td><td>snRNA</td><td class='n'>1/7</td><td class='n'>40.8</td><td class='n'>60.0</td><td class='n'>60.0</td><td class='n'>44.4</td><td class='n'>0.82</td><td class='note'>5-stage test has 35% peak power; only the lesion/NAWM contrast is usable</td></tr>
+<tr data-axis='activity'><td class='res'>GSE231584</td><td class='n'>7</td><td class='n'>4</td><td>explicit</td><td>activity</td><td class='n'>4</td><td>snATAC</td><td class='n'>1/5</td><td class='n'>43.7</td><td class='n'>unreachable</td><td class='n'></td><td class='n'>56.9</td><td class='n'>0.69</td><td class='note'>4 labels, 7 MS samples / 4 donors -&gt; only lesion vs NAWM identifiable</td></tr>
+<tr data-axis='activity'><td class='res'>GSE231586</td><td class='n'>8</td><td class='n'>1</td><td>inferred</td><td>activity</td><td class='n'>3</td><td>spatial</td><td class='n'>2/5</td><td class='n'>53.8</td><td class='n'>unreachable</td><td class='n'></td><td class='n'>69.8</td><td class='n'>0.60</td><td class='note'>single inferred donor (all age 61, one harvest batch)</td></tr>
+<tr data-axis='activity'><td class='res'>GSE277435</td><td class='n'>12</td><td class='n'>7</td><td>explicit</td><td>activity</td><td class='n'>5</td><td>Visium</td><td class='n'>1/4</td><td class='n'>52.8</td><td class='n'>unreachable</td><td class='n'></td><td class='n'>65.8</td><td class='n'>0.62</td><td class='note'>8 lesion : 4 control; 3 controls include cortex</td></tr></tbody></table></div>
+
+<h2>2. Label crosswalk (nominal)</h2>
+<p class="hint">Which term each resource uses for the same nominal stage. Green cells exist in
+that resource; a dash means the label is absent, not that the stage is absent from the tissue.
+This crosswalk is what the transfer test uses &mdash; and the transfer test is why a nominal
+crosswalk should not be read as a measurement equivalence.</p>
+<div class="tbl"><table>
+<thead><tr><th>design</th><th>control WM</th><th>NAWM</th><th>active</th><th>chronic active</th><th>chronic inactive</th><th>remyelinating</th><th>note</th></tr></thead>
+<tbody><tr><td class='res'>macnair wm</td><td class='yes'>WM</td><td class='yes'>NAWM</td><td class='yes'>AL</td><td class='yes'>CAL</td><td class='yes'>CIL</td><td class='yes'>RL</td><td class='note'></td></tr><tr><td class='res'>gse118257 ol (5-level source vocabulary)</td><td class='yes'>Ctrl</td><td class='yes'>NAWM</td><td class='yes'>A</td><td class='yes'>CA</td><td class='yes'>CI</td><td class='yes'>RM</td><td class='note'></td></tr><tr><td class='res'>gse231584 atac (4-level sample vocabulary)</td><td class='yes'>WM</td><td class='yes'>NAWM</td><td class='no'>—</td><td class='yes'>CA</td><td class='no'>—</td><td class='yes'>RL</td><td class='note'></td></tr><tr><td class='res'>gse279180 activity 3stage</td><td class='yes'>Control</td><td class='no'>—</td><td class='no'>—</td><td class='yes'>Chronic Active</td><td class='yes'>Chronic Inactive</td><td class='no'>—</td><td class='note'></td></tr><tr><td class='res'>gse279181 lesiontype 3stage</td><td class='yes'>Control</td><td class='no'>—</td><td class='no'>—</td><td class='yes'>Chronic Active</td><td class='yes'>Chronic Inactive</td><td class='no'>—</td><td class='note'></td></tr><tr><td class='res'>gse277435 visium</td><td class='no'>—</td><td class='yes'>NAWM</td><td class='yes'>active</td><td class='yes'>CAL</td><td class='yes'>CI</td><td class='yes'>remyelinated</td><td class='note'>Visium sections; lesion labels nominal</td></tr><tr><td class='res'>gse281805 zone 4stage</td><td class='no'>—</td><td class='yes'>NAWM</td><td class='yes'>active center</td><td class='yes'>mixed rim</td><td class='no'>—</td><td class='yes'>BRL rim</td><td class='note'>zone axis: rim / centre / NAWM, not a stage sequence</td></tr><tr><td class='res'>gse149326 area 4stage</td><td class='no'>—</td><td class='yes'>NAWM</td><td class='yes'>WML</td><td class='no'>—</td><td class='no'>—</td><td class='yes'>GML</td><td class='note'>area axis on LCM bulk: lesion vs normal-appearing, not activity</td></tr></tbody></table></div>
+
+<h2>3. Does a stage model travel?</h2>
+<p class="hint">Donor-blocked, conformal abstention at &alpha; = 0.10. Open question answered
+here: a model that works inside one resource does not carry its ordering to another, and the
+abstention rate says so before the accuracy does.</p>
+<div class="tbl"><table>
+<thead><tr><th>transfer</th><th class="n">train n</th><th class="n">test n</th>
+<th class="n">top-1</th><th class="n">baseline</th><th class="n">p</th>
+<th class="n">set size</th><th class="n">abstain</th></tr></thead>
+<tbody><tr><td>Macnair → GSE118257, six stages</td><td class='n'>64</td><td class='n'>16</td><td class='n'>0.188</td><td class='n'>0.312</td><td class='n'>0.51</td><td class='n'>5.62</td><td class='n'>1.00</td></tr>
+<tr><td>Macnair → GSE118257, lesion stages only</td><td class='n'>41</td><td class='n'>8</td><td class='n'>0.375</td><td class='n'>0.375</td><td class='n'>0.36</td><td class='n'>3.88</td><td class='n'>1.00</td></tr>
+<tr><td>GSE118257 → Macnair, lesion stages only</td><td class='n'>8</td><td class='n'>62</td><td class='n'>0.210</td><td class='n'>0.339</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td></tr>
+<tr><td>cohort identity (control)</td><td class='n'>108</td><td class='n'>108</td><td class='n'>0.991</td><td class='n'>0.852</td><td class='n'>—</td><td class='n'>—</td><td class='n'>0.00</td></tr></tbody></table></div>
+
+<h2>4. Is the floor calibrated?</h2>
+<p class="hint">Two composition tests whose floors were fixed before the test ran: one effect
+large enough to clear 24.3 points, one far too small. The framework has to get both right.</p>
+<div class="tbl"><table>
+<thead><tr><th>test</th><th class="n">n1</th><th class="n">n2</th><th class="n">MDE80</th>
+<th class="n">observed</th><th class="n">p</th><th class="n">clears floor</th><th class="n">p</th></tr></thead>
+<tbody><tr><td>GSE277430 OLIGO fraction</td><td class='n'>7</td><td class='n'>6</td><td class='n'>0.243</td><td class='n'>0.271</td><td class='n'>0.001</td><td class='n'>yes</td><td class='n'>0.00058</td></tr>
+<tr><td>Macnair OPC fraction AL vs RL</td><td class='n'>14</td><td class='n'>8</td><td class='n'>0.038</td><td class='n'>0.018</td><td class='n'>0.697</td><td class='n'>no</td><td class='n'>0.697</td></tr></tbody></table></div>
+
+<h2>5. Vocabulary found in each bundled design</h2>
+<p class="hint">Extracted from the design tables that ship with the tool, so the ledger above
+cannot disagree with them.</p>
+<div class="tbl"><table><thead><tr><th>design</th><th>stage levels</th></tr></thead>
+<tbody><tr><td class='res'>gse118257 ol 5stage</td><td class='note'>A, CA, CI, NAWM, RM</td></tr>
+<tr><td class='res'>gse118257 ol binary</td><td class='note'>NAWM, lesion</td></tr>
+<tr><td class='res'>gse149326 area 4stage</td><td class='note'>GML, NAGM, NAWM, WML</td></tr>
+<tr><td class='res'>gse231584 atac binary</td><td class='note'>NAWM, lesion</td></tr>
+<tr><td class='res'>gse231586 lesiontype 3stage</td><td class='note'>CA, NAWM, RL</td></tr>
+<tr><td class='res'>gse277430 cortex 3stage</td><td class='note'>Demyelinated cortex, Myelinated cortex, Normal cortex</td></tr>
+<tr><td class='res'>gse277430 cortex MS 2stage</td><td class='note'>Demyelinated cortex, Myelinated cortex</td></tr>
+<tr><td class='res'>gse277435 visium binary</td><td class='note'>NAWM, lesion</td></tr>
+<tr><td class='res'>gse279180 activity 3stage</td><td class='note'>Chronic Active, Chronic Inactive, Control</td></tr>
+<tr><td class='res'>gse279181 lesiontype 3stage</td><td class='note'>Chronic Active, Chronic Inactive, Control</td></tr>
+<tr><td class='res'>gse281805 zone 4stage</td><td class='note'>BRL rim, NAWM, active center, mixed rim</td></tr>
+<tr><td class='res'>macnair wm</td><td class='note'>AL, CAL, CIL, NAWM, RL, WM</td></tr></tbody></table></div>
+
+<h2>6. Reproduce</h2>
+<pre>pip install stagemde
+stagemde design ./your_design.tsv      # samples + donors -> mode, df, threshold
+stagemde mde ./your_design.tsv         # MDE50 / MDE80 + power curve
+stagemde transfer ./pseudobulk.tsv --design ./design.tsv --label stage
+stagemde selftest                      # recomputes the bundled ledger</pre>
+<p class="hint">Your design table needs two columns: <code>sample</code> and
+<code>stage</code>, plus <code>donor</code> when donors are known. That is enough to know
+whether the question is answerable before any expression matrix is downloaded.</p>
+
+<footer>
+Built from <code>table1_staged_resources.tsv</code>, <code>p25_crosscohort.json</code>,
+<code>p26_mde_predictions.tsv</code> and the bundled design tables. Every number on this page
+is regenerated by <code>scripts/p27_portal.py</code>; nothing is typed by hand.
+</footer>
+</div>
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#ledger tbody tr'));
+  var cnt = document.getElementById('cnt');
+  function apply() {
+    var t = q.value.toLowerCase(), n = 0;
+    rows.forEach(function (r) {
+      var hit = r.textContent.toLowerCase().indexOf(t) >= 0;
+      r.style.display = hit ? '' : 'none';
+      if (hit) n++;
+    });
+    cnt.textContent = n + ' of ' + rows.length + ' rows';
+  }
+  q.addEventListener('input', apply);
+  apply();
+
+  var table = document.getElementById('ledger'), dir = {};
+  Array.prototype.forEach.call(table.tHead.rows[0].cells, function (th, i) {
+    th.addEventListener('click', function () {
+      dir[i] = !dir[i];
+      var body = table.tBodies[0];
+      var sorted = rows.slice().sort(function (a, b) {
+        var x = a.cells[i].textContent.trim(), y = b.cells[i].textContent.trim();
+        var nx = parseFloat(x), ny = parseFloat(y);
+        var cmp = (!isNaN(nx) && !isNaN(ny)) ? nx - ny : x.localeCompare(y);
+        return dir[i] ? cmp : -cmp;
+      });
+      sorted.forEach(function (r) { body.appendChild(r); });
+    });
+  });
+})();
+</script>
+</body></html>

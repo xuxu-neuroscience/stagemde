@@ -1,0 +1,24 @@
+[
+ {
+  "dataset": "OL",
+  "n_samples": 11,
+  "n_donors": 3,
+  "n_lesion": 8,
+  "n_nawm": 3,
+  "r2_stage_binary": 0.07082053779464806,
+  "null_mean": 0.09960057634178092,
+  "null_p95": 0.23434690734642238,
+  "p": 0.5915
+ },
+ {
+  "dataset": "ALL",
+  "n_samples": 12,
+  "n_donors": 4,
+  "n_lesion": 9,
+  "n_nawm": 3,
+  "r2_stage_binary": 0.07926586034174825,
+  "null_mean": 0.08973868979196133,
+  "null_p95": 0.24242876036918168,
+  "p": 0.441
+ }
+]

@@ -1,0 +1,31 @@
+﻿{
+  "query": "multiple sclerosis cross-cohort",
+  "mode": "all",
+  "synonym_source": "core.SYNONYMS + 内置增强表",
+  "fts_query": "(\"multiple\"*) AND (\"sclerosis\"*) AND (\"cross-cohort\"*)",
+  "expanded": [],
+  "unmapped_chinese_terms": [],
+  "filters": {
+    "year": null,
+    "journal": null,
+    "author": null,
+    "status": null
+  },
+  "total_docs": 1,
+  "returned": 1,
+  "results": [
+    {
+      "doc_id": "3a5dd1a31d63aefaa333e8ffa29d65ea49a502f5174631124b43f3a37ddb6d18",
+      "title": "PMID42331233 NeurobiolDis 2026 Zhu",
+      "year": "2026",
+      "journal": "",
+      "review_status": "未精读",
+      "best_page": 7,
+      "section": "图注候选页",
+      "snippet": " … CNS, central nervous system; MS, [multiple] [sclerosis]; PCA, principal component analysis; RUV4, remove unwanted variation 4; DEGs, differentially expressed genes; \ncDEGs, concordant differentially expressed genes; dDEGs, discordant differentially expressed genes … ",
+      "pages_hit": 1,
+      "authors": [],
+      "pdf_path": "D:/研究生/taolab/文献/2026.10/PMID42331233_NeurobiolDis_2026_Zhu.pdf"
+    }
+  ]
+}

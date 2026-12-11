@@ -1,0 +1,24 @@
+{
+ "n_barcodes": 11165,
+ "n_peaks": 121505,
+ "barcodes_with_dash": 2000,
+ "barcode_examples": [
+  "AAACGAAAGGCAGATC-3",
+  "AAACGAAAGGTGAACC-4",
+  "AAACGAAAGGTTCGAG-8",
+  "AAACGAAAGGTTGACG-1",
+  "AAACGAAAGTCTGGGA-1"
+ ],
+ "suffix_tags": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9"
+ ],
+ "n_suffix_tags": 9
+}

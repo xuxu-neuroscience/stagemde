@@ -1,0 +1,11 @@
+﻿resource	samples	ms_donors	donor_field	stage_scheme	stage_labels	modality	mode	df	mde50	mde80	mde80_focused	r2_threshold_sample	peak_power	note
+GSE281805	232	26	title prefix	zone	4	GeoMx spatial	nested	3/203	0.0274999999999999	0.05875	0.04	0.0376740943689242	1.0	rim / centre / NAWM AOIs inside blocks; 26 donors from title prefixes
+Macnair 2025 (WM)	92	47	explicit	activity	6	snRNA (10x 3')	nested	4/41	0.1815384615384615	0.2875	0.1625	0.202332704952506	1.0	reference design; 4 of 5 stage contrasts are testable within donor
+GSE149326	43	11	explicit	area	4	LCM bulk	nested	3/29	0.1556521739130435	0.3	0.2	0.232846642766749	1.0	WML/GML/NAWM/NAGM, not the activity axis
+GSE277430	19	13	explicit	cortex	3	snRNA	between	2/16	0.2613636363636363	0.39375	0.31875	0.3123439780663678	0.99	cortical demyelination, not the activity axis; 1 sample/donor
+GSE279181	18	not exposed	none	activity	3	Visium	between	2/15	0.2724999999999999	0.43125	0.35625	0.3292984130754788	0.995	no donor field; 12 MS sections from <=6 donors by age -> MDE is optimistic
+GSE279180	16	not exposed	none	activity	3	snRNA	between	2/13	0.2914893617021276	0.4875	0.39375	0.3692728307045886	0.945	activity axis hidden under the key 'genotype'; no donor field
+GSE118257	11	4	explicit	activity	5	snRNA	nested	1/7	0.4078125	0.6	0.6	0.4440671094610178	0.82	5-stage test has 35% peak power; only the lesion/NAWM contrast is usable
+GSE231584	7	4	explicit	activity	4	snATAC	between	1/5	0.4368421052631579			0.5692585318618988	0.685	4 labels, 7 MS samples / 4 donors -> only lesion vs NAWM identifiable
+GSE231586	8	1	inferred	activity	3	spatial	nested	2/5	0.538235294117647			0.6982911831727417	0.605	single inferred donor (all age 61, one harvest batch)
+GSE277435	12	7	explicit	activity	5	Visium	nested	1/4	0.528			0.6583721538643489	0.62	8 lesion : 4 control; 3 controls include cortex

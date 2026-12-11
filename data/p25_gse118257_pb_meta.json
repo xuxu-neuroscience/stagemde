@@ -1,0 +1,6 @@
+{
+ "n_genes": 21581,
+ "n_samples": 16,
+ "n_donors": 8,
+ "min_nuclei_per_sample": 30
+}

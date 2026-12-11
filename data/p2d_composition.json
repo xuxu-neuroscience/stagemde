@@ -1,0 +1,25 @@
+{
+ "n_groups": 73,
+ "opc_by_stage": {
+  "AL": 0.0483,
+  "CAL": 0.0423,
+  "CIL": 0.0308,
+  "NAWM": 0.0606,
+  "RL": 0.0302,
+  "WM": 0.0638
+ },
+ "n_by_stage": {
+  "AL": 14,
+  "CAL": 13,
+  "CIL": 8,
+  "NAWM": 17,
+  "RL": 8,
+  "WM": 13
+ },
+ "amsterdam_kruskal_H": 2.4691186139149863,
+ "amsterdam_kruskal_p": 0.78113851757746,
+ "spearman_rho": -0.029164478455052593,
+ "spearman_p": 0.8249352268790263,
+ "amsterdam_spread": 0.005051494737052772,
+ "permutation_p": 0.697
+}

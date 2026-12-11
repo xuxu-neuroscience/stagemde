@@ -1,0 +1,2 @@
+n_samples	n_donors	obs_unique_stage	null_stage_mean	null_stage_p95	p_stage	obs_unique_donor	null_donor_mean	null_donor_p95	p_donor	n_perm
+92	47	0.005202444628907153	0.008961948782698324	0.01631501881596827	0.804	0.6481635785242056	0.08521598838501032	0.1609228250554567	0.0	500

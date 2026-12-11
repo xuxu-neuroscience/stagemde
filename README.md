@@ -1,0 +1,136 @@
+# Where a lesion label sits sets what a study can see
+
+Code, design tables and manuscript source for a measurement audit of the multiple sclerosis
+lesion-stage axis.
+
+The claim the repository exists to make checkable: **a study's detection floor is set by where
+its lesion label is attached**, not by sample size or platform. On the same disease and the
+same tissue, a whole-lesion label needs a 28.8% true stage effect to reach 80% power, whereas a
+within-section zone label reaches 5.9% — with 21 fewer donors.
+
+Two halves, one tool:
+
+- `stagemde mde` answers *could this design see the effect at all?* — before any data are
+  downloaded. It reads only two columns, `stage` and `donor`.
+- `stagemde transfer` answers *does what I trained actually transfer, and when should it
+  decline to answer?* — conformal prediction sets with an explicit abstention rate.
+
+## Install
+
+```bash
+python -m venv .venv
+.venv/Scripts/activate        # Windows;  source .venv/bin/activate on macOS/Linux
+pip install -e ".[test]"
+stagemde --version            # 1.3.0
+```
+
+## Quick start
+
+Nothing below needs a download, except the `transfer` example, which needs the pseudobulk matrix
+that `scripts/p17_pseudobulk.py` builds from the Macnair et al. atlas.
+
+```bash
+# what is this design, and is the stage contrast even identifiable?
+stagemde design --input data/designs/macnair_wm.tsv
+
+# minimum detectable effect, power curve, and a sentence for the Methods
+stagemde mde --input data/designs/macnair_wm.tsv --reps 100 --B 200 --sentence
+
+# every design table in a directory -> one ledger
+stagemde batch --dir data/designs
+
+# MDE for a two-group composition comparison (7 donors vs 6)
+stagemde twogroup --n1 7 --n2 6
+
+# conformal stage transfer with abstention
+stagemde transfer --matrix data/pb_ol.tsv.gz --design data/pb_design.tsv --label stage
+
+# reproduce the published design table from the bundled tables (no data needed)
+stagemde selftest
+```
+
+A design table is two columns (plus any extra columns you want carried through):
+
+```
+stage	donor
+AL	D01
+NAWM	D01
+CIL	D07
+```
+
+## What is in here
+
+| Path | What it is |
+| --- | --- |
+| `stagemde/` | the package: design parsing, MDE simulation, grouped conformal transfer |
+| `stagemde/designs/` | 12 bundled design tables + 3 source label vocabularies (shipped in the wheel) |
+| `data/` | derived tables the audits read: census, crosswalk, detection floors, transfer results |
+| `figures/` | the six manuscript figures, PNG and PDF |
+| `scripts/` | one script per analysis, numbered in the order the claims were built |
+| `tests/` | 12 pytest tests: design parsing, MDE monotonicity, unreachable designs, conformal behaviour |
+| `paper_*.md` | manuscript source, one file per section |
+| `manuscript_genome_biology.md` | the assembled submission |
+| `portal/index.html` | self-contained, offline portal; no external requests |
+| `additional_file_1.xlsx` | Supplementary Tables S1–S9 |
+
+## Reproduce every check
+
+```powershell
+.\reproduce.ps1                 # build + all audits + tests
+.\reproduce.ps1 -SubmissionReady  # additionally require every human field to be filled
+```
+
+On macOS/Linux run the same scripts directly with `python`:
+
+```bash
+python scripts/p44_build_manuscript.py
+python scripts/p29_section_number_audit.py   # every number in the text traced to a table
+python scripts/p9_skeleton_claims_check.py   # 168 assertions over the headline numbers
+python scripts/p45_manuscript_check.py       # journal format, citations, figure legends
+python scripts/p27_check_portal.py           # portal contents
+python -m pytest -q
+```
+
+The audits are the point. `p29` builds a per-section pool of the tables a section cites and
+fails on any number it cannot trace; `p9` re-derives each headline number from its source
+table and compares, so a stale sentence fails the build rather than the review.
+
+## Data
+
+Everything analysed is public: GSE118257, GSE149326, GSE231584, GSE231586, GSE277430,
+GSE277435, GSE279180, GSE279181, GSE281805, plus the published Macnair et al. white-matter
+atlas. No controlled-access or individual-level data are redistributed here. Raw GEO archives
+are not committed (see `.gitignore`); each script records the accession it fetched and the
+matrix it expects.
+
+## Before submitting
+
+Six items cannot be derived from the analysis and live in one place:
+
+```
+data/submission_info.tsv          # funding, contributions, acknowledgements, repository URL
+data/submission_authors.tsv       # authors, affiliations, corresponding e-mail, CRediT roles
+data/submission_affiliations.tsv
+```
+
+Fill them, then:
+
+```bash
+python scripts/p49_apply_metadata.py     # validates, renders the title page and Declarations,
+                                         # writes CITATION.cff and submission_title_page.txt
+python scripts/p44_build_manuscript.py   # rebuild
+python scripts/p45_manuscript_check.py --submission-ready
+```
+
+`p49` refuses to write anything while a required field is empty, and
+`scripts/p49_selftest.py` exercises the whole path with dummy authors and restores the files
+byte-for-byte.
+
+## Citation
+
+`CITATION.cff` is generated from the same metadata as the manuscript, so it cannot drift from
+the author list. Until the article is published, cite the repository; after, cite both.
+
+## Licence
+
+MIT for code; CC BY 4.0 for the article text, figures and tables.

@@ -1,0 +1,24 @@
+﻿sample	gsm	tissue	case	diagnosis	stage	bank	age	pmi	sex
+WM, s25	GSM8522352	WM	1994_060	Non-neurological control	Normal White Matter	NBB	45	8.5	M
+WM, s26	GSM8522353	WM	2017_005	Non-neurological control	Normal White Matter	NBB	60	5.5	F
+WM, s27	GSM8522354	WM	2017_124	Non-neurological control	Normal White Matter	NBB	55	7.5	F
+WM, s31	GSM8522355	WM	2009_003	Non-neurological control	Normal White Matter	NBB	62	7	M
+Cortex, s35	GSM8522356	Cortex	2008_074	Progressive MS	Demyelinated cortex	NBB	40	9	F
+Cortex, s39	GSM8522357	Cortex	2012_113	Progressive MS	Demyelinated cortex	NBB	59	10.5	M
+Cortex, s41	GSM8522358	Cortex	2011_069	Non-neurological control	Normal cortex	NBB	49	6	M
+Cortex, s42	GSM8522359	Cortex	2013_015	Progressive MS	Demyelinated cortex	NBB	56	9.5	M
+Cortex, s43	GSM8522360	Cortex	2012_002	Non-neurological control	Normal cortex	NBB	55	7	M
+Cortex, s44	GSM8522361	Cortex	2009_067	Progressive MS	Demyelinated cortex	NBB	44	12	M
+Cortex, s45	GSM8522362	Cortex	2013_047	Progressive MS	Demyelinated cortex	NBB	48	11.5	F
+Cortex, s46	GSM8522363	Cortex	RM277	Progressive MS	Myelinated cortex	Rocky Mountain Brain Bank	35	3	F
+Cortex, s47	GSM8522364	Cortex	2017_124	Non-neurological control	Normal cortex	NBB	55	7.5	F
+Cortex, s48	GSM8522365	Cortex	2016_113	Progressive MS	Myelinated cortex	NBB	61	10.5	F
+Cortex, s49	GSM8522366	Cortex	2009_034	Progressive MS	Myelinated cortex	NBB	45	7.5	M
+Cortex, s51	GSM8522367	Cortex	2015_082	Progressive MS	Demyelinated cortex	NBB	47	8.5	F
+Cortex, s53	GSM8522368	Cortex	2004_055	Progressive MS	Demyelinated cortex	NBB	43	10.5	F
+Cortex, s54	GSM8522369	Cortex	2014_043	Non-neurological control	Normal cortex	NBB	60	8	F
+Cortex, s55	GSM8522370	Cortex	2006_041	Progressive MS	Myelinated cortex	NBB	63	7	M
+Cortex, s57	GSM8522371	Cortex	2017_005	Non-neurological control	Normal cortex	NBB	60	5.5	F
+Cortex, s60	GSM8522372	Cortex	2011_110	Progressive MS	Myelinated cortex	NBB	67	11	M
+Cortex, s65	GSM8522373	Cortex	1996_014	Non-neurological control	Normal cortex	NBB	54	8	F
+Cortex, s69	GSM8522374	Cortex	TNU028	Progressive MS	Myelinated cortex	NINDS/NIH	69	24	F

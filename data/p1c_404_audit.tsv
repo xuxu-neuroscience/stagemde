@@ -1,0 +1,11 @@
+accession	n_files	files	n_series_suppl	series_suppl	n_sra	verdict	http	mst
+GSE344578	2	GSE344578_RAW.tar|filelist.txt	1	ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE344nnn/GSE344578/suppl/GSE344578_RAW.tar	0	A_processed_available	ok	ok
+GSE264094	3	GSE264094_Hs_R_NGS_WTA_v1.0.pkc.gz|GSE264094_RAW.tar|filelist.txt	2	ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE264nnn/GSE264094/suppl/GSE264094_Hs_R_NGS_WTA_v1.0.pkc.gz|ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE264nnn/GSE264094/sup	0	A_processed_available	ok	ok
+GSE247134	3	GSE247134_RAW.tar|GSE247134_csf_NAR_MS_IIH.rds.gz|filelist.txt	2	ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE247nnn/GSE247134/suppl/GSE247134_RAW.tar|ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE247nnn/GSE247134/suppl/GSE247134_csf_	0	A_processed_available	ok	ok
+GSE231585	2	GSE231585_RAW.tar|filelist.txt	1	ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE231nnn/GSE231585/suppl/GSE231585_RAW.tar	0	A_processed_available	ok	ok
+GSE208747	9	GSE208747_BrainA1_full.png.gz|GSE208747_BrainA2_full.png.gz|GSE208747_BrainM1_full.png.gz|GSE208747_BrainM2_full.png.gz|GSE208747_BrainM3_full.png.gz|GSE208747_Hs_R_NGS_WTA_v1.0.pkc.gz|GSE208747_JKO_MKO_Expt_1_20230912T0	8	ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208747/suppl/GSE208747_BrainA1_full.png.gz|ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208747/suppl/GS	0	A_processed_available	ok	ok
+GSE179427	3	GSE179427_RAW.tar|GSE179427_countmtx.csv.gz|filelist.txt	2	ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179427/suppl/GSE179427_RAW.tar|ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179427/suppl/GSE179427_coun	1	A_processed_available	ok	ok
+GSE180759	2	GSE180759_annotation.txt.gz|GSE180759_expression_matrix.csv.gz	2	ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180759/suppl/GSE180759_annotation.txt.gz|ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE180nnn/GSE180759/suppl/GSE1	1	A_processed_available	ok	ok
+GSE133028	2	GSE133028_RAW.tar|filelist.txt	1	ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133028/suppl/GSE133028_RAW.tar	1	A_processed_available	ok	ok
+GSE130105	2	GSE130105_RAW.tar|filelist.txt	1	ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE130nnn/GSE130105/suppl/GSE130105_RAW.tar	1	A_processed_available	ok	ok
+GSE129762	2	GSE129762_RAW.tar|filelist.txt	1	ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE129nnn/GSE129762/suppl/GSE129762_RAW.tar	1	A_processed_available	ok	ok

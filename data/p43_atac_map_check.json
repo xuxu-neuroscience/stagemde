@@ -1,0 +1,153 @@
+{
+ "n_suffixes": 9,
+ "order_matches_series_matrix": true,
+ "spearman_fragments_vs_spots": 0.5833,
+ "p_fragments_vs_spots": 0.0992,
+ "spearman_cells_vs_spots": 0.7,
+ "p_cells_vs_spots": 0.0358,
+ "mean_r_same_donor": 0.4466,
+ "mean_r_different_donor": 0.272,
+ "same_donor_pair_ranks": [
+  4,
+  10,
+  16,
+  21
+ ],
+ "top3_pairs": [
+  "C1_WM vs MS6_RL r=0.7652",
+  "MS1_NAWN vs MS6_RL r=0.7473",
+  "C1_WM vs MS1_NAWN r=0.7309"
+ ],
+ "jaccard_same_donor": 0.6975,
+ "jaccard_different_donor": 0.7007,
+ "jaccard_same_donor_ranks": [
+  10,
+  12,
+  13,
+  34
+ ],
+ "jaccard_top3": [
+  "C1_WM vs MS6_RL J=0.7541",
+  "C1_WM vs MS1_NAWN J=0.7418",
+  "MS3_CA vs MS6_RL J=0.7417"
+ ],
+ "samples": [
+  {
+   "suffix": 1,
+   "title": "C1_WM",
+   "donor": "C1",
+   "lesion": "WM",
+   "age": "35",
+   "pmd": "22",
+   "srx": "SRX20209824",
+   "spots": 642112914,
+   "cells": 5995,
+   "fragments": 85117351,
+   "peaks_detected": 5995
+  },
+  {
+   "suffix": 2,
+   "title": "C4_WM",
+   "donor": "C4",
+   "lesion": "WM",
+   "age": "50",
+   "pmd": "-",
+   "srx": "SRX20209825",
+   "spots": 66157300,
+   "cells": 282,
+   "fragments": 2222751,
+   "peaks_detected": 282
+  },
+  {
+   "suffix": 3,
+   "title": "MS1_NAWN",
+   "donor": "MS1",
+   "lesion": "NAWM",
+   "age": "39",
+   "pmd": "21",
+   "srx": "SRX20209826",
+   "spots": 95212033,
+   "cells": 1709,
+   "fragments": 19400731,
+   "peaks_detected": 1709
+  },
+  {
+   "suffix": 4,
+   "title": "MS3_CA",
+   "donor": "MS3",
+   "lesion": "CA",
+   "age": "61",
+   "pmd": "21",
+   "srx": "SRX20209827",
+   "spots": 68753637,
+   "cells": 810,
+   "fragments": 11336306,
+   "peaks_detected": 810
+  },
+  {
+   "suffix": 5,
+   "title": "MS3_NAWM",
+   "donor": "MS3",
+   "lesion": "NAWM",
+   "age": "61",
+   "pmd": "21",
+   "srx": "SRX20209828",
+   "spots": 172070601,
+   "cells": 594,
+   "fragments": 5381884,
+   "peaks_detected": 594
+  },
+  {
+   "suffix": 6,
+   "title": "MS6_CA",
+   "donor": "MS6",
+   "lesion": "CA",
+   "age": "42",
+   "pmd": "15",
+   "srx": "SRX20209829",
+   "spots": 300620077,
+   "cells": 791,
+   "fragments": 4782008,
+   "peaks_detected": 791
+  },
+  {
+   "suffix": 7,
+   "title": "MS6_NAWM",
+   "donor": "MS6",
+   "lesion": "NAWM",
+   "age": "42",
+   "pmd": "15",
+   "srx": "SRX20209830",
+   "spots": 46997135,
+   "cells": 142,
+   "fragments": 1060868,
+   "peaks_detected": 142
+  },
+  {
+   "suffix": 8,
+   "title": "MS6_RL",
+   "donor": "MS6",
+   "lesion": "RL",
+   "age": "42",
+   "pmd": "15",
+   "srx": "SRX20209831",
+   "spots": 47175628,
+   "cells": 737,
+   "fragments": 7651213,
+   "peaks_detected": 737
+  },
+  {
+   "suffix": 9,
+   "title": "MS7_RL",
+   "donor": "MS7",
+   "lesion": "RL",
+   "age": "50",
+   "pmd": "8",
+   "srx": "SRX20209832",
+   "spots": 47714983,
+   "cells": 105,
+   "fragments": 774308,
+   "peaks_detected": 105
+  }
+ ]
+}

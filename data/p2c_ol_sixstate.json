@@ -1,0 +1,102 @@
+[
+ {
+  "cluster": "Oligo_A",
+  "cells": 14604,
+  "score_OPC": 0.0031809171196073294,
+  "score_COP": 0.7694412469863892,
+  "score_NFOL": 0.5709970593452454,
+  "score_MFOL": 0.4795598089694977,
+  "score_MOL": 2.2985007762908936,
+  "assigned": "MOL"
+ },
+ {
+  "cluster": "Oligo_B",
+  "cells": 42953,
+  "score_OPC": 0.0006962422048673034,
+  "score_COP": 0.7293180227279663,
+  "score_NFOL": 0.5780434012413025,
+  "score_MFOL": 0.447600781917572,
+  "score_MOL": 2.331875801086426,
+  "assigned": "MOL"
+ },
+ {
+  "cluster": "Oligo_C",
+  "cells": 44930,
+  "score_OPC": 0.000843868067022413,
+  "score_COP": 0.6484673023223877,
+  "score_NFOL": 0.6672462224960327,
+  "score_MFOL": 0.3760351836681366,
+  "score_MOL": 2.3733222484588623,
+  "assigned": "MOL"
+ },
+ {
+  "cluster": "Oligo_D",
+  "cells": 25359,
+  "score_OPC": 0.0019449535757303238,
+  "score_COP": 0.47890782356262207,
+  "score_NFOL": 0.781719446182251,
+  "score_MFOL": 0.3701065182685852,
+  "score_MOL": 2.492849826812744,
+  "assigned": "MOL"
+ },
+ {
+  "cluster": "Oligo_E",
+  "cells": 35760,
+  "score_OPC": 0.0012730533489957452,
+  "score_COP": 0.5317413210868835,
+  "score_NFOL": 0.4272844195365906,
+  "score_MFOL": 0.21931973099708557,
+  "score_MOL": 1.7989450693130493,
+  "assigned": "MOL"
+ },
+ {
+  "cluster": "Oligo_F",
+  "cells": 5515,
+  "score_OPC": 0.0012969571398571134,
+  "score_COP": 0.6653516292572021,
+  "score_NFOL": 0.4665757119655609,
+  "score_MFOL": 0.3575705587863922,
+  "score_MOL": 1.8390634059906006,
+  "assigned": "MOL"
+ },
+ {
+  "cluster": "Oligo_G",
+  "cells": 22040,
+  "score_OPC": 0.002129437169060111,
+  "score_COP": 0.7815389633178711,
+  "score_NFOL": 0.5135646462440491,
+  "score_MFOL": 0.31183868646621704,
+  "score_MOL": 1.528773307800293,
+  "assigned": "MOL"
+ },
+ {
+  "cluster": "OPC_1",
+  "cells": 9487,
+  "score_OPC": 1.3378714323043823,
+  "score_COP": 0.5478013157844543,
+  "score_NFOL": 0.7292432188987732,
+  "score_MFOL": 0.1336173415184021,
+  "score_MOL": 0.38014018535614014,
+  "assigned": "OPC"
+ },
+ {
+  "cluster": "OPC_2",
+  "cells": 3080,
+  "score_OPC": 0.8659487366676331,
+  "score_COP": 0.3669300675392151,
+  "score_NFOL": 0.45768246054649353,
+  "score_MFOL": 0.08291703462600708,
+  "score_MOL": 0.3615570068359375,
+  "assigned": "OPC"
+ },
+ {
+  "cluster": "COP",
+  "cells": 404,
+  "score_OPC": 0.5961350798606873,
+  "score_COP": 1.2305338382720947,
+  "score_NFOL": 1.7294855117797852,
+  "score_MFOL": 0.08188562840223312,
+  "score_MOL": 1.0026493072509766,
+  "assigned": "NFOL"
+ }
+]

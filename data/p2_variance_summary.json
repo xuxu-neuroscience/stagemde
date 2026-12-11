@@ -1,0 +1,93 @@
+[
+ {
+  "label": "OL",
+  "n_samples": 92,
+  "n_donors": 47,
+  "cells": 191804,
+  "w_stage": 0.03692507972370793,
+  "w_donor": 0.6867919375855195,
+  "w_bank": 0.04175821798992864,
+  "w_joint": 0.6714074556600085,
+  "w_unique_stage": 0.005202444628907153,
+  "w_unique_donor": 0.6481635785242056,
+  "cramersV_stage_bank": 0.545918298160046
+ },
+ {
+  "label": "AST",
+  "n_samples": 92,
+  "n_donors": 47,
+  "cells": 41842,
+  "w_stage": 0.03677759036937197,
+  "w_donor": 0.7261446734767653,
+  "w_bank": 0.04217224761862724,
+  "w_joint": 0.7205376236832557,
+  "w_unique_stage": 0.005418602248613704,
+  "w_unique_donor": 0.6838412945093504,
+  "cramersV_stage_bank": 0.545918298160046
+ },
+ {
+  "label": "MG",
+  "n_samples": 92,
+  "n_donors": 47,
+  "cells": 40151,
+  "w_stage": 0.017812494245812438,
+  "w_donor": 0.7504622016407072,
+  "w_bank": 0.03538144496479179,
+  "w_joint": 0.7580736488526979,
+  "w_unique_stage": 0.010763209674756817,
+  "w_unique_donor": 0.7549500354556953,
+  "cramersV_stage_bank": 0.545918298160046
+ },
+ {
+  "label": "OPC",
+  "n_samples": 92,
+  "n_donors": 47,
+  "cells": 12971,
+  "w_stage": 0.028481589366196998,
+  "w_donor": 0.5120650972868558,
+  "w_bank": 0.013165840143280497,
+  "w_joint": 0.4905787723378567,
+  "w_unique_stage": 0.004993383467673203,
+  "w_unique_donor": 0.5065784393404433,
+  "cramersV_stage_bank": 0.545918298160046
+ },
+ {
+  "label": "ALL",
+  "n_samples": 92,
+  "n_donors": 47,
+  "cells": 335694,
+  "w_stage": 0.04087916056673307,
+  "w_donor": 0.6595302189544036,
+  "w_bank": 0.04045771768392457,
+  "w_joint": 0.6581913374097581,
+  "w_unique_stage": 0.012221266404524544,
+  "w_unique_donor": 0.6228178337529192,
+  "cramersV_stage_bank": 0.545918298160046
+ },
+ {
+  "label": "OL_Amsterdam",
+  "n_samples": 59,
+  "n_donors": 30,
+  "cells": 137810,
+  "w_stage": 0.020492334230837208,
+  "w_donor": 0.5506881794871256,
+  "w_bank": 0.0,
+  "w_joint": 0.5205724445671827,
+  "w_unique_stage": 0.00491444712848585,
+  "w_unique_donor": 0.5512556325425643,
+  "cramersV_stage_bank": NaN
+ },
+ {
+  "label": "OL_UK",
+  "n_samples": 20,
+  "n_donors": 7,
+  "cells": 35922,
+  "w_stage": -0.014031107402255454,
+  "w_donor": 0.49545911330757436,
+  "w_bank": 0.0,
+  "w_joint": 0.481830790872812,
+  "w_unique_stage": 0.026110043095844436,
+  "w_unique_donor": 0.5701467259782872,
+  "cramersV_stage_bank": NaN
+ }
+]

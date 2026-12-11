@@ -1,0 +1,24 @@
+﻿sample_id	donor	pathology	stage3	tissue	bank	is_ms	in_cortex_design
+11_69_control_cortex_martina_ref_CR6_1	2011-069	control cortex	control	cortex	HSR	0	1
+12_002_control_cortex_martina_ref_CR6_1	2012-002	control cortex	control	cortex	HSR	0	1
+13_15_PLA15_MS_cortex_martina_ref_CR6_1	2013-015	demyelinated cortex	demyelinated	cortex	HSR	1	1
+13_47_PLA13_8_MS_cortex_martina_ref_CR6_1	2013-047	demyelinated cortex	demyelinated	cortex	HSR	1	1
+16_113_control_cx_martina_ref_CR6_1	2016-113	myelinated cortex	myelinated	cortex	HSR	1	1
+17_124_control_cx_martina_ref_CR6_1	2017-124	control cortex	control	cortex	HSR	0	1
+9_34_PLA1_cx_martina_ref_CR6_1	2009-034	myelinated cortex	myelinated	cortex	HSR	1	1
+9_67_MS_cortex_martina_ref_CR6_1	2009-067	demyelinated cortex	demyelinated	cortex	HSR	1	1
+MA8483-11_all	2011-110	myelinated cortex	myelinated	cortex	NIH	1	1
+MA8483-16_all	1996-014	control cortex	control	cortex	NIH	0	1
+MA8483-20_all	TNU028	myelinated cortex	myelinated	cortex	NIH	1	1
+MA8483-2_all	2015-082	demyelinated cortex	demyelinated	cortex	NIH	1	1
+MA8483-4_all	2004-055	demyelinated cortex	demyelinated	cortex	NIH	1	1
+MA8483-5_all	2014-043	control cortex	control	cortex	NIH	0	1
+MA8483-6_all	2006-041	myelinated cortex	myelinated	cortex	NIH	1	1
+MA8483-8_all	2017-005	control cortex	control	cortex	NIH	0	1
+RM277_frontal_cx_martina_ref_CR6_1	RM277	myelinated cortex	myelinated	cortex	HSR	1	1
+s25	1994-060	control WM	control	wm	NIH	0	0
+s26	2017-005	control WM	control	wm	NIH	0	0
+s27	2017-124	control WM	control	wm	NIH	0	0
+s31	2009-003	control WM	control	wm	NIH	0	0
+s35_dem_cx_martina_ref_CR6_1	2008-074	demyelinated cortex	demyelinated	cortex	NIH	1	1
+s39_dem_cx_martina_ref_CR6_1	2012-113	demyelinated cortex	demyelinated	cortex	NIH	1	1

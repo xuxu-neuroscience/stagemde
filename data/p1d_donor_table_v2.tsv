@@ -1,0 +1,8 @@
+﻿accession	n_samples	stage_key	stages	donor_key	n_donor_total	n_ms_donor	ms_donor_ids	diag	n_ms_donor_verified	note
+GSE118257	20	?		title_prefix	9	4.0	MS121|MS122|MS176|MS242		4.0	
+GSE277435	12	tissue pathology	CAL + cortex;CAL +cortex;CI lesion;CI lesion+cortex;NAWM;NAWM+cortex;active lesion;remyelinated lesion	case id	7	7.0	2004-055|2006-041|2007-069|2011-110|2015-082|2017-001|2018-056	primary progressive MS;progressive MS;secondary progressive MS	7.0	
+GSE277430	23	pathological stage	Demyelinated cortex;Myelinated cortex;Normal White Matter;Normal cortex	case id	21	19.0	1994_060|1996_014|2004_055|2006_041|2008_074|2009_003|2009_034|2009_067|2011_069|2011_110|2012_002|2012_113|2013_015|201	Non-neurological control;Progressive MS	13.0	corrected from 19: 19 was the cortex-sample count; 13 MS samples from 13 distinct MS donors (verified against case diagnosis)
+GSE149326	43	area	GML;NAGM;NAWM;WML	title_prefix	12	11.0	Patient 1|Patient 10|Patient 11|Patient 2|Patient 3|Patient 4|Patient 5|Patient 6|Patient 7|Patient 8|Patient 9		11.0	
+GSE231584	9	lesion	CA;NAWM;RL;WM	title_prefix	6	4.0	MS1|MS3|MS6|MS7		4.0	
+GSE279181	18	lesion type	Chronic Active;Chronic Inactive;Control	title_prefix	1					
+GSE231586	8	lesion type	CA;NAWM;RL	title_prefix	3				1.0	inferred: no donor field, all 8 samples share age 61 and one harvest batch -> CA/NAWM/RL blocks from a single donor

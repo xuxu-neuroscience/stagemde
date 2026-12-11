@@ -1,0 +1,19 @@
+{
+ "n_samples": 7,
+ "n_donors": 4,
+ "n_lesion": 4,
+ "n_nawm": 3,
+ "lsi_var_explained": [
+  0.9303818597720235,
+  0.019496368781725112,
+  0.014360121262088008,
+  0.012086706801252883,
+  0.010692096573754587,
+  0.005499481494018858
+ ],
+ "r2_lesion": 0.020146638264343052,
+ "null_mean": 0.16512976310480168,
+ "null_p95": 0.5389257657605809,
+ "p": 0.9175,
+ "mapping_assumption": "suffix i -> SAMPLES[i] (aggr alphabetical order, unverified)"
+}

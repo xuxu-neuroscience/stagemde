@@ -1,0 +1,7 @@
+{
+ "n_clusters": 10,
+ "n_markers": 20,
+ "missing_markers": [],
+ "mol_genes_min_z_across_oligo": -1.5878868388844083,
+ "opc_genes_max_z_across_oligo": -0.4802728566432436
+}

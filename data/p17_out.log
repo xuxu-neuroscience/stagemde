@@ -1,0 +1,5 @@
+cells 335694  (1s)
+flagged for pseudobulk exclusion: 6853
+matrix (335694, 33939)  genes 33939  (29s)
+samples 92  donors 47  OL cells 191804
+ol: 92 samples x 16622 genes -> F:\工作区\Others\resource_recon_20261210\data\pb_ol.tsv.gz  (20s)

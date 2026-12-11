@@ -1,0 +1,13 @@
+﻿sample	donor	pathology	stage	is_wm	lesion
+V01	2015-082	CAL + cortex	CAL	False	1
+V02	2015-082	CAL +cortex	CAL	False	1
+V03	2007-069	remyelinated lesion	remyelinated	True	1
+V04	2007-069	NAWM	NAWM	True	0
+V05	2017-001	active lesion	active	True	1
+V06	2006-041	CI lesion+cortex	CI	False	1
+V08	2018-056	NAWM+cortex	NAWM	False	0
+V09	2004-055	CI lesion	CI	True	1
+V10	2004-055	CI lesion	CI	True	1
+V11	2004-055	CI lesion	CI	True	1
+V12	2004-055	NAWM+cortex	NAWM	False	0
+V14	2011-110	NAWM+cortex	NAWM	False	0

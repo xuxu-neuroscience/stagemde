@@ -1,0 +1,74 @@
+{
+ "schemes": {
+  "six": {
+   "tag": "six",
+   "n_train": 64,
+   "n_calib": 28,
+   "n_target": 16,
+   "donors_train": 31,
+   "acc": 0.1875,
+   "baseline": 0.3125,
+   "p_perm": 0.51,
+   "n_perm": 200,
+   "null_mean": 0.1646875,
+   "null_p95": 0.3125,
+   "coverage": 0.9375,
+   "alpha": 0.1,
+   "set_size": 5.625,
+   "abstain": 1.0,
+   "tau": 1.0,
+   "recall": {
+    "AL": 0.0,
+    "CAL": 0.0,
+    "CIL": 0.0,
+    "NAWM": 1.0,
+    "RL": 0.0,
+    "WM": 0.0
+   }
+  },
+  "four": {
+   "tag": "four",
+   "n_train": 41,
+   "n_calib": 21,
+   "n_target": 8,
+   "donors_train": 20,
+   "acc": 0.375,
+   "baseline": 0.375,
+   "p_perm": 0.36,
+   "n_perm": 200,
+   "null_mean": 0.26625,
+   "null_p95": 0.5,
+   "coverage": 1.0,
+   "alpha": 0.1,
+   "set_size": 3.875,
+   "abstain": 1.0,
+   "tau": 1.0,
+   "recall": {
+    "AL": 0.6666666666666666,
+    "CAL": 0.0,
+    "CIL": 0.5,
+    "RL": 0.0
+   }
+  }
+ },
+ "reverse": {
+  "rev_four": {
+   "n_train": 8,
+   "n_target": 62,
+   "acc": 0.20967741935483872,
+   "baseline": 0.3387096774193548,
+   "pred_dist": {
+    "CIL": 62
+   }
+  }
+ },
+ "cohort_identity": {
+  "top1": 0.9907407407407407,
+  "coverage": 0.9907407407407407,
+  "abstain": 0.0,
+  "chance": 0.8518518518518519
+ },
+ "shared_genes": 12510,
+ "alpha": 0.1,
+ "n_hvg": 2000
+}

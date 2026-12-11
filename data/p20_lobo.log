@@ -1,0 +1,29 @@
+LOBO stage6         UK MS TB       n=21  top1=0.095 chance=0.381 abstain=1.00 set=4.81
+LOBO stage6         Amsterdam BB   n=48  top1=0.208 chance=0.308 abstain=0.98 set=3.19
+LOBO stage6         Edinburgh BB   n=6   top1=0.667 chance=0.833 abstain=1.00 set=6.00
+LOBO stage4_lesion  UK MS TB       n=14  top1=0.071 chance=0.571 abstain=1.00 set=3.79
+LOBO stage4_lesion  Amsterdam BB   n=11  top1=0.545 chance=0.417 abstain=1.00 set=2.00
+LOBO diagnosis      UK MS TB       n=21  top1=0.905 chance=1.000 abstain=1.00 set=2.00
+LOBO diagnosis      Amsterdam BB   n=65  top1=0.908 chance=0.877 abstain=0.00 set=1.00
+LOBO diagnosis      Edinburgh BB   n=6   top1=0.833 chance=0.833 abstain=0.00 set=1.00
+alpha 0.50  stage6         cover=0.565 (target 0.50) set=2.24 abstain=0.65
+alpha 0.30  stage6         cover=0.728 (target 0.70) set=3.67 abstain=0.90
+alpha 0.20  stage6         cover=0.902 (target 0.80) set=5.01 abstain=1.00
+alpha 0.10  stage6         cover=1.000 (target 0.90) set=5.96 abstain=1.00
+alpha 0.05  stage6         cover=1.000 (target 0.95) set=6.00 abstain=1.00
+alpha 0.50  stage4_lesion  cover=0.548 (target 0.50) set=1.90 abstain=0.65
+alpha 0.30  stage4_lesion  cover=0.887 (target 0.70) set=3.35 abstain=0.98
+alpha 0.20  stage4_lesion  cover=1.000 (target 0.80) set=3.92 abstain=1.00
+alpha 0.10  stage4_lesion  cover=1.000 (target 0.90) set=3.92 abstain=1.00
+alpha 0.05  stage4_lesion  cover=1.000 (target 0.95) set=3.92 abstain=1.00
+alpha 0.50  diagnosis      cover=0.946 (target 0.50) set=1.00 abstain=0.00
+alpha 0.30  diagnosis      cover=0.946 (target 0.70) set=1.00 abstain=0.00
+alpha 0.20  diagnosis      cover=0.946 (target 0.80) set=1.00 abstain=0.00
+alpha 0.10  diagnosis      cover=0.989 (target 0.90) set=1.80 abstain=0.80
+alpha 0.05  diagnosis      cover=0.989 (target 0.95) set=1.80 abstain=0.80
+alpha 0.50  bank           cover=0.772 (target 0.50) set=1.18 abstain=0.18
+alpha 0.30  bank           cover=0.815 (target 0.70) set=1.39 abstain=0.39
+alpha 0.20  bank           cover=0.848 (target 0.80) set=1.60 abstain=0.60
+alpha 0.10  bank           cover=0.946 (target 0.90) set=2.26 abstain=0.88
+alpha 0.05  bank           cover=0.946 (target 0.95) set=2.26 abstain=0.88
+done 8s

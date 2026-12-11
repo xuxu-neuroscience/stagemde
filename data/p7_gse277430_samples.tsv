@@ -1,0 +1,24 @@
+﻿sample_id	cells	patient	patient_id	facility2	origin	pathology	pathology_class	disease
+11_69_control_cortex_martina_ref_CR6_1	8582	1	2011-069	HSR	cortex	control cortex	CX_Ctrl	CTRL
+12_002_control_cortex_martina_ref_CR6_1	7818	1	2012-002	HSR	cortex	control cortex	CX_Ctrl	CTRL
+13_15_PLA15_MS_cortex_martina_ref_CR6_1	9280	1	2013-015	HSR	cortex	demyelinated cortex	CX_Demye	MS
+13_47_PLA13_8_MS_cortex_martina_ref_CR6_1	2453	1	2013-047	HSR	cortex	demyelinated cortex	CX_Demye	MS
+16_113_control_cx_martina_ref_CR6_1	4737	1	2016-113	HSR	cortex	myelinated cortex	CX_Mye	MS
+17_124_control_cx_martina_ref_CR6_1	6937	1	2017-124	HSR	cortex	control cortex	CX_Ctrl	CTRL
+9_34_PLA1_cx_martina_ref_CR6_1	5918	1	2009-034	HSR	cortex	myelinated cortex	CX_Mye	MS
+9_67_MS_cortex_martina_ref_CR6_1	2083	1	2009-067	HSR	cortex	demyelinated cortex	CX_Demye	MS
+MA8483-11_all	12072	1	2011-110	NIH	cortex	myelinated cortex	CX_Mye	MS
+MA8483-16_all	4426	1	1996-014	NIH	cortex	control cortex	CX_Ctrl	CTRL
+MA8483-20_all	5924	1	TNU028	NIH	cortex	myelinated cortex	CX_Mye	MS
+MA8483-2_all	8899	1	2015-082	NIH	cortex	demyelinated cortex	CX_Demye	MS
+MA8483-4_all	15658	1	2004-055	NIH	cortex	demyelinated cortex	CX_Demye	MS
+MA8483-5_all	4413	1	2014-043	NIH	cortex	control cortex	CX_Ctrl	CTRL
+MA8483-6_all	7313	1	2006-041	NIH	cortex	myelinated cortex	CX_Mye	MS
+MA8483-8_all	7277	1	2017-005	NIH	cortex	control cortex	CX_Ctrl	CTRL
+RM277_frontal_cx_martina_ref_CR6_1	3990	1	RM277	HSR	cortex	myelinated cortex	CX_Mye	MS
+s25	2397	1	1994-060	NIH	wm	control WM	WM_Ctrl	CTRL
+s26	6221	1	2017-005	NIH	wm	control WM	WM_Ctrl	CTRL
+s27	1541	1	2017-124	NIH	wm	control WM	WM_Ctrl	CTRL
+s31	1321	1	2009-003	NIH	wm	control WM	WM_Ctrl	CTRL
+s35_dem_cx_martina_ref_CR6_1	12667	1	2008-074	NIH	cortex	demyelinated cortex	CX_Demye	MS
+s39_dem_cx_martina_ref_CR6_1	12595	1	2012-113	NIH	cortex	demyelinated cortex	CX_Demye	MS

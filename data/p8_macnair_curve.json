@@ -1,0 +1,63 @@
+{
+ "design": {
+  "n": 92,
+  "n_donor": 47,
+  "n_stage": 6,
+  "df_stage": 4,
+  "df_donor": 46,
+  "df_resid": 41,
+  "df_stage_nested": 4,
+  "df_resid_nested": 41,
+  "df_stage_between": 5,
+  "df_resid_between": 86,
+  "max_share": 0.22826086956521738,
+  "min_arm": 11,
+  "samples_per_donor": 1.9574468085106382,
+  "cramers_v": 0.7601873849504486,
+  "stage_sizes": {
+   "AL": 21,
+   "NAWM": 17,
+   "CAL": 17,
+   "WM": 13,
+   "CIL": 13,
+   "RL": 11
+  },
+  "testable_stage_df_lost": 1,
+  "confounded": false,
+  "mode": "nested",
+  "scale": "unique stage R2 on the donor-residual scale",
+  "warnings": [
+   "1 of 5 stage contrasts are not testable within donors (df 1n=4)"
+  ]
+ },
+ "mode": "nested",
+ "null": "free",
+ "scale": "unique stage R2 on the donor-residual scale",
+ "deltas": {
+  "0.002": 0.015,
+  "0.005": 0.02,
+  "0.01": 0.03,
+  "0.02": 0.035,
+  "0.04": 0.07,
+  "0.07": 0.125,
+  "0.1": 0.21,
+  "0.14": 0.41,
+  "0.2": 0.54,
+  "0.25": 0.745,
+  "0.275": 0.785,
+  "0.2875": 0.865,
+  "0.3": 0.865,
+  "0.45": 1.0,
+  "0.6": 1.0
+ },
+ "mde50": 0.18153846153846154,
+ "mde80": 0.2875,
+ "peak_power": 1.0,
+ "detectable": true,
+ "alpha": 0.05,
+ "reps": 200,
+ "B": 200,
+ "df1": 4,
+ "df2": 41,
+ "focused": false
+}

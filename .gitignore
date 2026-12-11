@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Downloaded or regenerated data: large, re-downloadable, and every script records its URL.
+# The small derived tables the audits read (designs/, census, references, crosswalk) are kept.
+data/gse*/
+data/*.h5
+data/*.npz
+data/*.rds
+data/*.tar
+data/*.gz
+logs/
+
+# OS
+Thumbs.db
+.DS_Store

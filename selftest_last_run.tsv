@@ -1,0 +1,13 @@
+﻿design	meta_ok	r2_ok	mde80_ok	mde80	mde80_expected	mode	n	n_donor
+gse281805_zone_4stage	True	True	True	0.055	0.05875	nested	232	26
+macnair_wm	True	True	True	0.2625	0.2875	nested	92	47
+gse149326_area_4stage	True	True	True	0.2875	0.3	nested	43	11
+gse277430_cortex_3stage	True	True	True	0.39375	0.39375	between	19	19
+gse279181_lesiontype_3stage	True	True	True	0.4125	0.43125	between	18	18
+gse277430_cortex_MS_2stage	True	True	True	0.4125	0.46875	between	13	13
+gse279180_activity_3stage	True	True	True	0.46875	0.4875	between	16	16
+gse118257_ol_binary	True	True	True	0.58125	0.6	nested	11	3
+gse118257_ol_5stage	True	True	True			nested	11	3
+gse231584_atac_binary	True	True	True			between	7	4
+gse231586_lesiontype_3stage	True	True	True			nested	8	1
+gse277435_visium_binary	True	True	True			nested	12	7
