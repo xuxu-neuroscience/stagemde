@@ -63,7 +63,7 @@ CIL	D07
 | Path | What it is |
 | --- | --- |
 | `stagemde/` | the package: design parsing, MDE simulation, grouped conformal transfer |
-| `stagemde/designs/` | 12 bundled design tables + 3 source label vocabularies (shipped in the wheel) |
+| `stagemde/designs/` | 12 design tables + the expected-values table `selftest` checks them against (shipped in the wheel) |
 | `data/` | derived tables the audits read: census, crosswalk, detection floors, transfer results |
 | `figures/` | the six manuscript figures, PNG and PDF |
 | `scripts/` | one script per analysis, numbered in the order the claims were built |
@@ -87,6 +87,7 @@ python scripts/p44_build_manuscript.py
 python scripts/p29_section_number_audit.py   # every number in the text traced to a table
 python scripts/p9_skeleton_claims_check.py   # 168 assertions over the headline numbers
 python scripts/p45_manuscript_check.py       # journal format, citations, figure legends
+python scripts/p50_count_probe.py            # the word count must be single-valued
 python scripts/p27_check_portal.py           # portal contents
 python -m pytest -q
 ```

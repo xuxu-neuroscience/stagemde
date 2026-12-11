@@ -36,8 +36,8 @@ We therefore submit two things that we hope will outlast the specific findings. 
 before any data are downloaded — and that repeats the transfer analysis for any new resource.
 It ships with the twelve design tables it reproduces, plus the
 expected-values table it checks them against, and a self-test that regenerates them offline. The second is a census of what the field actually has: of 54 human CNS series, nine
-annotate a stage per sample, and the median number of MS donors among staged resources that
-report donor counts is 5.5.
+annotate a stage per sample, and among the four activity-axis resources that report donor
+counts the median number of MS donors is 5.5.
 
 We believe this fits *Genome Biology* because it is a resource and a method at once, because
 it makes existing public data more useful rather than adding to the pile, and because its

@@ -1,12 +1,12 @@
 # Results 1–6 — draft
 
 Working draft, English. Every number below is taken from a file named at the end of the
-section; none is re-derived in prose. Figure references match `paper_skeleton.md` v2.5.
+section; none is re-derived in prose. Figure references follow the plan in `paper_skeleton.md`.
 
-Word counts (prose only, excluding the source lines): Results 1 608, Results 2 830,
-Results 3 698, Results 4 1,169, Results 5 623, Results 6 881 — **4,809 words**. With
-Background (717), Methods (2,256), Discussion (1,288) and Conclusions (266) the manuscript
-body is 9,336 words.
+Word counts (prose only, excluding the source lines): Results 1 568, Results 2 795,
+Results 3 680, Results 4 1,137, Results 5 593, Results 6 866 — **4,639 words**. With
+Background (717), Methods (2,256), Discussion (1,288) and Conclusions (263) the manuscript
+body is 9,163 words.
 
 ---
 
@@ -62,7 +62,7 @@ The remaining results ask what such an instrument can and cannot see.
 *Numbers: `gate3_geo_raw.json` (1,126), `gate3_geo_ms_singlecell.tsv` (233),
 `gate3_human_cns.tsv` (54), `p1_class_summary.json` (9 / 13 / 34 / 10), `p13_census_value_scan.tsv`
 (the two value-matched fields), `p1c_404_audit.tsv` (4 / 5 / 1), `table1_staged_resources.tsv`
-(donor counts), `fig1c_stage_bank.tsv` (17/17, 20/21, V = 0.546). Word count: 608.*
+(donor counts), `fig1c_stage_bank.tsv` (17/17, 20/21, V = 0.546). Word count: 568.*
 
 ---
 
@@ -132,7 +132,7 @@ data has to survive that number.
 *Numbers: `p2_variance_summary.tsv`, `p2_permutation.tsv`, `p25_null.json` (500 permutations),
 `p2_variance_OL_Amsterdam.tsv`, `p2_variance_OL_UK.tsv`, `p2d_composition.json`,
 `p26_opc_weighting.tsv`, `pb_design.tsv` (26 / 21 donors, 66 samples),
-`table1_staged_resources.tsv` (forward reference: the 28.8% floor is Results 4's). Word count: 830.*
+`table1_staged_resources.tsv` (forward reference: the 28.8% floor is Results 4's). Word count: 795.*
 
 ---
 
@@ -195,7 +195,7 @@ tissue at this resolution.
 
 *Numbers: `p2b_ol_substates.tsv`, `p2c_ol_sixstate.tsv`, `p2d_composition.json`,
 `p26_opc_weighting.tsv`, `p2_variance_summary.tsv` (191,804 OL nuclei),
-`table1_staged_resources.tsv` (forward reference: 28.8%). Word count: 698.*
+`table1_staged_resources.tsv` (forward reference: 28.8%). Word count: 680.*
 
 ---
 
@@ -290,7 +290,7 @@ lower floor when the label is attached inside the block.
 thresholds), `data/p8_mde_table.tsv` (per-design rows, including the designs Table 1
 does not carry), `data/p8_macnair_curve.json` (power curve), `data/p2_variance_summary.json`
 (observed 0.5%), `data/p6_gse277430_stage_donor.tsv` (13 samples / 13 donors).
-word count: 1020.*
+Word count: 1,137.*
 
 ---
 
@@ -346,7 +346,7 @@ compositional difference when one exists.
 *Numbers: `p3_atac_lsi2.json` (0.126 / 0.470 / 0.525), `p3_atac_samples.tsv` (105–5,995 cells),
 `p5_gse277435.json` (0.225 / 0.248 / 0.089; WM-only 0.129 / 0.507),
 `p7c_gse277430_composition.json` (0.079 vs 0.350, p = 0.00058; 1,716 partitions),
-`p26_mde_predictions.tsv` (0.243 vs 0.271; 0.038 vs 0.018). Word count: 623.*
+`p26_mde_predictions.tsv` (0.243 vs 0.271; 0.038 vs 0.018). Word count: 593.*
 
 ---
 
@@ -422,7 +422,7 @@ which the conformal set is the whole label space. On the public data, the second
 
 *Numbers: `data/p19_transfer.tsv`, `p19_confusion_stage6.tsv`, `p20_alpha_sweep.tsv`,
 `p20_lobo.tsv`, `p25_crosscohort.tsv`, `p25_crosscohort.json`, `p25_confusion_six.tsv`,
-`p25_confusion_four.tsv`. Word count: 881.*
+`p25_confusion_four.tsv`. Word count: 866.*
 
 ---
 

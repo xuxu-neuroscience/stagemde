@@ -301,6 +301,19 @@ def main():
 
     open(CFF, "w", encoding="utf-8", newline="\n").write(build_cff(info, auth))
     open(TITLE_PAGE, "w", encoding="utf-8", newline="\n").write(build_title_page(info, auth, n_abs, n_body))
+
+    # Sign the cover letter from the same record, so the letter cannot name a different person
+    # than the title page.  Rebuilt from the greeting down, so re-running never stacks signatures.
+    cl = os.path.join(ROOT, "cover_letter.md")
+    if os.path.exists(cl):
+        row = auth[corresponding_rows(auth)].iloc[0]
+        sig = "%s\n\n%s" % (str(row["name"]).strip(), str(row["email"]).strip())
+        txt = open(cl, encoding="utf-8").read()
+        if "Yours sincerely," in txt:
+            txt = txt.split("Yours sincerely,")[0].rstrip() + \
+                  "\n\nYours sincerely,\n\n" + sig + "\n"
+            open(cl, "w", encoding="utf-8", newline="\n").write(txt)
+            print("signed", cl)
     print("\nwrote", FRONT)
     print("wrote", CFF)
     print("wrote", TITLE_PAGE)

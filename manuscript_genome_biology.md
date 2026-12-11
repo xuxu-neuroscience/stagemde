@@ -155,9 +155,6 @@ a median of 5.5 donors among the four activity-axis resources that report any, t
 that cannot be reused without realignment, and a stage label that is collinear with the bank.
 The remaining results ask what such an instrument can and cannot see.
 
-`gate3_human_cns.tsv` (54), `p1_class_summary.json` (9 / 13 / 34 / 10), `p13_census_value_scan.tsv`
-(the two value-matched fields), `p1c_404_audit.tsv` (4 / 5 / 1), `table1_staged_resources.tsv`
-(donor counts), `fig1c_stage_bank.tsv` (17/17, 20/21, V = 0.546). Word count: 608.*
 
 ---
 
@@ -224,9 +221,6 @@ resource, below what a random relabelling produces, in every cell type, on every
 and in both banks separately. Any claim of a stage-specific transcriptional state in this
 data has to survive that number.
 
-`p2_variance_OL_Amsterdam.tsv`, `p2_variance_OL_UK.tsv`, `p2d_composition.json`,
-`p26_opc_weighting.tsv`, `pb_design.tsv` (26 / 21 donors, 66 samples),
-`table1_staged_resources.tsv` (forward reference: the 28.8% floor is Results 4's). Word count: 830.*
 
 ---
 
@@ -287,8 +281,6 @@ Results 2. The null is not produced by mixing states inside a pseudobulk sample,
 not produced by counting cells instead of donors. It is what the stage label does in this
 tissue at this resolution.
 
-`p26_opc_weighting.tsv`, `p2_variance_summary.tsv` (191,804 OL nuclei),
-`table1_staged_resources.tsv` (forward reference: 28.8%). Word count: 698.*
 
 ---
 
@@ -379,9 +371,6 @@ effects they are used to argue about. This is the paper's central measurement re
 it is also a design instruction: the same disease, the same tissue and fewer donors give a
 lower floor when the label is attached inside the block.
 
-thresholds), `data/p8_mde_table.tsv` (per-design rows, including the designs Table 1
-does not carry), `data/p8_macnair_curve.json` (power curve), `data/p2_variance_summary.json`
-(observed 0.5%), `data/p6_gse277430_stage_donor.tsv` (13 samples / 13 donors).
 
 ---
 
@@ -434,9 +423,6 @@ transcriptome 29%. None of them supports a stage-specific cell state, and none o
 can be dismissed as an insensitive assay, because the same machinery detects a 27-point
 compositional difference when one exists.
 
-`p5_gse277435.json` (0.225 / 0.248 / 0.089; WM-only 0.129 / 0.507),
-`p7c_gse277430_composition.json` (0.079 vs 0.350, p = 0.00058; 1,716 partitions),
-`p26_mde_predictions.tsv` (0.243 vs 0.271; 0.038 vs 0.018). Word count: 623.*
 
 ---
 
@@ -510,8 +496,6 @@ accuracy against the majority baseline on a held-out cohort, and the fraction of
 which the conformal set is the whole label space. On the public data, the second number is
 1.00 for stage and 0.00 for diagnosis. That gap, not the accuracy, is the measurement.
 
-`p20_lobo.tsv`, `p25_crosscohort.tsv`, `p25_crosscohort.json`, `p25_confusion_six.tsv`,
-`p25_confusion_four.tsv`. Word count: 881.*
 
 ---
 
@@ -642,8 +626,6 @@ We release `stagemde`, the design tables, the label crosswalk and the portal so 
 study can compute its own floor before collecting a single sample, and so that a published
 stage claim can be checked against the design that produced it. The ruler is now calibrated;
 the next step is to use it.
-
-`p26_mde_predictions.tsv`.*
 
 ## Methods
 

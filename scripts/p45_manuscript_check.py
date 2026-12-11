@@ -99,6 +99,14 @@ def main():
     if "[@" in t:
         problems.append("unrendered placeholders")
 
+    # Internal working notes must never reach a submission: a provenance paragraph or a
+    # backticked .tsv reads as a broken sentence to a reviewer, and it was leaking once.
+    if "*Numbers:" in t or re.search(r"(?i)word count:", t):
+        problems.append("working provenance (*Numbers: / Word count:) leaked into the manuscript")
+    leaked = re.findall(r"`[^`\n]*\.(?:tsv|json|npz|rds)`", t)
+    if leaked:
+        problems.append("internal filenames in the manuscript: %r" % leaked[:3])
+
     # --submission-ready is the gate to run on the day of submission: every human-supplied
     # field must have been rendered by p49 by then.
     if "--submission-ready" in sys.argv:
@@ -121,8 +129,10 @@ def main():
         problems.append("table title >15 words")
 
     # main text
-    main = t.split("## Background", 1)[1].split("## Declarations", 1)[0]
-    print("main text words (Background..Methods): %d" % wc(re.sub(r"^#+.*$", "", main, flags=re.M)))
+    main = t.split("\n## Background\n", 1)[1].split("\n## Declarations", 1)[0]
+    prose = re.sub(r"\[\d+(?:[-,]\d+)*\]", "", re.sub(r"^#+.*$", "", main, flags=re.M))
+    print("main text words (Background..Methods): %d prose, %d with citation numbers"
+          % (wc(prose), wc(re.sub(r"^#+.*$", "", main, flags=re.M))))
 
     print("\n%d problems" % len(problems))
     for p in problems:

@@ -22,6 +22,7 @@ TOUCHED = [
     os.path.join(DATA, "submission_authors.tsv"),
     os.path.join(DATA, "submission_affiliations.tsv"),
     os.path.join(ROOT, "paper_front_matter.md"),
+    os.path.join(ROOT, "cover_letter.md"),
 ]
 GENERATED = [os.path.join(ROOT, "CITATION.cff"), os.path.join(ROOT, "submission_title_page.txt")]
 MS = os.path.join(ROOT, "manuscript_genome_biology.md")
@@ -85,6 +86,8 @@ def main():
             "funding rendered": "TEST-001" in ms,
             "no placeholder left": "to be added" not in ms,
             "CRediT generated from roles": "Conceptualization: ABL" in ms and "Software: GH" in ms,
+            "cover letter signed": "Ada B. Lovelace" in open(
+                os.path.join(ROOT, "cover_letter.md"), encoding="utf-8").read(),
         }
         bad = [k for k, v in checks.items() if not v]
         for k, v in checks.items():

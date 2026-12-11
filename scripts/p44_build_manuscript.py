@@ -52,6 +52,14 @@ def render(text, num):
 
 
 def strip_meta(text):
+    """Remove the working provenance paragraphs.
+
+    Each section ends with a paragraph beginning "*Numbers:" and usually ending with
+    "Word count: N.*".  Dropping only the first line -- the old behaviour -- left the file names
+    and the word count in the assembled manuscript, where a reviewer reads them as a broken
+    sentence.  Remove the whole paragraph, then sweep any stray single-line marker.
+    """
+    text = re.sub(r"(?s)\n\*Numbers:.*?(?=\n\n|\Z)", "", text)
     keep = []
     for line in text.splitlines():
         s = line.strip()
@@ -172,7 +180,12 @@ def main():
     body = "\n".join([background, results, discussion, conclusions, methods])
     print("wrote", OUT)
     print("abstract words:", wc(re.sub(r"###\s*\w+", "", abstract.replace("## Abstract", "", 1))))
-    print("main text words:", wc(re.sub(r"^#+.*$", "", body, flags=re.M)))
+    # Count from the file just written, not from the section strings: counting the pieces
+    # disagreed with the assembled manuscript by 41 words (headings and separators).
+    ms = open(OUT, encoding="utf-8").read()
+    region = ms.split("\n## Background\n", 1)[1].split("\n## Declarations", 1)[0]
+    print("main text words:", wc(re.sub(r"\[\d+(?:[-,]\d+)*\]", "",
+                                     re.sub(r"^#+.*$", "", region, flags=re.M))))
     print("citations rendered:", len(PAT.findall(open(
         os.path.join(ROOT, "paper_introduction.md"), encoding="utf-8").read())))
 

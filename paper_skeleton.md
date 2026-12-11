@@ -1,9 +1,10 @@
 # 论文骨架：MS 病灶标签的测量学审计
 
-- 日期：2026-12-11（**v2.7**；v2.6 写 Introduction/Methods/Discussion、v2.5 写 Methods/Discussion/cover letter、v2.4 写 Results 1/2/3/5、v2.3 同轮、v2.2 六图、v2 同日、v1 2026-12-10）
-- 状态：**Genome Biology 投稿稿已组装**（[manuscript_genome_biology.md](<F:/工作区/Others/resource_recon_20261210/manuscript_genome_biology.md>)）：六图 + Background + Results 六节 + Discussion + Conclusions + Methods + Declarations + 图注 + Table 1 + 20 条参考文献；摘要 **237 词**（三段式，上限 250，余量 13 词）；核对 **168 条主张 168 OK**；逐节数字审计 **517 个 token、0 未溯源**（含 Conclusions）；门户 15 项全过；pytest 12 项全过；百分比十进制四舍五入（**28.8 / 16.3 / 5.9**）
-- 正文总量（去掉引文编号后）：Background 717 + Results 4,809 + Discussion 1,288 + Conclusions 266 + Methods 2,256 = **9,336 词**
+- 日期：2026-12-11（**v2.8**；v2.7 补参考文献/Fig3B/ATAC 映射、v2.6 写 Introduction/Methods/Discussion、v2.5 写 Methods/Discussion/cover letter、v2.4 写 Results 1/2/3/5、v2.3 同轮、v2.2 六图、v2 同日、v1 2026-12-10）
+- 状态：**Genome Biology 投稿稿已组装，差 6 项人工元数据**（[manuscript_genome_biology.md](<F:/工作区/Others/resource_recon_20261210/manuscript_genome_biology.md>)）：六图 + Background + Results 六节 + Discussion + Conclusions + Methods + Declarations + 图注 + Table 1 + 20 条参考文献；摘要 **237 词**（三段式，上限 250，余量 13 词）；核对 **168 条主张 168 OK**；逐节数字审计 **517 个 token、0 未溯源**（含 Conclusions）；门户 15 项全过；pytest 12 项全过；百分比十进制四舍五入（**28.8 / 16.3 / 5.9**）；**`reproduce.ps1` 8 步全绿（18 秒）**
+- 正文总量（去掉引文编号后）：Background 717 + Results 4,639 + Discussion 1,288 + Conclusions 263 + Methods 2,256 = **9,163 词**
 - 新交付：参考文献 [references.tsv](<F:/工作区/Others/resource_recon_20261210/data/references.tsv>)（20 条，PubMed/arXiv/Crossref 逐条核对）、引文映射 [citation_map.tsv](<F:/工作区/Others/resource_recon_20261210/data/citation_map.tsv>)、Fig 3B marker 热图（[p42](<F:/工作区/Others/resource_recon_20261210/scripts/p42_marker_heatmap.py>)）、ATAC 映射核验（[p43](<F:/工作区/Others/resource_recon_20261210/scripts/p43_atac_map_check.py>)）、投稿检查 [p45](<F:/工作区/Others/resource_recon_20261210/scripts/p45_manuscript_check.py>)
+- v2.8 新增：元数据流水线（[p49](<F:/工作区/Others/resource_recon_20261210/scripts/p49_apply_metadata.py>) + 三张表 + 假作者往返自测）、字数唯一性检查（[p50](<F:/工作区/Others/resource_recon_20261210/scripts/p50_count_probe.py>)）、可发布仓库（`git init`、`.gitignore`、`LICENSE`、`README.md`、`reproduce.ps1`）。本轮修了三个真 bug：**溯源脚注整段泄入正文**（约 170 词、10 处）、**“## Background” 子串匹配到摘要里的 “### Background”**（正文计数虚高 255 词）、**p47 边界正则不容忍换行**（同步静默失败）
 - C5 前提已核，并从「供体内」升级为「切片内」：从 DCC 文件名与 `<Scan_Attributes>`（plate + well）解出 **5 张切片**；**23/23 MS 供体**的病灶与 NAWM ROI 有同切片配对，**106/118 病灶 ROI（89.8%）** 落在与该供体 NAWM 共享的切片上（**20/23** 供体全部如此）；全库 232 ROI / 26 供体，3 个对照仅 NAWM。仍无 X/Y 坐标，所以**相邻性未记录**；且一张切片承载 5–7 个供体，切片本身是必须建模的批次
 - 依据：[report.md](<F:/工作区/Others/resource_recon_20261210/report.md>)、[pilot_report.md](<F:/工作区/Others/resource_recon_20261210/pilot_report.md>)、[pilot_round2.md](<F:/工作区/Others/resource_recon_20261210/pilot_round2.md>)、[pilot_round3.md](<F:/工作区/Others/resource_recon_20261210/pilot_round3.md>)、[pilot_round4.md](<F:/工作区/Others/resource_recon_20261210/pilot_round4.md>)、[pilot_round5.md](<F:/工作区/Others/resource_recon_20261210/pilot_round5.md>)
 - 图：[Fig1_material_basis.png](<F:/工作区/Others/resource_recon_20261210/figures/Fig1_material_basis.png>)、[Fig2_variance.png](<F:/工作区/Others/resource_recon_20261210/figures/Fig2_variance.png>)、[Fig3_substates.png](<F:/工作区/Others/resource_recon_20261210/figures/Fig3_substates.png>)、[Fig4_detection_floor.png](<F:/工作区/Others/resource_recon_20261210/figures/Fig4_detection_floor.png>)、[Fig5_modalities.png](<F:/工作区/Others/resource_recon_20261210/figures/Fig5_modalities.png>)、[Fig6_transfer.png](<F:/工作区/Others/resource_recon_20261210/figures/Fig6_transfer.png>)
@@ -178,19 +179,19 @@ v1 的落点是「分期测不到」。v2 必须往前一步，否则会被读�
 
 ---
 
-## 6. 章节结构与字数（9,336 词正文 + 6 图）
+## 6. 章节结构与字数（9,163 词正文 + 6 图）
 
 | 节 | 字数 | 主题句 |
 |---|---|---|
 | Background | **717（已写）** | 一条六期轴支撑了三层结论；它从未被当成仪器校准过。三个问题：材料够不够、信号在不在、功效够不够。 |
-| Results 1（Fig 1, Table 1） | **608（已写）** | 54 → 9 → 3；两个有供体 ID 的单细胞活动度资源各只有 4 个 MS 供体；10/54 连 matrix 都没有。 |
-| Results 2（Fig 2） | **830（已写）** | 在最大资源里，扣掉供体后分期解释 0.5%，低于随机（p=0.80），供体解释 65%。 |
-| Results 3（Fig 3） | **698（已写）** | 亚簇层 0/7；组成层从活动期到修复期降 1.8 点，不到一个供体 SD，检不出。 |
-| Results 4（Fig 4, Table 1） | **1,169（已写）** | 十个设计放到同一把尺子上：活动度轴 28.8% 起，公共 GEO 全部 ≥43%（1 df ≥36%）或不可达；区带轴 5.9%。 |
-| Results 5（Fig 5） | **623（已写）** | 表观层测不了；正对照显示方法看得见 27 个百分点的组成差。 |
-| Results 6（Fig 6） | **881（已写）** | 换一种问法——能不能预测？——结论一致：粗轴（诊断/脑库）能被预测，病灶内的分期不能，跨研究更失败，而弃权率本身就是答案。 |
+| Results 1（Fig 1, Table 1） | **568（已写）** | 54 → 9 → 3；两个有供体 ID 的单细胞活动度资源各只有 4 个 MS 供体；10/54 连 matrix 都没有。 |
+| Results 2（Fig 2） | **795（已写）** | 在最大资源里，扣掉供体后分期解释 0.5%，低于随机（p=0.80），供体解释 65%。 |
+| Results 3（Fig 3） | **680（已写）** | 亚簇层 0/7；组成层从活动期到修复期降 1.8 点，不到一个供体 SD，检不出。 |
+| Results 4（Fig 4, Table 1） | **1,137（已写）** | 十个设计放到同一把尺子上：活动度轴 28.8% 起，公共 GEO 全部 ≥43%（1 df ≥36%）或不可达；区带轴 5.9%。 |
+| Results 5（Fig 5） | **593（已写）** | 表观层测不了；正对照显示方法看得见 27 个百分点的组成差。 |
+| Results 6（Fig 6） | **866（已写）** | 换一种问法——能不能预测？——结论一致：粗轴（诊断/脑库）能被预测，病灶内的分期不能，跨研究更失败，而弃权率本身就是答案。 |
 | Discussion | **1,288（已写）** | 标签贴在整块组织上，就把供体、脑库、手术批次一起编码进了「分期」；三条建议见下。 |
-| Conclusions | **266（已写）** | 轴从未校准；出路是设计而非更多数据；工具已交付。 |
+| Conclusions | **263（已写）** | 轴从未校准；出路是设计而非更多数据；工具已交付。 |
 | Methods | **2,256（已写）** | 普查两路发现、DCC 切片几何、pseudobulk/方差、MDE 两尺度、组成、迁移、跨队列、软件与审计。 |
 
 **Discussion 的三条建议**：
@@ -254,9 +255,9 @@ v1 的落点是「分期测不到」。v2 必须往前一步，否则会被读�
 | ~~4~~ | ~~Fig 2C 逐 PC 分解图~~ **已完成**：Fig 2C | — | — |
 | ~~5~~ | ~~六态 marker 热图（Fig 3B 原始矩阵）~~ **已完成（v2.7）**：Fig 3B 改为 20 基因 × 10 簇热图；7 个 Oligo 簇 MBP/PLP1/MOG 全高，OPC 基因在 Oligo 簇最高 z = −0.48；argmax 判簇有图可查 | — | — |
 | ~~6~~ | ~~ATAC barcode→样本映射验证~~ **已核（v2.7，可验证部分）**：9 个 suffix 与 series matrix 样本顺序一致；每 suffix 细胞数与 SRA spots 相关 ρ=0.70（p=0.036）；峰谱上同供体样本平均 r=0.45 vs 异供体 0.27。**无 genotype demultiplexing，仍不能证明 aggr 顺序**——Methods 已把这一层写成显式假设 | — | — |
-| 11 | 作者、单位、通讯作者、邮箱、Funding、贡献声明 | 投稿前 | 目前是占位符 |
-| 12 | 代码仓库 URL / DOI 与门户托管地址 | 投稿前 | Availability 里是 `[repository URL to be added]` |
-| 13 | 图注中的 `p1_class_summary.json` 等内部文件名 | 小 | 正式投稿应改为「Additional file 1」或删除 |
+| ~~11~~ | ~~作者、单位、通讯作者、邮箱、Funding、贡献声明~~ **已建流程（v2.8）**：三张表 `data/submission_info.tsv` / `submission_authors.tsv` / `submission_affiliations.tsv` 是唯一来源；`p49_apply_metadata.py` 校验后渲染标题页、Declarations、cover letter 签名、`CITATION.cff` 与 `submission_title_page.txt`；`p49_selftest.py` 用假作者跑通全链路并逐字节还原；空字段时 p49 拒绝写入、`p45 --submission-ready` 报 6 处占位符。**仍需真人填 6 项** | 填表 10 分钟 | 投稿前唯一剩余阻塞 |
+| ~~12~~ | ~~代码仓库 URL / DOI 与门户托管地址~~ **仓库已建（v2.8）**：`git init` + 首次提交，`.gitignore` 排除 315 MB 原始下载（`data/gse*/`、`*.h5`、`*.npz`、`*.tar`、`*.gz`），提交体积 13.2 MB / 333 文件；`README.md`、`LICENSE`（MIT + CC BY）、`.gitattributes`、`reproduce.ps1` 已就位。**仍缺远端 URL 与 DOI** | 推远端 + Zenodo 即得 | Availability 里的 URL 由 p49 填入 |
+| ~~13~~ | ~~图注中的内部文件名~~ **已解决**：图注改为 “source data provided”；并由 p45 新增硬门禁——正文出现 `*Numbers:`、`Word count:` 或反引号包裹的 `.tsv/.json/.npz/.rds` 即失败。该门禁上线时抓到**溯源脚注整段泄漏进正文**（10 处、约 170 词），`p44` 已改为整段剥离 | — | — |
 | ~~7~~ | ~~GSE281805 的 AOI 是否来自同一组织块~~ **已查（v2.2）**：表头无 block/slide/坐标字段；但 **23/23 MS 供体各有 ≥4 NAWM + ≥4 病灶 ROI**，同供体配对成立。**C5 措辞改为「供体内对比」，不再写「同一块内」** | — | — |
 | ~~8~~ | ~~真实跨队列迁移（Macnair → GSE118257）~~ **已完成（v2.2）**：0.188 vs 0.312（p=0.51）；反向 0.210 vs 0.339；队列身份 0.991 | — | — |
 | ~~9~~ | ~~临床/病理可实现性~~ **已写（v2.5）**：Discussion 明确「约束是取材不是技术」——同一张切片可同时携带病灶与 NAWM（23/23 供体），但组织块必须同时含两者且需在切片消耗前选定；活检或跨块取材无法回溯补救 | — | — |

@@ -7,20 +7,26 @@ longer Methods.
 """
 import os
 import re
+import sys
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fmt import word_count  # one definition of "word" across the project
 MS = os.path.join(ROOT, "manuscript_genome_biology.md")
 RES = os.path.join(ROOT, "paper_results_r4_r6.md")
 SKEL = os.path.join(ROOT, "paper_skeleton.md")
 
 
 def wc(s):
-    return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9%.,/<>=\-]*", s))
+    return word_count(s)
 
 
 def main():
     t = open(MS, encoding="utf-8").read()
-    body = t.split("## Background", 1)[1].split("## Declarations", 1)[0]
+    # The exact heading matters: "### Background" in the abstract also contains
+    # "## Background", and splitting on that substring pulls the abstract and keywords into the
+    # body, inflating every count by ~255 words.  Anchor on the newline-delimited heading.
+    body = "## Background" + t.split("\n## Background\n", 1)[1].split("\n## Declarations", 1)[0]
     body = re.sub(r"\[\d+(?:[-,]\d+)*\]", "", body)
     parts = re.split(r"^## (.+)$", body, flags=re.M)
     counts = {}
@@ -43,7 +49,7 @@ def main():
                  results[5], format(total_res, ","), format(counts["Background"], ","),
                  format(counts["Methods"], ","), format(counts["Discussion"], ","),
                  format(counts["Conclusions"], ","), format(total, ",")))
-    d, n = re.subn(r"Word counts \(prose only, excluding the source lines\):.*?manuscript body is [\d,]+ words\.",
+    d, n = re.subn(r"Word counts \(prose only, excluding the source lines\):.*?manuscript\s+body is [\d,]+ words\.",
                    header, d, flags=re.S)
     if n != 1:
         raise SystemExit("draft header not matched (%d)" % n)
@@ -53,7 +59,7 @@ def main():
         if m:
             k = int(m.group(1)) - 1
             blocks[i] = re.sub(r"Word count: [\d,]+\.\*",
-                               "Word count: %s.*" % format(results[k], ","), b)
+                               "Word count: %s.*" % format(results[k], ","), b, flags=re.I)
     open(RES, "w", encoding="utf-8", newline="\n").write("".join(blocks))
 
     # skeleton
