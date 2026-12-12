@@ -22,6 +22,7 @@ $steps = @(
     @{ n = "word-count identity"; a = @("scripts\p50_count_probe.py") },
     @{ n = "build supplement";   a = @("scripts\p46_additional_file.py") },
     @{ n = "supplementary tables"; a = @("scripts\p51_supplementary_check.py") },
+    @{ n = "review PDF";         a = @("scripts\p53_typeset_pdf.py") },
     @{ n = "portal contents";    a = @("scripts\p27_check_portal.py") },
     @{ n = "metadata round-trip"; a = @("scripts\p49_selftest.py") },
     @{ n = "tests";               a = @("-m", "pytest", "-q") }

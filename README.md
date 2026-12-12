@@ -90,9 +90,31 @@ python scripts/p45_manuscript_check.py       # journal format, citations, figure
 python scripts/p50_count_probe.py            # the word count must be single-valued
 python scripts/p46_additional_file.py        # build Additional file 1
 python scripts/p51_supplementary_check.py    # every sheet is an exact copy of its source
+python scripts/p53_typeset_pdf.py            # review PDF, then re-check it (needs .[typeset])
 python scripts/p27_check_portal.py           # portal contents
 python -m pytest -q
 ```
+
+### Review PDF
+
+There is no pandoc or LaTeX here, so `scripts/p53_typeset_pdf.py` renders a small Markdown
+subset with reportlab: A4 body, Table 1 on its own landscape page with its caption attached,
+six figures placed directly above their legends, `page N of M` in the footer.
+
+```bash
+pip install -e ".[typeset]"
+python scripts/p53_typeset_pdf.py             # dist/manuscript_review.pdf
+python scripts/p53_typeset_pdf.py --verify-only
+python scripts/p54_pdf_pages.py               # page-by-page listing: size, images, first line
+```
+
+The build verifies itself: every word of the manuscript must appear on some page (a dropped
+paragraph is worse than no PDF), six images must be embedded, one page must be landscape, no
+block may cross the frame, no two blocks may overlap, and no internal note (`*Numbers:`,
+`Word count`) may reach a reader. It is a review copy, so unfilled placeholders read as square
+brackets and the first page says so.
+
+`dist/` is git-ignored: the PDF and the archive are derived, not source.
 
 The audits are the point. `p29` builds a per-section pool of the tables a section cites and
 fails on any number it cannot trace; `p9` re-derives each headline number from its source
