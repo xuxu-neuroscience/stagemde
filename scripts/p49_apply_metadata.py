@@ -22,6 +22,33 @@ DATA = os.path.join(ROOT, "data")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 INFO = os.path.join(DATA, "submission_info.tsv")
+SUPP = os.path.join(ROOT, "additional_file_1.xlsx")
+
+DOI_RE = re.compile(r"^10\.\d{4,9}/\S+$")
+
+
+def is_doi(value):
+    """True when the field holds a bare DOI rather than a URL."""
+    return bool(DOI_RE.match(str(value).strip()))
+
+
+def as_url(value):
+    """Every URL-typed slot needs a URL, so a bare DOI is resolved to doi.org."""
+    v = str(value).strip()
+    return "https://doi.org/" + v if is_doi(v) else v
+
+
+def supp_range():
+    """Sheets actually in the workbook, so the title page cannot drift from it."""
+    try:
+        from openpyxl import load_workbook
+        names = load_workbook(SUPP, read_only=True).sheetnames
+        nums = [int(m.group(1)) for m in (re.match(r"S(\d+)", n) for n in names) if m]
+        if nums:
+            return "S%d-S%d" % (min(nums), max(nums))
+    except Exception:
+        pass
+    return None
 AUTH = os.path.join(DATA, "submission_authors.tsv")
 AFFIL = os.path.join(DATA, "submission_affiliations.tsv")
 FRONT = os.path.join(ROOT, "paper_front_matter.md")
@@ -133,8 +160,8 @@ def validate(info, auth, affil, problems, warnings):
         if not all(have_roles):
             problems.append("no contributions text, and not every author has credit_roles")
 
-    if info.get("repository_url") and not re.match(r"^https?://|^10\.\d{4,9}/", info["repository_url"]):
-        problems.append("repository_url must be an http(s) URL or a DOI")
+    if info.get("repository_url") and not re.match(r"^https?://\S+$", as_url(info["repository_url"])):
+        problems.append("repository_url must be an http(s) URL or a bare DOI (10.xxxx/...)")
 
 
 def render_contributions(auth):
@@ -203,7 +230,7 @@ def build_cff(info, auth):
            "type: software",
            "version: %s" % info.get("package_version", ""),
            "license: %s" % info.get("license", "MIT"),
-           "repository-code: %s" % info["repository_url"],
+           "repository-code: %s" % as_url(info["repository_url"]),
            "abstract: Detection floors, design tables, a label crosswalk and a conformal "
            "lesion-stage transfer tool for multiple sclerosis single-nucleus studies.",
            "authors:"]
@@ -267,10 +294,19 @@ def build_zenodo_json(info, auth):
         "keywords": ["multiple sclerosis", "lesion staging", "detection floor",
                      "power analysis", "conformal prediction", "single-nucleus RNA sequencing",
                      "data reuse"],
-        "related_identifiers": [{"identifier": info["repository_url"],
-                                 "relation": "isIdenticalTo", "scheme": "url"}],
+        "related_identifiers": zenodo_related(info["repository_url"]),
     }
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+
+
+def zenodo_related(value):
+    """Point at the code repository.  A bare DOI is the archive's own identifier once
+    published, so it is not emitted as a related identifier (Zenodo would self-reference)."""
+    v = str(value).strip()
+    if is_doi(v):
+        print("note: repository_url is a bare DOI, so .zenodo.json omits related_identifiers")
+        return []
+    return [{"identifier": v, "relation": "isIdenticalTo", "scheme": "url"}]
 
 
 def build_title_page(info, auth, n_abs, n_body):
@@ -286,8 +322,9 @@ def build_title_page(info, auth, n_abs, n_body):
     lines += ["", "Corresponding author: " + em,
               "", "Abstract: %d words (limit 250)" % n_abs,
               "Main text (Background to Methods): %d words" % n_body,
-              "Figures: 6", "Tables: 1", "Additional file: 1 (Supplementary Tables S1-S9)",
-              "", "Repository: " + info["repository_url"]]
+              "Figures: 6", "Tables: 1",
+              "Additional file: 1 (Supplementary Tables %s)" % (supp_range() or "S1"),
+              "", "Repository: " + as_url(info["repository_url"])]
     return "\n".join(lines) + "\n"
 
 
@@ -324,7 +361,15 @@ def main():
     front = sub_line(front, "Funding.", info["funding"])
     front = sub_line(front, "Authors' contributions.", contrib)
     front = sub_line(front, "Acknowledgements.", info["acknowledgements"])
-    front = front.replace("[repository URL to be added]", info["repository_url"])
+    def sub_repo(text, value):
+        # Replacing the placeholder only once would silently keep a stale URL on a re-run, so
+        # match the sentence itself and overwrite whatever token currently sits in it.
+        pat = re.compile(r"(are available at )(\[[^\]]+\]|[^\s,]+)(, and the supplementary)")
+        if not pat.search(text):
+            raise SystemExit("cannot find the availability sentence")
+        return pat.sub(lambda m: m.group(1) + value + m.group(3), text, count=1)
+
+    front = sub_repo(front, as_url(info["repository_url"]))
 
     left = [m for m in re.findall(r"\[[^\]]*to be added[^\]]*\]", front, flags=re.I)]
     if left:

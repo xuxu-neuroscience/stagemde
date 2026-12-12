@@ -142,6 +142,28 @@ tables as the manuscript, so the deposit cannot name a different author list tha
 `scripts/p49_selftest.py` exercises the whole path with dummy authors and restores the files
 byte-for-byte.
 
+### The repository URL, and the DOI
+
+`repository_url` accepts either an https URL or a bare DOI (`10.5281/zenodo.…`). A bare DOI is
+resolved to `https://doi.org/…` wherever a URL is required, because `CITATION.cff`'s
+`repository-code` and the Availability sentence both need one.
+
+The order matters, because the DOI exists only after the deposit does:
+
+1. push the repository to GitHub/GitLab (optional) → that https URL can go in `repository_url`;
+2. upload `dist/stagemde_v1.3.0_zenodo.zip` to Zenodo → Zenodo mints a DOI
+   (`10.5281/zenodo.XXXXXXX`);
+3. put either value in `repository_url`, then re-run `p49` and `p44`.
+
+With a bare DOI, `p49` writes the resolved `https://doi.org/…` form into the manuscript and
+`CITATION.cff`, and leaves out `.zenodo.json`'s `related_identifiers`: a deposit cannot list its
+own DOI as a related identifier. Nothing is lost — that DOI is the deposit's identifier.
+
+The value is rendered into four generated places: the Availability sentence, `CITATION.cff`
+(`repository-code`), `.zenodo.json` (`related_identifiers`, URL form only), and the plain-text
+title page (`Repository:`). Re-running `p49` overwrites the previous value in all four, so
+switching from a URL to a DOI after the deposit is a single edit and one command.
+
 ## Citation
 
 `CITATION.cff` is generated from the same metadata as the manuscript, so it cannot drift from

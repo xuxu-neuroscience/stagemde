@@ -120,6 +120,36 @@ def main():
         if bad:
             print("FAILED:", bad)
             return 1
+
+        # Phase 2: a bare DOI is accepted by validation, but every URL-typed slot still needs a
+        # URL, and the archive's own DOI must not come back as a self-referential related id.
+        open(TOUCHED[0], "w", encoding="utf-8", newline="\n").write(
+            INFO_DUMMY.replace("https://doi.org/10.5281/zenodo.0000000", "10.5281/zenodo.1234567"))
+        rc, out = run("p49_apply_metadata.py")
+        if rc != 0:
+            print("phase 2 (bare DOI): p49 rc=%d\n%s" % (rc, out.strip()[:800]))
+            return 1
+        if run("p44_build_manuscript.py")[0] != 0:
+            print("phase 2: p44 failed")
+            return 1
+        ms = open(MS, encoding="utf-8").read()
+        cff = open(GENERATED[0], encoding="utf-8").read()
+        tp = open(GENERATED[1], encoding="utf-8").read()
+        zj = open(GENERATED[2], encoding="utf-8").read()
+        doi = "10.5281/zenodo.1234567"
+        doi_checks = {
+            "DOI resolves to doi.org in text": "https://doi.org/" + doi in ms,
+            "CITATION repository-code is a URL": "repository-code: https://doi.org/" + doi in cff,
+            "zenodo omits self-referential id":
+                __import__("json").loads(zj)["related_identifiers"] == [],
+            "title page supp range matches workbook": "S1-S26" in tp,
+        }
+        bad = [k for k, v in doi_checks.items() if not v]
+        for k, v in doi_checks.items():
+            print("  %-32s %s" % (k, "ok" if v else "FAIL"))
+        if bad:
+            print("FAILED:", bad)
+            return 1
         return 0
     finally:
         for f in TOUCHED:
