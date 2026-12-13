@@ -1,0 +1,21 @@
+Where a lesion label sits sets what a study can see: a 29% detection floor for multiple sclerosis lesion-stage studies and 6% for lesion-zone studies
+
+Running title: Label placement sets the detection floor
+
+Authors
+  Xu Hu (1) 
+  Yanmei Tao (1) ytao@seu.edu.cn
+
+Affiliations
+  1. Key Laboratory of Developmental Genes and Human Diseases, Ministry of Education, Department of Physiology, School of Medicine, Southeast University, Nanjing 210009, China
+
+Corresponding author: ytao@seu.edu.cn
+
+Abstract: 237 words (limit 250)
+Main text (Background to Methods): 9447 words
+Figures: 6
+Tables: 1
+Additional file: 1 (Supplementary Tables S1-S26)
+
+Repository: https://github.com/xuxu-neuroscience/stagemde
+Archive: https://doi.org/10.5281/zenodo.25154970

@@ -1,0 +1,35 @@
+{
+  "title": "Where a lesion label sits sets what a study can see: a 29% detection floor for multiple sclerosis lesion-stage studies and 6% for lesion-zone studies",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.3.1",
+  "creators": [
+    {
+      "name": "Hu, Xu",
+      "affiliation": "Key Laboratory of Developmental Genes and Human Diseases, Ministry of Education, Department of Physiology, School of Medicine, Southeast University, Nanjing 210009, China"
+    },
+    {
+      "name": "Tao, Yanmei",
+      "affiliation": "Key Laboratory of Developmental Genes and Human Diseases, Ministry of Education, Department of Physiology, School of Medicine, Southeast University, Nanjing 210009, China",
+      "orcid": "0000-0002-4456-5447"
+    }
+  ],
+  "description": "<p>Code, design tables and manuscript source for a measurement audit of the multiple sclerosis lesion-stage axis. The package computes the minimum detectable lesion-stage effect for a donor-blocked design from two columns of labels, and performs conformal stage transfer with an explicit abstention rate. It ships the twelve design tables it reproduces, the expected-values table used to check them, and a self-test that regenerates the published table offline.</p>",
+  "keywords": [
+    "multiple sclerosis",
+    "lesion staging",
+    "detection floor",
+    "power analysis",
+    "conformal prediction",
+    "single-nucleus RNA sequencing",
+    "data reuse"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/xuxu-neuroscience/stagemde",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}

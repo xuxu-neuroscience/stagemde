@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or the design tables, please cite the article below."
+title: Where a lesion label sits sets what a study can see: a 29% detection floor for multiple sclerosis lesion-stage studies and 6% for lesion-zone studies
+type: software
+version: 1.3.1
+license: MIT
+repository-code: https://github.com/xuxu-neuroscience/stagemde
+doi: 10.5281/zenodo.25154970
+abstract: Detection floors, design tables, a label crosswalk and a conformal lesion-stage transfer tool for multiple sclerosis single-nucleus studies.
+authors:
+  - family-names: Hu
+    given-names: Xu
+    affiliation: Key Laboratory of Developmental Genes and Human Diseases, Ministry of Education, Department of Physiology, School of Medicine, Southeast University, Nanjing 210009, China
+  - family-names: Tao
+    given-names: Yanmei
+    orcid: https://orcid.org/0000-0002-4456-5447
+    affiliation: Key Laboratory of Developmental Genes and Human Diseases, Ministry of Education, Department of Physiology, School of Medicine, Southeast University, Nanjing 210009, China

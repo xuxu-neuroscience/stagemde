@@ -2,9 +2,9 @@
 
 **Running title:** Label placement sets the detection floor
 
-**Authors:** [Author names and affiliations to be added]
+**Authors:** Xu Hu<sup>1</sup>, Yanmei Tao<sup>1*</sup> **Affiliations:** 1. Key Laboratory of Developmental Genes and Human Diseases, Ministry of Education, Department of Physiology, School of Medicine, Southeast University, Nanjing 210009, China
 
-**Corresponding author:** [Name and email to be added]
+**Correspondence:** ytao@seu.edu.cn (Yanmei Tao)
 
 ---
 
@@ -873,16 +873,16 @@ GSE231584, GSE231586, GSE277430, GSE277435, GSE279180, GSE279181 and GSE281805, 
 published Macnair et al. white-matter atlas. No controlled-access or individual-level data are
 redistributed. The `stagemde` package (version 1.3.0, MIT licence), the 13 bundled design
 tables, the label crosswalk, the detection-floor tables, the transfer results and the portal
-are available at [repository URL to be added], and the supplementary tables are provided as
+are available at https://github.com/xuxu-neuroscience/stagemde and archived at https://doi.org/10.5281/zenodo.25154970, and the supplementary tables are provided as
 Additional file 1. The portal is a self-contained page with no external requests.
 
 **Competing interests.** The authors declare that they have no competing interests.
 
-**Funding.** [To be added.]
+**Funding.** This work was supported by the Ministry of Science and Technology of the People's Republic of China (2021ZD0201700 to Y.T.) and by the National Natural Science Foundation of China (32170956, 31371075 and 31871030 to Y.T.).
 
-**Authors' contributions.** [To be added.]
+**Authors' contributions.** Conceptualization: YT. Methodology: XH. Software: XH. Formal analysis: XH. Investigation: XH. Data curation: XH. Writing – original draft: XH. Writing – review & editing: YT. Visualization: XH. Supervision: YT. Project administration: YT. Funding acquisition: YT.
 
-**Acknowledgements.** [To be added.]
+**Acknowledgements.** Not applicable.
 
 ## Figure legends
 

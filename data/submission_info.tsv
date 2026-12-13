@@ -1,9 +1,9 @@
 key	value	note
 title	Where a lesion label sits sets what a study can see: a 29% detection floor for multiple sclerosis lesion-stage studies and 6% for lesion-zone studies	required
 running_title	Label placement sets the detection floor	required; <= 60 characters
-funding		required; grant numbers, or "This work received no specific funding."
+funding	This work was supported by the Ministry of Science and Technology of the People's Republic of China (2021ZD0201700 to Y.T.) and by the National Natural Science Foundation of China (32170956, 31371075 and 31871030 to Y.T.).	required; grant numbers, or "This work received no specific funding."
 contributions		required; CRediT statement, or leave empty if every author has credit_roles
-acknowledgements		required; or "Not applicable."
+acknowledgements	Not applicable.	required; or "Not applicable."
 repository_url	https://github.com/xuxu-neuroscience/stagemde	required; https URL or bare DOI (10.xxxx/...) for code + design tables + portal
 archive_doi	10.5281/zenodo.25154970	optional; DOI of the archived release (rendered as doi.org in text and CITATION.cff)
 license	MIT	code licence; the article text and figures are CC BY 4.0
