@@ -23,7 +23,9 @@ D = os.path.join(BASE, "data")
 sys.path.insert(0, BASE)
 from stagemde.core import two_group_mde  # noqa: E402
 
-META = os.path.join(r"F:\工作区\MS\analysis", "wm_all_cells_meta.csv")
+META = os.path.join(os.environ.get("MS_ANALYSIS") or os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "MS", "analysis")),
+    "wm_all_cells_meta.csv")
 rows = []
 
 # ---- point 1: GSE277430 cortex composition ----

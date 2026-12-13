@@ -40,7 +40,9 @@ write("gse231584_atac_binary", S_ATAC, D_ATAC)
 write("gse277435_visium_binary", S_VIS, D_VIS)
 
 # ---- 4. Macnair WM (the only well-powered public MS resource) --------------
-meta_path = r"F:\工作区\MS\analysis\wm_all_cells_meta.csv"
+meta_path = os.path.join(os.environ.get("MS_ANALYSIS") or os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "MS", "analysis")),
+    "wm_all_cells_meta.csv")
 if os.path.exists(meta_path):
     m = pd.read_csv(meta_path,
                     usecols=["sample_id_anon", "individual_id_anon", "lesion_type"])

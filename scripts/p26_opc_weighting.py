@@ -4,7 +4,9 @@ import os
 
 import pandas as pd
 
-META = os.path.join(r"F:\工作区\MS\analysis", "wm_all_cells_meta.csv")
+META = os.path.join(os.environ.get("MS_ANALYSIS") or os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "MS", "analysis")),
+    "wm_all_cells_meta.csv")
 d = pd.read_csv(META, usecols=["individual_id_anon", "lesion_type", "type_broad"])
 d["is_opc"] = d["type_broad"].isin(["OPCs + COPs"]).astype(int)
 

@@ -3,7 +3,7 @@
 - 日期：2026-12-10
 - 范围：以公共数据库分析为主要内容，做一篇 resource 型文章，目标 IF 5–20
 - 判定对象：门1 期刊 scope、门2 prior-art 占用、门3 公共数据存量
-- 证据目录：`F:\工作区\Others\resource_recon_20261210\`
+- 证据目录：本仓库根目录（相对路径见各节）
 - 状态：三门已跑完；结论为"通道内可行"，不是"5–20 普遍可行"
 
 ---
@@ -139,7 +139,7 @@
 
 | 资产 | 数值 | 说明 |
 |---|---|---|
-| `F:\工作区\MS\analysis\wm_all_cells_meta.csv` | 335,694 核 / 47 供体 / 3 脑库 | 仅 WM；Amsterdam 261,081、UK MS TB 64,286、Edinburgh 10,327 |
+| `$MS_ANALYSIS/wm_all_cells_meta.csv` | 335,694 核 / 47 供体 / 3 脑库 | 仅 WM；Amsterdam 261,081、UK MS TB 64,286、Edinburgh 10,327 |
 | 分期分布（细胞数） | WM 54,721；NAWM 60,059；AL 76,268；CAL 60,958；CIL 39,822；RL 43,866 | — |
 | **分期分布（供体数）** | WM 13；NAWM 17；AL 14；CAL 13；CIL 8；RL 8 | **这是真正的功效瓶颈** |
 | `H:\测序\sequence\20260708\Macnair2024_Neuron_human\col_data.txt.gz` | 632,375 核 / 156 样本 / 80 供体 | WM 47 供体；诊断 SPMS 311,594、PPMS 187,381、CTR 125,781、RRMS 7,619 |

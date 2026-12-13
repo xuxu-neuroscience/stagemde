@@ -16,7 +16,8 @@ import sys
 import numpy as np
 import pandas as pd
 
-BASE = r"F:\工作区\MS\analysis"
+BASE = os.environ.get("MS_ANALYSIS") or os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "MS", "analysis"))
 OUT = os.path.join(os.path.dirname(__file__), "..", "data")
 os.makedirs(OUT, exist_ok=True)
 

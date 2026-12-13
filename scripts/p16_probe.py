@@ -5,7 +5,8 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 
-MS = r"F:\工作区\MS\analysis"
+MS = os.environ.get("MS_ANALYSIS") or os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "MS", "analysis"))
 out = {}
 
 # 元数据

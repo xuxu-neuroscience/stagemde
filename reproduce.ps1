@@ -25,6 +25,7 @@ $steps = @(
     @{ n = "review PDF";         a = @("scripts\p53_typeset_pdf.py") },
     @{ n = "portal contents";    a = @("scripts\p27_check_portal.py") },
     @{ n = "metadata round-trip"; a = @("scripts\p49_selftest.py") },
+    @{ n = "repository hygiene"; a = @("scripts\p55_prepush_audit.py") },
     @{ n = "tests";               a = @("-m", "pytest", "-q") }
 )
 

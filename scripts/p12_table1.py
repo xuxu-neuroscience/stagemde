@@ -125,7 +125,9 @@ print("\n%d resources; MDE80 <30%%: %d ; <=30%%: %d ; unreachable: %d"
          int(t1["mde80"].isna().sum())))
 
 # ---- Fig 1C: stage x bank, at sample level ---------------------------------
-meta = pd.read_csv(r"F:\工作区\MS\analysis\wm_all_cells_meta.csv",
+meta = pd.read_csv(os.path.join(os.environ.get("MS_ANALYSIS") or os.path.normpath(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "MS", "analysis")),
+        "wm_all_cells_meta.csv"),
                    usecols=["sample_id_anon", "individual_id_anon", "lesion_type",
                             "sample_source"])
 s = meta.drop_duplicates("sample_id_anon")[["sample_id_anon", "lesion_type", "sample_source"]]
