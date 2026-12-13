@@ -4,6 +4,7 @@ running_title	Label placement sets the detection floor	required; <= 60 character
 funding		required; grant numbers, or "This work received no specific funding."
 contributions		required; CRediT statement, or leave empty if every author has credit_roles
 acknowledgements		required; or "Not applicable."
-repository_url		required; https URL or bare DOI (10.xxxx/...) for code + design tables + portal
+repository_url	https://github.com/xuxu-neuroscience/stagemde	required; https URL or bare DOI (10.xxxx/...) for code + design tables + portal
+archive_doi	10.5281/zenodo.25154970	optional; DOI of the archived release (rendered as doi.org in text and CITATION.cff)
 license	MIT	code licence; the article text and figures are CC BY 4.0
 package_version	1.3.0	must match pyproject.toml

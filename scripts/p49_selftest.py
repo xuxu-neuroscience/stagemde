@@ -34,7 +34,8 @@ running_title\tLabel placement sets the detection floor\trequired
 funding\tThis work was supported by grant TEST-001.\trequired
 contributions\t\trequired
 acknowledgements\tWe thank the TEST consortium.\trequired
-repository_url\thttps://doi.org/10.5281/zenodo.0000000\trequired
+repository_url\thttps://github.com/example/stagemde\trequired
+archive_doi\t\toptional; DOI of the archived version
 license\tMIT\tcode licence
 package_version\t1.3.0\tmust match pyproject.toml
 """
@@ -107,7 +108,7 @@ def main():
         extra = {
             "CITATION.cff has both authors": "Lovelace" in cff and "Hopper" in cff,
             "CITATION.cff carries ORCID": "0000-0002-1825-0097" in cff,
-            "CITATION.cff carries repository": "zenodo.0000000" in cff,
+            "CITATION.cff carries repository": "github.com/example/stagemde" in cff,
             "title page has word counts": "words (limit 250)" in tp,
             "title page lists affiliation": "Example University" in tp,
             "zenodo json is valid": bool(zj) and __import__("json").loads(zj)["upload_type"] == "software",
@@ -124,7 +125,7 @@ def main():
         # Phase 2: a bare DOI is accepted by validation, but every URL-typed slot still needs a
         # URL, and the archive's own DOI must not come back as a self-referential related id.
         open(TOUCHED[0], "w", encoding="utf-8", newline="\n").write(
-            INFO_DUMMY.replace("https://doi.org/10.5281/zenodo.0000000", "10.5281/zenodo.1234567"))
+            INFO_DUMMY.replace("https://github.com/example/stagemde", "10.5281/zenodo.1234567"))
         rc, out = run("p49_apply_metadata.py")
         if rc != 0:
             print("phase 2 (bare DOI): p49 rc=%d\n%s" % (rc, out.strip()[:800]))
@@ -146,6 +147,39 @@ def main():
         }
         bad = [k for k, v in doi_checks.items() if not v]
         for k, v in doi_checks.items():
+            print("  %-32s %s" % (k, "ok" if v else "FAIL"))
+        if bad:
+            print("FAILED:", bad)
+            return 1
+
+        # Phase 3: both addresses present -- the code lives in one place and the archived
+        # version in another, and a reader needs both.
+        open(TOUCHED[0], "w", encoding="utf-8", newline="\n").write(
+            INFO_DUMMY.replace("archive_doi\t\t", "archive_doi\t10.5281/zenodo.1234567\t"))
+        rc, out = run("p49_apply_metadata.py")
+        if rc != 0:
+            print("phase 3 (repo + DOI): p49 rc=%d\n%s" % (rc, out.strip()[:800]))
+            return 1
+        if run("p44_build_manuscript.py")[0] != 0:
+            print("phase 3: p44 failed")
+            return 1
+        ms = open(MS, encoding="utf-8").read()
+        cff = open(GENERATED[0], encoding="utf-8").read()
+        tp = open(GENERATED[1], encoding="utf-8").read()
+        zj = __import__("json").loads(open(GENERATED[2], encoding="utf-8").read())
+        both = {
+            "manuscript names both addresses":
+                "available at https://github.com/example/stagemde and archived at "
+                "https://doi.org/10.5281/zenodo.1234567" in ms,
+            "CITATION.cff carries the DOI": "doi: 10.5281/zenodo.1234567" in cff,
+            "title page carries the archive":
+                "Archive: https://doi.org/10.5281/zenodo.1234567" in tp,
+            "zenodo relates the repo only":
+                [r["identifier"] for r in zj["related_identifiers"]]
+                == ["https://github.com/example/stagemde"],
+        }
+        bad = [k for k, v in both.items() if not v]
+        for k, v in both.items():
             print("  %-32s %s" % (k, "ok" if v else "FAIL"))
         if bad:
             print("FAILED:", bad)

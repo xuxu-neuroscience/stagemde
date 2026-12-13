@@ -166,25 +166,23 @@ byte-for-byte.
 
 ### The repository URL, and the DOI
 
-`repository_url` accepts either an https URL or a bare DOI (`10.5281/zenodo.…`). A bare DOI is
-resolved to `https://doi.org/…` wherever a URL is required, because `CITATION.cff`'s
-`repository-code` and the Availability sentence both need one.
+Two fields, because the code and its archived version live at different addresses:
 
-The order matters, because the DOI exists only after the deposit does:
+| field | what it is | where it lands |
+|---|---|---|
+| `repository_url` | the code repository (`https://github.com/<user>/stagemde`) | Availability sentence, `CITATION.cff` `repository-code`, `.zenodo.json` `related_identifiers`, title page |
+| `archive_doi` | the DOI of the archived release (`10.5281/zenodo.…`), optional | Availability sentence as `https://doi.org/…`, `CITATION.cff` `doi`, title page `Archive:` line |
 
-1. push the repository to GitHub/GitLab (optional) → that https URL can go in `repository_url`;
-2. upload `dist/stagemde_v1.3.0_zenodo.zip` to Zenodo → Zenodo mints a DOI
-   (`10.5281/zenodo.XXXXXXX`);
-3. put either value in `repository_url`, then re-run `p49` and `p44`.
+With both filled the Availability sentence reads *available at <repo> and archived at
+<doi.org/…>*, which is what a reader needs: one address to run the tool, one to cite the exact
+bytes. `repository_url` also accepts a bare DOI when there is no separate repository; it is
+resolved to `https://doi.org/…` in every URL slot, and `.zenodo.json` then omits
+`related_identifiers`, because a deposit cannot list its own DOI as a related identifier.
 
-With a bare DOI, `p49` writes the resolved `https://doi.org/…` form into the manuscript and
-`CITATION.cff`, and leaves out `.zenodo.json`'s `related_identifiers`: a deposit cannot list its
-own DOI as a related identifier. Nothing is lost — that DOI is the deposit's identifier.
-
-The value is rendered into four generated places: the Availability sentence, `CITATION.cff`
-(`repository-code`), `.zenodo.json` (`related_identifiers`, URL form only), and the plain-text
-title page (`Repository:`). Re-running `p49` overwrites the previous value in all four, so
-switching from a URL to a DOI after the deposit is a single edit and one command.
+The order matters, because the DOI exists only after the deposit does: push the repository,
+archive the release (Zenodo's GitHub integration mints the DOI), then fill `archive_doi` and
+re-run `p49` and `p44`. Re-running overwrites the previous values in every rendered place, so
+switching a URL for a DOI, or adding one, is a single edit and one command.
 
 ## Citation
 

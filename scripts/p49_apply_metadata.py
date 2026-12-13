@@ -38,6 +38,24 @@ def as_url(value):
     return "https://doi.org/" + v if is_doi(v) else v
 
 
+def as_doi(value):
+    """Bare DOI from either a bare DOI or a doi.org URL; empty when the field is not a DOI."""
+    v = str(value).strip()
+    m = re.match(r"^https?://(?:dx\.)?doi\.org/(10\.\d{4,9}/\S+)$", v)
+    if m:
+        return m.group(1)
+    return v if is_doi(v) else ""
+
+
+def availability(repo, doi):
+    """One sentence must carry both addresses: the code lives in one place, the archived
+    version in another, and a reader needs the second one to cite what was actually run."""
+    txt = as_url(repo)
+    if doi:
+        txt += " and archived at https://doi.org/" + doi
+    return txt
+
+
 def supp_range():
     """Sheets actually in the workbook, so the title page cannot drift from it."""
     try:
@@ -162,6 +180,8 @@ def validate(info, auth, affil, problems, warnings):
 
     if info.get("repository_url") and not re.match(r"^https?://\S+$", as_url(info["repository_url"])):
         problems.append("repository_url must be an http(s) URL or a bare DOI (10.xxxx/...)")
+    if str(info.get("archive_doi", "")).strip() and not as_doi(info["archive_doi"]):
+        problems.append("archive_doi must be a DOI (10.xxxx/...) or a doi.org URL")
 
 
 def render_contributions(auth):
@@ -230,10 +250,12 @@ def build_cff(info, auth):
            "type: software",
            "version: %s" % info.get("package_version", ""),
            "license: %s" % info.get("license", "MIT"),
-           "repository-code: %s" % as_url(info["repository_url"]),
-           "abstract: Detection floors, design tables, a label crosswalk and a conformal "
-           "lesion-stage transfer tool for multiple sclerosis single-nucleus studies.",
-           "authors:"]
+           "repository-code: %s" % as_url(info["repository_url"])]
+    if as_doi(info.get("archive_doi", "")):
+        out.append("doi: %s" % as_doi(info["archive_doi"]))
+    out += ["abstract: Detection floors, design tables, a label crosswalk and a conformal "
+            "lesion-stage transfer tool for multiple sclerosis single-nucleus studies.",
+            "authors:"]
     for _, a in auth.iterrows():
         fam, giv = split_name(str(a["name"]).strip())
         out.append("  - family-names: %s" % fam)
@@ -325,6 +347,8 @@ def build_title_page(info, auth, n_abs, n_body):
               "Figures: 6", "Tables: 1",
               "Additional file: 1 (Supplementary Tables %s)" % (supp_range() or "S1"),
               "", "Repository: " + as_url(info["repository_url"])]
+    if as_doi(info.get("archive_doi", "")):
+        lines.append("Archive: https://doi.org/" + as_doi(info["archive_doi"]))
     return "\n".join(lines) + "\n"
 
 
@@ -363,13 +387,13 @@ def main():
     front = sub_line(front, "Acknowledgements.", info["acknowledgements"])
     def sub_repo(text, value):
         # Replacing the placeholder only once would silently keep a stale URL on a re-run, so
-        # match the sentence itself and overwrite whatever token currently sits in it.
-        pat = re.compile(r"(are available at )(\[[^\]]+\]|[^\s,]+)(, and the supplementary)")
+        # match the sentence itself and overwrite whatever sits in it (one address or two).
+        pat = re.compile(r"(are available at )(.+?)(, and the supplementary)")
         if not pat.search(text):
             raise SystemExit("cannot find the availability sentence")
         return pat.sub(lambda m: m.group(1) + value + m.group(3), text, count=1)
 
-    front = sub_repo(front, as_url(info["repository_url"]))
+    front = sub_repo(front, availability(info["repository_url"], as_doi(info.get("archive_doi", ""))))
 
     left = [m for m in re.findall(r"\[[^\]]*to be added[^\]]*\]", front, flags=re.I)]
     if left:
