@@ -224,8 +224,9 @@ core_py = os.path.join(D, "..", "stagemde", "core.py")
 proj = os.path.join(D, "..", "pyproject.toml")
 ver_core = re.search(r'__version__ = "([^"]+)"', open(core_py, encoding="utf-8").read()).group(1)
 ver_proj = re.search(r'^version = "([^"]+)"', open(proj, encoding="utf-8").read(), re.M).group(1)
-add("core version", ver_core, "1.3.0", ver_core == "1.3.0")
-add("pyproject version matches core", ver_proj, ver_core, ver_proj == ver_core)
+add("core version matches pyproject", ver_core, ver_proj, ver_core == ver_proj)
+add("pyproject version is semver", ver_proj, "x.y.z",
+    bool(re.fullmatch(r"\d+\.\d+\.\d+", ver_proj)))
 whl = [f for f in os.listdir(os.path.join(D, "..", "dist"))] if os.path.isdir(os.path.join(D, "..", "dist")) else []
 add("built wheel present", len([w for w in whl if w.endswith(".whl")]), 1,
     len([w for w in whl if w.endswith(".whl")]) == 1, ",".join(whl))
@@ -382,7 +383,8 @@ add("rounding: 0.05875 -> pct", _fmt.pct1(0.05875), "5.9", _fmt.pct1(0.05875) ==
 _t1md = open(os.path.join(D, "table1_staged_resources.md"), encoding="utf-8").read()
 add("Table 1 prints the rounded ties", "28.8" in _t1md and "16.3" in _t1md and "5.9" in _t1md,
     True, "28.8" in _t1md and "16.3" in _t1md and "5.9" in _t1md)
-_dr = open(os.path.join(D, "..", "paper_results_r4_r6.md"), encoding="utf-8").read()
+_dr = re.sub(r"\s+", " ", open(os.path.join(D, "..", "paper_results_r4_r6.md"),
+                                   encoding="utf-8").read())
 add("draft: no stale 'single-cell or spatial' claim",
     "single-cell or spatial resolution" not in _dr, True,
     "single-cell or spatial resolution" not in _dr)

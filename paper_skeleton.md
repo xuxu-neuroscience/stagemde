@@ -33,7 +33,7 @@ v1 的落点是「分期测不到」。v2 必须往前一步，否则会被读�
 
 | # | 标题 | 判断 |
 |---|---|---|
-| **1** | **Where a lesion label sits sets what a study can see: a 29% detection floor for MS lesion-stage studies, 6% for lesion-zone studies** | 两个数字进标题，把机制写进去；略长，可压副标题 |
+| **1** | **Lesion-zone labels lower the multiple sclerosis detection floor from 29% to 6%** | 定稿标题：声明式、81 字符、两个数字都在；旧版（冒号式 152 字符）已废 |
 | 2 | The multiple sclerosis lesion-stage axis has a 29% detection floor | 短、好记，但只讲了否定的一半 |
 | 3 | Donor identity, not lesion stage, dominates the transcriptome of MS white matter | 更抓人，但 donor 主导是别人已说过的 |
 | 4 | stagemde: a minimum-detectable-effect audit of donor-blocked designs | 只有工具 → 投 Briefings in Bioinformatics |

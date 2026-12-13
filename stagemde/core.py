@@ -56,7 +56,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-__version__ = "1.3.0"
+__version__ = "1.3.1"
 
 DEFAULT_DELTAS = (0.002, 0.005, 0.01, 0.02, 0.04, 0.07, 0.10, 0.14, 0.20, 0.30, 0.45, 0.60)
 

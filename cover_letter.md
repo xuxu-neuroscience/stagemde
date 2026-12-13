@@ -4,9 +4,8 @@
 
 Dear Editors,
 
-Please consider our manuscript **"Where a lesion label sits sets what a study can see: a 29%
-detection floor for multiple sclerosis lesion-stage studies and 6% for lesion-zone studies"**
-for publication as a Research article in *Genome Biology*.
+Please consider our manuscript **"Lesion-zone labels lower the multiple sclerosis detection floor
+from 29% to 6%"** for publication as a Research article in *Genome Biology*.
 
 Multiple-sclerosis single-cell studies are almost universally organised around a
 histological lesion-stage axis — active, chronic active, chronic inactive, remyelinating,

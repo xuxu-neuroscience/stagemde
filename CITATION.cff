@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or the design tables, please cite the article below."
-title: Where a lesion label sits sets what a study can see: a 29% detection floor for multiple sclerosis lesion-stage studies and 6% for lesion-zone studies
+title: Lesion-zone labels lower the multiple sclerosis detection floor from 29% to 6%
 type: software
 version: 1.3.1
 license: MIT

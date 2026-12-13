@@ -3,20 +3,18 @@
 Working draft, English. Every number below is taken from a file named at the end of the
 section; none is re-derived in prose. Figure references follow the plan in `paper_skeleton.md`.
 
-Word counts (prose only, excluding the source lines): Results 1 568, Results 2 795,
-Results 3 680, Results 4 1,137, Results 5 593, Results 6 866 — **4,639 words**. With
-Background (717), Methods (2,256), Discussion (1,288) and Conclusions (263) the manuscript
-body is 9,163 words.
+Word counts are recomputed by `p50_count_probe.py` after every build; the current values are
+printed by `p44` and asserted to be a single value by `p50`, so this line is not maintained by
+hand.
 
 ---
 
 ## Results 1 — What the field has to work with (Fig. 1, Table 1)
 
-The question this paper asks cannot be answered by adding datasets, so the first result is a
-census rather than an analysis. Starting from 1,126 GEO series that mention multiple
-sclerosis, 233 are single-cell or spatial, and 54 of those are human CNS tissue. These 54 are
-the complete public material for any claim about lesion-stage-specific cell states in human
-tissue.
+Adding datasets cannot answer the question this paper asks, so the first result is a census.
+Starting from 1,126 GEO series that mention multiple sclerosis, 233 are single-cell or spatial,
+and 54 of those are human CNS tissue; these 54 constitute the complete public material for any
+claim about lesion-stage-specific cell states in human tissue.
 
 Only nine of the 54 annotate a lesion stage per sample. Seven expose it under a key whose name
 announces a stage vocabulary (`lesion`, `lesion type`, `tissue pathology`, `pathological stage`,
@@ -53,11 +51,11 @@ and the two cannot be separated without within-bank replication. This is the str
 reason the rest of the paper works within donors rather than across them: the cross-donor
 comparison is where stage and bank, and stage and donor, become the same variable.
 
-None of this is an argument that the biology is absent. It is an argument that the instrument
-has never been calibrated: nine resources, three of them single-nucleus on the activity axis,
-a median of 5.5 donors among the four activity-axis resources that report any, ten datasets
-that cannot be reused without realignment, and a stage label that is collinear with the bank.
-The remaining results ask what such an instrument can and cannot see.
+None of this argues that the biology is absent; it argues that the instrument has never been
+calibrated. Nine resources, three of them single-nucleus on the activity axis; a median of 5.5
+donors among the four activity-axis resources that report any; ten datasets that cannot be
+reused without realignment; and a stage label collinear with the bank from which it came. The
+remaining results ask what such an instrument can and cannot see.
 
 *Numbers: `gate3_geo_raw.json` (1,126), `gate3_geo_ms_singlecell.tsv` (233),
 `gate3_human_cns.tsv` (54), `p1_class_summary.json` (9 / 13 / 34 / 10), `p13_census_value_scan.tsv`
@@ -122,12 +120,12 @@ the between-stage spread gives p = 0.70. Cell-weighted and donor-weighted estima
 same quantity differ by about a point and show the same flat profile, so the null is not an
 artefact of how cells are counted.
 
-What this result says has to be stated narrowly. It does not say that stage has no biological
-consequence, and it does not say that a stage-specific cell state does not exist. It says that
-after the donor is accounted for, the stage label carries 0.5% of the variance in this
-resource, below what a random relabelling produces, in every cell type, on every component
-and in both banks separately. Any claim of a stage-specific transcriptional state in this
-data has to survive that number.
+The result is narrower than it may read. It does not indicate that stage has no biological
+consequence, nor that a stage-specific cell state is absent; it indicates that after the donor
+is accounted for, the stage label carries 0.5% of the variance in this resource, below what a
+random relabelling produces, in every cell type, on every component and in both banks
+separately. Any claim of a stage-specific transcriptional state in these data has to survive
+that number.
 
 *Numbers: `p2_variance_summary.tsv`, `p2_permutation.tsv`, `p25_null.json` (500 permutations),
 `p2_variance_OL_Amsterdam.tsv`, `p2_variance_OL_UK.tsv`, `p2d_composition.json`,
@@ -139,12 +137,12 @@ data has to survive that number.
 ## Results 3 — Not an artefact of averaging (Fig. 3)
 
 A pseudobulk variance decomposition can be accused of averaging away the thing it is looking
-for: if a stage-specific state exists in a minority of cells, the sample-level mean may not
-move. We therefore repeated the analysis at the level of the seven oligodendrocyte clusters
+for: a stage-specific state confined to a minority of cells may leave the sample-level mean
+unmoved. We therefore repeated the analysis at the level of the seven oligodendrocyte clusters
 that the resource itself defines, where each cluster is a data-driven state rather than a
 mixture, requiring at least 20 nuclei per sample in each cluster. This is a stronger test of
-the same null: if stage information exists in any state, it should appear in the state that
-carries it.
+the same null, since stage information, if it exists in any state, should appear in the state
+that carries it.
 
 It appears in none. Across the seven clusters the unique stage share ranges from −0.001 to
 −0.106 with a median of −0.019, while the unique donor share stays between 0.51 and 0.64 in
@@ -155,13 +153,12 @@ cluster with a different profile, Oligo_F, has 5,515 nuclei from 13 samples and 
 donor R² of 0.25 and a null 95th percentile of 0.174 — an underpowered cluster, reported
 separately so that it is not read as a counterexample.
 
-A caveat belongs here, because it is the kind of thing a referee will catch. The substate
-statistic is a weighted average over 15 components, so its permutation null is narrow (95th
-percentiles of 0.022–0.030) and it would be wrong to read that narrowness as a claim that the
-design can detect a 2% effect. It cannot: the quantitative floor for this data is the one
-derived from the single-vector pseudobulk test (28.8%). The substate analysis is supporting
-evidence that the null is not an averaging artefact, not an independent measurement of the
-floor.
+The substate statistic itself needs one qualification. It is a weighted average over 15
+components, so its permutation null is narrow (95th percentiles of 0.022–0.030), and that
+narrowness does not mean the design can detect a 2% effect; the quantitative floor for these
+data is the one derived from the single-vector pseudobulk test (28.8%). The substate analysis
+is supporting evidence that the null is not an averaging artefact, not an independent
+measurement of the floor.
 
 The seven clusters are also not seven lineage states. Scoring each cluster against the
 Jäkel panel[@jakel;@marques] for the six oligodendrocyte states assigns all seven to MOL, with a margin of
@@ -181,17 +178,15 @@ different paper, and a reader who suspects that the informative state was merged
 larger cluster should note that the same suspicion applies to the original resource, which
 resolved seven states and reported stage differences among them.
 
-The composition analysis can be accused of the same averaging problem in reverse, since a
-cell-weighted fraction over-weights samples with many cells. It does not survive the check
-either, in the sense that matters: cell-weighted OPC/COP falls from 4.3% in active lesions to
+A cell-weighted fraction over-weights samples that contribute many cells, and could in
+principle create a gradient that the donor-level analysis does not see. It does not: cell-weighted OPC/COP falls from 4.3% in active lesions to
 3.1% in remyelinating ones, donor-weighted from 4.8% to 3.0%, and the between-donor spread is
 3.1 points (Fig. 3C–D). The two weightings differ by about a point and agree on the shape, so
-there is no weighting choice that turns this into a detectable gradient.
+no weighting choice turns this into a detectable gradient.
 
-Taken together, the substate and composition analyses close the two escape routes from
-Results 2. The null is not produced by mixing states inside a pseudobulk sample, and it is
-not produced by counting cells instead of donors. It is what the stage label does in this
-tissue at this resolution.
+Together, the substate and composition analyses close the two escape routes from Results 2:
+the null is not produced by mixing states inside a pseudobulk sample, nor by counting cells
+instead of donors. It is what the stage label does in this tissue at this resolution.
 
 *Numbers: `p2b_ol_substates.tsv`, `p2c_ol_sixstate.tsv`, `p2d_composition.json`,
 `p26_opc_weighting.tsv`, `p2_variance_summary.tsv` (191,804 OL nuclei),
@@ -236,10 +231,9 @@ contrast to compute: donor and stage are completely confounded (Cramér's V = 1.
 is a failure mode that no amount of sequencing depth addresses. A fifth, GSE149326,
 measures lesion area rather than activity in LCM bulk tissue and reaches 30.0%.
 
-Three designs cannot reach 80% power at any effect size, and it is worth being precise
-about what that means. For GSE118257 the five-stage test has 4 residual degrees of
-freedom against 11 samples; the smallest sample R² that could be significant at α = 0.05
-is 86.5%, and the peak power of the design is 0.35. Its lesions-versus-NAWM contrast is
+Three designs cannot reach 80% power at any effect size. For GSE118257 the five-stage test
+has 4 residual degrees of freedom against 11 samples, so the smallest sample R² that could be
+significant at α = 0.05 is 86.5% and the peak power of the design is 0.35. Its lesions-versus-NAWM contrast is
 usable (MDE₈₀ 60.0%), but the five-stage comparison that the resource is usually cited for
 is not. GSE231584 (7 MS samples, 4 donors, four labels), GSE231586 (8 samples from a single
 inferred donor) and GSE277435 (8 lesions against 4 controls) peak at 0.69, 0.61 and 0.62
@@ -352,15 +346,14 @@ compositional difference when one exists.
 
 ## Results 6 — Prediction agrees, and says when it cannot (Fig. 6)
 
-Variance decomposition asks whether stage explains a share of expression. A reader can
-reasonably object that a linear share on 20 components is not the same question as whether
-a stage can be recovered from a sample. We therefore asked the second question as well,
-with a harness that is deliberately label-agnostic: features are the 2,000 highest-variance
-genes of the training fold, the model is multinomial logistic regression, validation is
-GroupKFold blocked by donor so that no donor appears on both sides, and every prediction
-carries a split-conformal set[@angelopoulos;@romano] at a stated coverage. Point the harness at a label that is
-present in the data and it should recover it; that is how a reader tells a null axis from a
-broken pipeline (Fig. 6A).
+Variance decomposition asks whether stage explains a share of expression, which is not the
+same question as whether a stage can be recovered from a sample, so we asked the second
+question as well with a harness that is deliberately label-agnostic: features are the 2,000
+highest-variance genes of the training fold, the model is multinomial logistic regression,
+validation is GroupKFold blocked by donor so that no donor appears on both sides, and every
+prediction carries a split-conformal set[@angelopoulos;@romano] at a stated coverage. Pointed at a
+label that is present in the data, the harness should recover it; that is how a reader tells
+a null axis from a broken pipeline (Fig. 6A).
 
 The coarse axes are recovered. Diagnosis (MS versus control) reaches top-1 accuracy 0.946
 against a 0.859 majority baseline, brain bank 0.739 against 0.707, and lesion-versus-control

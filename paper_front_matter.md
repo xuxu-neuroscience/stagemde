@@ -4,7 +4,7 @@
 
 ## Title
 
-**Where a lesion label sits sets what a study can see: a 29% detection floor for multiple sclerosis lesion-stage studies and 6% for lesion-zone studies**
+**Lesion-zone labels lower the multiple sclerosis detection floor from 29% to 6%**
 
 **Running title:** Label placement sets the detection floor
 
@@ -23,30 +23,30 @@
 ### Background
 
 Multiple sclerosis single-cell studies organise their conclusions along a six-stage lesion
-axis, from active to chronic inactive. Whether that axis can carry those claims has never been
-calibrated. We audited every public resource with per-sample lesion labels.
+axis, yet whether it can carry such claims has never been calibrated. We audited every
+public resource that annotates a lesion per sample and asked the smallest stage effect
+each design could detect.
 
 ### Results
 
-Of 54 public human CNS datasets, 9 annotate a lesion stage per sample, but only 3 do so at
-single-cell resolution on the activity axis, with 4, 4 and no MS donors. In the largest
-resource (335,694 nuclei, 47 donors), stage explains 0.5% of oligodendrocyte variance after
-donor (p = 0.80) while donor explains 64.8% (p < 0.002); the null holds in all seven
-oligodendrocyte substates and in composition. The best activity-axis design detects a 28.8%
-stage effect with 80% power (16.3% for a pre-specified contrast), whereas a lesion-zone
-resource in the same tissue, with 21 fewer donors, reaches 5.9%. A cortical demyelination
-control detects a 27.1-point compositional shift (p = 0.0006). A donor-blocked classifier
-recovers diagnosis (0.946) and brain bank (0.739) but not the stage order inside lesions
-(0.290 versus 0.339), and across cohorts predicts a constant while cohort identity remains
-decodable (0.991).
+Of 54 public human CNS datasets, 9 annotate a stage per sample, only 3 at single-nucleus
+resolution on the activity axis, with 4, 4 and no reported MS donors. In the largest resource
+(335,694 nuclei, 47 donors), stage explains 0.5% of oligodendrocyte variance after donor is
+removed (p = 0.80), less than shuffled labels produce (0.9%), whereas donor explains 64.8%
+(p < 0.002); the null holds in all seven oligodendrocyte substates and in composition. The best activity-axis design detects a 28.8% stage effect with 80% power (16.3%
+for a pre-specified contrast), whereas a lesion-zone resource in the same tissue with 21 fewer
+donors reaches 5.9%; a cortical demyelination control detects a 27.1-point shift
+(p = 0.0006). A donor-blocked classifier recovers diagnosis (0.946) and bank (0.739) but
+not stage order inside lesions (0.290 against a 0.339 baseline), and across cohorts
+predicts a constant while cohort identity remains decodable (0.991).
 
 ### Conclusions
 
-The detection floor is set by where the label is attached, not by sample size or platform:
-whole-lesion labels encode donor, bank and batch, whereas within-section zone labels do not.
-Studies should report that floor, and lesion biology should be designed around within-donor
-contrasts. We release the tool, design tables and crosswalk that make this
-checkable before data collection.
+The detection floor is set by where the label is attached rather than by sample size or
+platform: whole-lesion labels carry donor, bank and batch, within-section zone labels do not.
+Studies should report that floor and design around within-donor contrasts. We
+release the design tables, crosswalk and tool that make the check possible before data
+collection.
 
 **Keywords:** Multiple sclerosis; Lesion staging; Single-nucleus RNA sequencing; Detection
 floor; Study design; Conformal prediction; Data reuse; White matter

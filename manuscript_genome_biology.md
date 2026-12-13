@@ -1,4 +1,4 @@
-# Where a lesion label sits sets what a study can see: a 29% detection floor for multiple sclerosis lesion-stage studies and 6% for lesion-zone studies
+# Lesion-zone labels lower the multiple sclerosis detection floor from 29% to 6%
 
 **Running title:** Label placement sets the detection floor
 
@@ -13,30 +13,30 @@
 ### Background
 
 Multiple sclerosis single-cell studies organise their conclusions along a six-stage lesion
-axis, from active to chronic inactive. Whether that axis can carry those claims has never been
-calibrated. We audited every public resource with per-sample lesion labels.
+axis, yet whether it can carry such claims has never been calibrated. We audited every
+public resource that annotates a lesion per sample and asked the smallest stage effect
+each design could detect.
 
 ### Results
 
-Of 54 public human CNS datasets, 9 annotate a lesion stage per sample, but only 3 do so at
-single-cell resolution on the activity axis, with 4, 4 and no MS donors. In the largest
-resource (335,694 nuclei, 47 donors), stage explains 0.5% of oligodendrocyte variance after
-donor (p = 0.80) while donor explains 64.8% (p < 0.002); the null holds in all seven
-oligodendrocyte substates and in composition. The best activity-axis design detects a 28.8%
-stage effect with 80% power (16.3% for a pre-specified contrast), whereas a lesion-zone
-resource in the same tissue, with 21 fewer donors, reaches 5.9%. A cortical demyelination
-control detects a 27.1-point compositional shift (p = 0.0006). A donor-blocked classifier
-recovers diagnosis (0.946) and brain bank (0.739) but not the stage order inside lesions
-(0.290 versus 0.339), and across cohorts predicts a constant while cohort identity remains
-decodable (0.991).
+Of 54 public human CNS datasets, 9 annotate a stage per sample, only 3 at single-nucleus
+resolution on the activity axis, with 4, 4 and no reported MS donors. In the largest resource
+(335,694 nuclei, 47 donors), stage explains 0.5% of oligodendrocyte variance after donor is
+removed (p = 0.80), less than shuffled labels produce (0.9%), whereas donor explains 64.8%
+(p < 0.002); the null holds in all seven oligodendrocyte substates and in composition. The best activity-axis design detects a 28.8% stage effect with 80% power (16.3%
+for a pre-specified contrast), whereas a lesion-zone resource in the same tissue with 21 fewer
+donors reaches 5.9%; a cortical demyelination control detects a 27.1-point shift
+(p = 0.0006). A donor-blocked classifier recovers diagnosis (0.946) and bank (0.739) but
+not stage order inside lesions (0.290 against a 0.339 baseline), and across cohorts
+predicts a constant while cohort identity remains decodable (0.991).
 
 ### Conclusions
 
-The detection floor is set by where the label is attached, not by sample size or platform:
-whole-lesion labels encode donor, bank and batch, whereas within-section zone labels do not.
-Studies should report that floor, and lesion biology should be designed around within-donor
-contrasts. We release the tool, design tables and crosswalk that make this
-checkable before data collection.
+The detection floor is set by where the label is attached rather than by sample size or
+platform: whole-lesion labels carry donor, bank and batch, within-section zone labels do not.
+Studies should report that floor and design around within-donor contrasts. We
+release the design tables, crosswalk and tool that make the check possible before data
+collection.
 
 **Keywords:** Multiple sclerosis; Lesion staging; Single-nucleus RNA sequencing; Detection
 floor; Study design; Conformal prediction; Data reuse; White matter
@@ -47,72 +47,68 @@ floor; Study design; Conformal prediction; Data reuse; White matter
 
 ## Background
 
-A histological stage is the most common way to organise a multiple-sclerosis tissue study[1].
-Samples are labelled active, chronic active, chronic inactive, remyelinating, or
-normal-appearing white matter[2,3], and those labels order the figures, define the comparisons and
-carry the biological claims. Lesions differ between patients[4] and a plaque
-changes class over time[5], so a label summarises one block at one moment. Three
-kinds of claim are routinely built on them: that a cell state is enriched at a particular
-stage[6-8], that the composition of the tissue shifts with
-stage[7,8], and that a spatial niche exists at the lesion rim[9,10].
-The rim is also the feature most closely associated with disability[11].
-Each claim is a statement about a difference between labels.
+A histological stage is the most common way to organise a multiple-sclerosis tissue
+study[1]. Samples are labelled active, chronic active, chronic inactive, remyelinating or
+normal-appearing white matter[2,3], and those labels order the figures, define
+the comparisons and carry the biological claims. Lesions differ between patients[4]
+and a plaque changes class over time[5], so a label summarises one block at one moment.
+Three kinds of claim are routinely built on such labels: that a cell state is enriched at a
+particular stage[6-8], that the composition of the tissue shifts with
+stage[7,8], and that a spatial niche exists at the lesion rim[9,10],
+the feature most closely associated with disability[11]. Each of them is a
+statement about a difference between labels.
 
-A label used this way is an instrument, and an instrument needs a calibration: how large a
-difference must exist before this design could detect it? For the lesion-stage axis that
-question has not been answered. Studies report p-values, which cannot distinguish "there is
-no difference" from "this design had no power"[12], and they report them on designs whose donor
-structure differs by an order of magnitude. The result is a literature in which negative and
-positive findings are not comparable, because the two are not expressed in the same units.
+A label used in this way is an instrument, yet its resolution has never been calibrated: how
+large a difference must exist before a given design could detect it? Studies report p-values,
+which cannot distinguish "there is no difference" from "this design had no power"[12], and
+they report them on designs whose donor structure differs by an order of magnitude, so that
+negative and positive findings reach the reader in units that cannot be compared.
 
-This paper calibrates the axis. We ask three questions in order. First, what public material
-exists, and how much of it can support a within-donor comparison at all? Second, in the
-best-powered resource, how much transcriptional variance does stage actually explain once
-donor identity is accounted for? Third, what is the smallest stage effect that each public
-design would have detected with adequate power — and does a classifier trained in one cohort
-recover the label in another?
+Here we calibrated the axis on every public resource that annotates a lesion per sample,
+asking first what material exists and how much of it can support a within-donor comparison,
+then how much transcriptional variance stage explains once donor is accounted for, and finally
+the smallest stage effect that each public design would have detected — including whether a
+classifier trained in one cohort recovers the label in another.
 
-The answers are consistent and, in one respect, surprising. Of 1,126 GEO series that mention
-multiple sclerosis, 233 are single-cell or spatial and 54 are human CNS tissue; only nine
-annotate a stage per sample, and of the four that report MS donor counts the median is 5.5.
-In 335,694 white-matter nuclei from 47 donors, stage explains 0.5% of
-oligodendrocyte transcriptional variance after donor is removed — less than the 0.9% expected
-from shuffled labels — while donor explains 64.8%. Seven oligodendrocyte clusters give the
-same answer, as does tissue composition, and a second cohort cannot exclude an effect only
-because its own floor is too high. The most powerful activity-axis design would have detected
-an effect of 28.8% of within-donor variance with 80% power; three of the ten designs we
-examined cannot reach 80% power at any effect size.
+The answers are consistent. Of 1,126 GEO series that mention multiple sclerosis, 233 are
+single-cell or spatial and 54 are human CNS tissue; only nine annotate a stage per sample, and
+of the four that report MS donor counts the median is 5.5. In 335,694 white-matter nuclei from
+47 donors, stage explains 0.5% of oligodendrocyte transcriptional variance after donor is
+removed, less than the 0.9% expected from shuffled labels, whereas donor explains 64.8%. Seven
+oligodendrocyte clusters give the same answer, as does tissue composition, and a second cohort
+cannot exclude an effect only because its own floor is too high: the most powerful
+activity-axis design would have detected an effect of 28.8% of within-donor variance with 80%
+power, and three of the ten designs we examined cannot reach 80% power at any effect size.
 
-The surprise is not the null but its dependence on where the label sits. A lesion-zone
-resource from the same tissue, with 21 fewer MS donors, has a detection floor of 5.9%. The two
+What the null depends on is not the disease but the placement of the label. A lesion-zone
+resource from the same tissue, with 21 fewer MS donors, has a detection floor of 5.9%, and both
 numbers are computed from nothing but stage and donor labels, so their difference cannot be
-attributed to platform, sample size or pipeline. It is the difference between comparing blocks
-across donors and comparing regions within one donor's section: a label attached to a whole
-block encodes donor, bank and surgical batch along with the lesion, and a design that compares
-such blocks cannot separate the two. The floor is therefore a design choice, and it can be
-made five times lower without adding a single donor.
+attributed to platform, sample size or pipeline. A label attached to a whole block encodes
+donor, bank and surgical batch along with the lesion, and a design that compares such blocks
+cannot separate the two; a label attached to a region inside one donor's section does not carry
+that ambiguity. The floor is therefore a design choice, and it can be made five times lower
+without adding a single donor.
 
-We deliver the axis as a usable instrument rather than as a verdict. `stagemde` computes a
-design's detection floor from two columns of labels, before any expression data are
-downloaded, and repeats the transfer analysis for any new resource; it ships with the design
-tables it reproduces, so every number in this paper can be regenerated offline. A donor-blocked
-classifier with conformal abstention[13,14] shows what the labels carry: it recovers diagnosis and
-brain bank, but at 90% coverage its prediction set for stage is the entire label space. We also
+We deliver the axis as an instrument rather than as a verdict. `stagemde` computes a design's
+detection floor from two columns of labels, before any expression data are downloaded, and
+repeats the transfer analysis for any new resource; it ships with the design tables it
+reproduces, so every number reported here can be regenerated offline. A donor-blocked classifier
+with conformal abstention[13,14] shows what the labels carry: it recovers diagnosis and
+brain bank, yet at 90% coverage its prediction set for stage is the entire label space. We also
 release the census, the crosswalk between the label vocabularies in use, and a portal that
 places all ten designs on one scale.
 
-The contribution is not another atlas and not a claim that lesions do not differ. It is a
-calibration of the ruler that the atlases are measured with, a demonstration that the ruler's
-resolution is set by label placement, and a tool that lets the next study choose its
-resolution before it collects a single sample.
+The contribution is not another atlas, nor a claim that lesions do not differ, but a calibration
+of the ruler against which the atlases are measured, a demonstration that the ruler's resolution
+is set by where the label is attached, and a tool that lets the next study choose its resolution
+before it collects a single sample.
 
 ## Results 1 — What the field has to work with (Fig. 1, Table 1)
 
-The question this paper asks cannot be answered by adding datasets, so the first result is a
-census rather than an analysis. Starting from 1,126 GEO series that mention multiple
-sclerosis, 233 are single-cell or spatial, and 54 of those are human CNS tissue. These 54 are
-the complete public material for any claim about lesion-stage-specific cell states in human
-tissue.
+Adding datasets cannot answer the question this paper asks, so the first result is a census.
+Starting from 1,126 GEO series that mention multiple sclerosis, 233 are single-cell or spatial,
+and 54 of those are human CNS tissue; these 54 constitute the complete public material for any
+claim about lesion-stage-specific cell states in human tissue.
 
 Only nine of the 54 annotate a lesion stage per sample. Seven expose it under a key whose name
 announces a stage vocabulary (`lesion`, `lesion type`, `tissue pathology`, `pathological stage`,
@@ -149,11 +145,11 @@ and the two cannot be separated without within-bank replication. This is the str
 reason the rest of the paper works within donors rather than across them: the cross-donor
 comparison is where stage and bank, and stage and donor, become the same variable.
 
-None of this is an argument that the biology is absent. It is an argument that the instrument
-has never been calibrated: nine resources, three of them single-nucleus on the activity axis,
-a median of 5.5 donors among the four activity-axis resources that report any, ten datasets
-that cannot be reused without realignment, and a stage label that is collinear with the bank.
-The remaining results ask what such an instrument can and cannot see.
+None of this argues that the biology is absent; it argues that the instrument has never been
+calibrated. Nine resources, three of them single-nucleus on the activity axis; a median of 5.5
+donors among the four activity-axis resources that report any; ten datasets that cannot be
+reused without realignment; and a stage label collinear with the bank from which it came. The
+remaining results ask what such an instrument can and cannot see.
 
 
 ---
@@ -214,12 +210,12 @@ the between-stage spread gives p = 0.70. Cell-weighted and donor-weighted estima
 same quantity differ by about a point and show the same flat profile, so the null is not an
 artefact of how cells are counted.
 
-What this result says has to be stated narrowly. It does not say that stage has no biological
-consequence, and it does not say that a stage-specific cell state does not exist. It says that
-after the donor is accounted for, the stage label carries 0.5% of the variance in this
-resource, below what a random relabelling produces, in every cell type, on every component
-and in both banks separately. Any claim of a stage-specific transcriptional state in this
-data has to survive that number.
+The result is narrower than it may read. It does not indicate that stage has no biological
+consequence, nor that a stage-specific cell state is absent; it indicates that after the donor
+is accounted for, the stage label carries 0.5% of the variance in this resource, below what a
+random relabelling produces, in every cell type, on every component and in both banks
+separately. Any claim of a stage-specific transcriptional state in these data has to survive
+that number.
 
 
 ---
@@ -227,12 +223,12 @@ data has to survive that number.
 ## Results 3 — Not an artefact of averaging (Fig. 3)
 
 A pseudobulk variance decomposition can be accused of averaging away the thing it is looking
-for: if a stage-specific state exists in a minority of cells, the sample-level mean may not
-move. We therefore repeated the analysis at the level of the seven oligodendrocyte clusters
+for: a stage-specific state confined to a minority of cells may leave the sample-level mean
+unmoved. We therefore repeated the analysis at the level of the seven oligodendrocyte clusters
 that the resource itself defines, where each cluster is a data-driven state rather than a
 mixture, requiring at least 20 nuclei per sample in each cluster. This is a stronger test of
-the same null: if stage information exists in any state, it should appear in the state that
-carries it.
+the same null, since stage information, if it exists in any state, should appear in the state
+that carries it.
 
 It appears in none. Across the seven clusters the unique stage share ranges from −0.001 to
 −0.106 with a median of −0.019, while the unique donor share stays between 0.51 and 0.64 in
@@ -243,13 +239,12 @@ cluster with a different profile, Oligo_F, has 5,515 nuclei from 13 samples and 
 donor R² of 0.25 and a null 95th percentile of 0.174 — an underpowered cluster, reported
 separately so that it is not read as a counterexample.
 
-A caveat belongs here, because it is the kind of thing a referee will catch. The substate
-statistic is a weighted average over 15 components, so its permutation null is narrow (95th
-percentiles of 0.022–0.030) and it would be wrong to read that narrowness as a claim that the
-design can detect a 2% effect. It cannot: the quantitative floor for this data is the one
-derived from the single-vector pseudobulk test (28.8%). The substate analysis is supporting
-evidence that the null is not an averaging artefact, not an independent measurement of the
-floor.
+The substate statistic itself needs one qualification. It is a weighted average over 15
+components, so its permutation null is narrow (95th percentiles of 0.022–0.030), and that
+narrowness does not mean the design can detect a 2% effect; the quantitative floor for these
+data is the one derived from the single-vector pseudobulk test (28.8%). The substate analysis
+is supporting evidence that the null is not an averaging artefact, not an independent
+measurement of the floor.
 
 The seven clusters are also not seven lineage states. Scoring each cluster against the
 Jäkel panel[6,15] for the six oligodendrocyte states assigns all seven to MOL, with a margin of
@@ -269,17 +264,15 @@ different paper, and a reader who suspects that the informative state was merged
 larger cluster should note that the same suspicion applies to the original resource, which
 resolved seven states and reported stage differences among them.
 
-The composition analysis can be accused of the same averaging problem in reverse, since a
-cell-weighted fraction over-weights samples with many cells. It does not survive the check
-either, in the sense that matters: cell-weighted OPC/COP falls from 4.3% in active lesions to
+A cell-weighted fraction over-weights samples that contribute many cells, and could in
+principle create a gradient that the donor-level analysis does not see. It does not: cell-weighted OPC/COP falls from 4.3% in active lesions to
 3.1% in remyelinating ones, donor-weighted from 4.8% to 3.0%, and the between-donor spread is
 3.1 points (Fig. 3C–D). The two weightings differ by about a point and agree on the shape, so
-there is no weighting choice that turns this into a detectable gradient.
+no weighting choice turns this into a detectable gradient.
 
-Taken together, the substate and composition analyses close the two escape routes from
-Results 2. The null is not produced by mixing states inside a pseudobulk sample, and it is
-not produced by counting cells instead of donors. It is what the stage label does in this
-tissue at this resolution.
+Together, the substate and composition analyses close the two escape routes from Results 2:
+the null is not produced by mixing states inside a pseudobulk sample, nor by counting cells
+instead of donors. It is what the stage label does in this tissue at this resolution.
 
 
 ---
@@ -321,10 +314,9 @@ contrast to compute: donor and stage are completely confounded (Cramér's V = 1.
 is a failure mode that no amount of sequencing depth addresses. A fifth, GSE149326,
 measures lesion area rather than activity in LCM bulk tissue and reaches 30.0%.
 
-Three designs cannot reach 80% power at any effect size, and it is worth being precise
-about what that means. For GSE118257 the five-stage test has 4 residual degrees of
-freedom against 11 samples; the smallest sample R² that could be significant at α = 0.05
-is 86.5%, and the peak power of the design is 0.35. Its lesions-versus-NAWM contrast is
+Three designs cannot reach 80% power at any effect size. For GSE118257 the five-stage test
+has 4 residual degrees of freedom against 11 samples, so the smallest sample R² that could be
+significant at α = 0.05 is 86.5% and the peak power of the design is 0.35. Its lesions-versus-NAWM contrast is
 usable (MDE₈₀ 60.0%), but the five-stage comparison that the resource is usually cited for
 is not. GSE231584 (7 MS samples, 4 donors, four labels), GSE231586 (8 samples from a single
 inferred donor) and GSE277435 (8 lesions against 4 controls) peak at 0.69, 0.61 and 0.62
@@ -428,15 +420,14 @@ compositional difference when one exists.
 
 ## Results 6 — Prediction agrees, and says when it cannot (Fig. 6)
 
-Variance decomposition asks whether stage explains a share of expression. A reader can
-reasonably object that a linear share on 20 components is not the same question as whether
-a stage can be recovered from a sample. We therefore asked the second question as well,
-with a harness that is deliberately label-agnostic: features are the 2,000 highest-variance
-genes of the training fold, the model is multinomial logistic regression, validation is
-GroupKFold blocked by donor so that no donor appears on both sides, and every prediction
-carries a split-conformal set[13,14] at a stated coverage. Point the harness at a label that is
-present in the data and it should recover it; that is how a reader tells a null axis from a
-broken pipeline (Fig. 6A).
+Variance decomposition asks whether stage explains a share of expression, which is not the
+same question as whether a stage can be recovered from a sample, so we asked the second
+question as well with a harness that is deliberately label-agnostic: features are the 2,000
+highest-variance genes of the training fold, the model is multinomial logistic regression,
+validation is GroupKFold blocked by donor so that no donor appears on both sides, and every
+prediction carries a split-conformal set[13,14] at a stated coverage. Pointed at a
+label that is present in the data, the harness should recover it; that is how a reader tells
+a null axis from a broken pipeline (Fig. 6A).
 
 The coarse axes are recovered. Diagnosis (MS versus control) reaches top-1 accuracy 0.946
 against a 0.859 majority baseline, brain bank 0.739 against 0.707, and lesion-versus-control
@@ -501,131 +492,129 @@ which the conformal set is the whole label space. On the public data, the second
 
 ## Discussion
 
-This study set out to integrate public multiple-sclerosis datasets and instead found that
-the axis they are organised around does not survive measurement. Across 335,694 white-matter
-nuclei from 47 donors, lesion stage explains 0.5% of transcriptional variance once donor is
-removed, less than the 0.9% expected from shuffled labels, while donor explains 64.8%. The
-same null holds in seven oligodendrocyte clusters, in the composition of the tissue, and,
-within its lower resolution, in a second cohort. It holds at three different granularities,
-and it is not an artefact of insufficient material: the design that produced it would have
-detected an effect of 28.8% of within-donor variance with 80% power, and a pre-registered
-single contrast would have detected 16.3%.
+This study began as an attempt to integrate public multiple-sclerosis datasets and ended by
+measuring the axis along which those datasets are organised. Across 335,694 white-matter
+nuclei from 47 donors, lesion stage accounted for 0.5% of transcriptional variance once donor
+was removed, less than the 0.9% that shuffled labels produced, whereas donor accounted for
+64.8%. The same null held in seven oligodendrocyte clusters, in the composition of the tissue
+and, within its lower resolution, in a second cohort. It is not a consequence of insufficient
+material: the design that produced it would have detected an effect of 28.8% of within-donor
+variance with 80% power, and a single pre-specified contrast 16.3%.
 
-The temptation is to read this as a statement about biology. It is not. What we have
-measured is a property of a label: given the histological stage names that public resources
-attach to samples, a donor-blocked design cannot recover them from expression. A stage label
-is not a measurement of the tissue; it is a pathologist's summary of a block, attached after
-the fact, at a grain that may be coarser than the biology it is used to index. The results
-say that this summary, as currently produced and shared, carries almost no information about
-which genes a sample expresses. They do not say that lesions do not differ.
-
-Three recommendations follow, in descending order of how much they would change the field.
+These observations indicate a property of the label rather than of the tissue. A stage label
+is not a measurement of what a block contains; it is a pathologist's summary of that block,
+attached after the fact, at a grain that may be coarser than the biology it is used to index.
+The present results indicate that this summary, as currently produced and shared, carries
+almost no information about which genes a sample expresses, and they leave open that lesions
+differ in ways this instrument cannot resolve. The null is thus a statement about resolution,
+not about biology, which is why the recommendations below concern design rather than analysis.
 
 **Report a detection floor, not only a p-value.** A p-value cannot distinguish "there is no
 effect" from "this design had no power", and the literature currently reports the first
-interpretation by default. The floor is computable before data collection, from two columns
-of labels, and it converts every negative result into an upper bound that can be compared
-across studies. Two reporting rules matter. The floor is a population-scale quantity and
-must be named as such; the smallest significant sample R² is a different number with a
-non-zero null expectation (8.9% here) and must not be placed beside it. And a design whose
-power never reaches the target at any effect size should be reported as unable to test the
-question, not as a negative finding — three of the ten designs we examined fall in that
-class.
+interpretation by default. The floor is computable before data collection from two columns of
+labels, and it converts every negative result into an upper bound that can be compared across
+studies. Two reporting conventions matter, however. The floor is a population-scale quantity
+and must be named as such, whereas the smallest significant sample R² is a different number
+with a non-zero null expectation (8.9% here) and must not be placed beside it; and a design
+whose power never reaches the target at any effect size should be reported as unable to test
+the question rather than as a negative finding, as three of the ten designs examined here
+should be.
 
 **Change where the label is attached.** The most striking number in this paper is not the
-28.8% floor of the best-powered activity-axis design. It is the 5.9% floor of a lesion-zone
-resource in the same tissue with 21 fewer MS donors. The two numbers come from the same
-statistic, the same simulation, and nothing but the stage and donor labels. Their difference
-is therefore not a platform effect, not a sample-size effect, and not a pipeline effect: it
-is the difference between comparing blocks across donors and comparing regions within a
-donor's section. Labelling regions inside one section, and pairing each lesion region with a
-NAWM region from the same section, lowers the floor by a factor of 4.9. The practical
-implication is that a study of lesion-stage biology should be designed around within-donor
-contrasts from the outset, because no amount of additional donors buys back a design that
-compares blocks.
+28.8% floor of the best-powered activity-axis design but the 5.9% floor of a lesion-zone
+resource in the same tissue with 21 fewer MS donors. Both come from the same statistic, the
+same simulation and nothing but the stage and donor labels, so their difference is not a
+platform effect, not a sample-size effect and not a pipeline effect; it is the difference
+between comparing blocks across donors and comparing regions within one donor's section.
+Labelling regions inside a single section, and pairing each lesion region with a
+normal-appearing white matter region from the same section, lowers the floor by a factor of
+4.9. A study of lesion biology should therefore be designed around within-donor contrasts from
+the outset, because no number of additional donors buys back a design that compares blocks.
 
-The feasibility constraint is sampling, not technology. In autopsy tissue[18] one section can
-carry paired lesion and NAWM regions from the same donor — all 23 MS donors in the zone
-resource do exactly this — but the block must contain both lesion and adjacent NAWM, and the
-regions must be selected before the section is consumed. For biopsy material, or for cohorts
-that sampled lesion and NAWM from different blocks, a within-section design cannot be
-recovered after the fact; this is one reason the existing resources cannot be rescued by
-reanalysis, and the argument for building the design into the next collection rather than
-into the next pipeline.
+The feasibility constraint is sampling rather than technology. In autopsy tissue[18] one
+section can carry paired lesion and normal-appearing white matter regions from the same donor,
+as all 23 MS donors of the zone resource do, but the block must contain both, and the regions
+must be selected before the section is consumed. For biopsy material, or for cohorts that
+sampled the two from different blocks, a within-section design cannot be recovered afterwards;
+this is one reason the existing resources cannot be rescued by reanalysis, and the argument for
+building the design into the next collection rather than into the next pipeline.
 
-**Every donor should contribute at least two samples.** Among the staged resources we
-catalogued, only one supplies two samples per donor at scale (1.96); across the four that
-report MS donor counts, the median is 5.5, and two expose no donor field at all, which makes
-donor correction impossible rather than merely omitted. A design with one sample per donor
-cannot separate a stage effect from a donor effect, and its detection floor is correspondingly
-larger. This is a reporting requirement as much as a design one: a table of donors and samples
+**Every donor should contribute at least two samples.** Among the staged resources catalogued
+here only one supplies two samples per donor at scale (1.96); across the four that report MS
+donor counts the median is 5.5, and two expose no donor field at all, which makes donor
+correction impossible rather than merely omitted. A design with one sample per donor cannot
+separate a stage effect from a donor effect, and its detection floor is correspondingly larger.
+This is a reporting requirement as much as a design one, since a table of donors and samples
 per donor costs one paragraph and determines whether any stage claim in the paper is
 identifiable.
 
-These recommendations converge on a single change in what a resource paper is for. The
-field's unit of contribution is currently the matrix: accessions, nuclei, clusters. But the
-matrix is not the part that determines what can be asked. The part that determines it is the
-design table — which sample came from which donor, which region, which section, which
-histological label, and how those labels were produced. We therefore release the design
-tables and the tool that consumes them, so that a reader can evaluate a resource before
-downloading it, and so that a new resource can be checked against the same floor.
+The three recommendations converge on a change in what a resource paper is for. The field's
+unit of contribution is currently the matrix — accessions, nuclei, clusters — yet the matrix is
+not the part that determines what can be asked. The part that determines it is the design
+table: which sample came from which donor, which region, which section, which histological
+label, and how those labels were produced. We therefore release the design tables and the tool
+that consumes them, so that a reader can evaluate a resource before downloading it and a new
+resource can be checked against the same floor.
 
 The transfer harness makes the same point from the other side. A classifier trained on one
-cohort and applied to another recovers diagnosis (0.946) and brain bank (0.739) but refuses
-to assign a stage: at 90% coverage its prediction set is the entire label space. When forced
-to choose, it returns the majority class — 15 of 16 target samples were called NAWM, and in
-the reverse direction all 62 were called CIL — which is what a model does when the label
-carries no recoverable ordering. That failure is informative rather than embarrassing: the
-same features identify the cohort of origin with 0.991 accuracy, so the features are not
-impoverished, and the label is. We suggest that any new staged resource report these two
-numbers — cross-cohort accuracy against the majority baseline, and the fraction of samples
-on which the conformal set is the whole label space — because together they distinguish "the
-label transfers" from "the model is guessing".
+cohort and applied to another recovers diagnosis (0.946) and brain bank (0.739) but refuses to
+assign a stage: at 90% coverage its prediction set is the entire label space. When forced to
+choose it returns the majority class — 15 of 16 target samples were called normal-appearing
+white matter, and in the reverse direction all 62 were called chronic inactive — which is what
+a model does when a label carries no recoverable ordering. The failure is informative rather
+than embarrassing, because the same features identify the cohort of origin with 0.991 accuracy:
+the features are not impoverished, the label is. Any new staged resource might report these
+two numbers, cross-cohort accuracy against the majority baseline and the fraction of samples on
+which the conformal set is the whole label space, since together they separate a label that
+transfers from a model that is guessing.
 
 Several limitations bound these conclusions. The transcriptomic variance analyses are white
-matter, and they are 10x 3′; the chromatin and spatial designs we added[10,17] cannot reach
-significance below 47% and 65.8% of sample-level variance respectively, so they cannot
-corroborate the null at the same resolution, only fail to contradict it. The one tissue-level
-signal we observed — a lesion-versus-NAWM difference of 22.5% in Visium, p = 0.089 — rests on
-four control samples three of which are cortex, and is a hypothesis, not a result. The zone
-resource resolves the label to a section, not to a block face: 89.8% of its lesion regions
-share a section with their donor's NAWM, but section-level pairing is weaker than the
-block-level pairing the analysis would ideally use, and 10.2% of lesion regions fall on
-sections that carry no NAWM for that donor. A section carries ROIs from five to seven donors,
-so section is itself a batch. The DCC headers carry no coordinates, so physical adjacency of a
-lesion–NAWM pair is unmeasured here. Two activity-axis resources expose no donor field, so
-their floors are optimistic. The simulation places the effect on a single latent direction,
-which is the least favourable case, so the reported floors are upper bounds. And the
-oligodendrocyte six-state assignment is a cluster-level argmax on a marker panel, not a
-per-cell classification.
+matter and they are 10x 3′, whereas the chromatin and spatial designs we added[10,17]
+cannot reach significance below 47% and 65.8% of sample-level variance respectively, so they
+cannot corroborate the null at the same resolution and only fail to contradict it. The one
+tissue-level signal observed, a lesion-versus-control difference of 22.5% in Visium at
+p = 0.089, rests on four control samples of which three contain cortex, and remains a
+hypothesis. The zone resource resolves the label to a section rather than to a block face:
+89.8% of its lesion regions share a section with their donor's normal-appearing white matter,
+but section-level pairing is weaker than the block-level pairing the analysis would ideally
+use, and 10.2% of lesion regions fall on sections that carry none for that donor. A section
+carries regions from five to seven donors, so section is itself a batch, and the DCC headers
+carry no coordinates, so the physical adjacency of a lesion–normal pair is unmeasured here. Two
+activity-axis resources expose no donor field, so their floors are optimistic, and the
+simulation places the effect on a single latent direction, the least favourable case, so the
+reported floors are upper bounds. The oligodendrocyte six-state assignment is a cluster-level
+argmax on a marker panel rather than a per-cell classification.
 
-None of these limitations moves the central comparison, because the comparison is between
-designs under the same statistic rather than between biological conditions. That is the
-sense in which this is a resource paper: it does not add a dataset to the pile, it calibrates
-the ruler the pile is measured with, and it ships the ruler.
+None of these limitations moves the central comparison, which is between designs under one
+statistic rather than between biological conditions. That is the sense in which this is a
+resource paper: it does not add a dataset to the pile, it calibrates the ruler the pile is
+measured with, and it ships the ruler.
 
 ## Conclusions
 
-The lesion-stage axis is used as a measurement instrument, but it has never been calibrated.
+The lesion-stage axis is used as a measuring instrument, yet it has never been calibrated.
 Across every public resource that annotates lesions per sample, the best-powered activity-axis
-design needs a 28.8% true stage effect to reach 80% power, and the stage effect actually
-observed in that resource is 0.5%. The null is not an artefact of averaging, of composition or
-of the assay: it survives at the substate level, at the donor level, and against a positive
-control that detects a 27-point compositional shift. It is also not a verdict on biology. It
-is a statement about a label that, as currently produced and shared, does not carry a
+design needs a 28.8% true stage effect to reach 80% power, whereas the effect actually observed
+in that resource is 0.5%. The null is not an artefact of averaging, of composition or of the
+assay: it holds at the substate level, at the donor level, and against a positive control that
+detects a 27-point compositional shift. It is nevertheless a statement about a label rather
+than about biology, since the label as currently produced and shared does not carry a
 recoverable ordering.
 
-The way out is design, not more data. A lesion-zone resource in the same tissue, with 21 fewer
-MS donors and a different platform, reaches a floor of 5.9% because its labels vary within a
-donor rather than between donors. That fivefold difference is the paper's central result and
-its practical instruction: attach the label inside the block, pair lesion with adjacent NAWM
-from the same section, and give every donor at least two samples. None of these requires new
-technology; all of them require the design table to be treated as part of the result.
+The way out is design rather than more data. A lesion-zone resource from the same tissue, with
+21 fewer MS donors and a different platform, reaches a floor of 5.9% because its labels vary
+within a donor instead of between donors, and the fivefold difference that follows is the
+paper's central result as well as its practical instruction. Attaching the label inside the
+block, pairing each lesion with normal-appearing white matter from the same section, and giving
+every donor at least two samples require no new technology; they require that the design table
+be treated as part of the result.
 
-We release `stagemde`, the design tables, the label crosswalk and the portal so that the next
-study can compute its own floor before collecting a single sample, and so that a published
-stage claim can be checked against the design that produced it. The ruler is now calibrated;
-the next step is to use it.
+These findings indicate that the resolution of a lesion-stage study is fixed before any
+measurement is made. We release `stagemde`, the design tables, the label crosswalk and the
+portal so that the next study can compute its own floor before collecting a single sample, and
+so that a published stage claim can be checked against the design that produced it. Whether a
+within-section design delivers the gain its floor predicts deserves investigation in the
+samples themselves.
 
 ## Methods
 

@@ -1,4 +1,4 @@
-# Where a lesion label sits sets what a study can see
+# Lesion-zone labels lower the multiple sclerosis detection floor from 29% to 6%
 
 Code, design tables and manuscript source for a measurement audit of the multiple sclerosis
 lesion-stage axis.

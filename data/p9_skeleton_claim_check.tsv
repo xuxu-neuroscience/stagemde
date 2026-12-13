@@ -90,9 +90,9 @@ WM is the best-recovered class	0.8461538461538461	True	OK
 UK bank stage6 top1	0.095	0.095	OK	
 UK bank stage6 below chance	True	True	OK	top1 0.095 vs chance 0.381
 stage6 set size at alpha=0.5	2.24	2.24	OK	
-core version	1.3.0	1.3.0	OK	
-pyproject version matches core	1.3.1	1.3.0	FAIL	
-built wheel present	1	1	OK	manuscript_review.pdf,stagemde-1.3.0-py3-none-any.whl,stagemde_v1.3.0_zenodo.zip,stagemde_v1.3.0_zenodo.zip.sha256
+core version matches pyproject	1.3.1	1.3.1	OK	
+pyproject version is semver	1.3.1	x.y.z	OK	
+built wheel present	1	1	OK	manuscript_review.pdf,stagemde-1.3.1-py3-none-any.whl,stagemde_v1.3.0_zenodo.zip,stagemde_v1.3.0_zenodo.zip.sha256
 bundled design tables (+expected)	13	13	OK	expected.tsv,gse118257_ol_5stage.tsv,gse118257_ol_binary.tsv...
 cross-cohort six: target n	16	16	OK	
 cross-cohort six: top1	0.188	0.188	OK	
