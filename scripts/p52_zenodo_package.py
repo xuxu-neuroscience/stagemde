@@ -53,6 +53,13 @@ def sha256(path):
 
 def main():
     ver = version()
+    dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True)
+    if dirty.stdout.strip() and not os.environ.get("STAGEMDE_ARCHIVE_DIRTY_OK"):
+        print("WARNING: the working tree is dirty, so this archive will not match any commit.")
+        print("         Commit first, or set STAGEMDE_ARCHIVE_DIRTY_OK=1 to build anyway.")
+        print("         Files that differ from HEAD:")
+        for line in dirty.stdout.decode("utf-8", "replace").splitlines()[:10]:
+            print("           " + line)
     files = tracked()
     for extra in EXTRA:
         if os.path.exists(os.path.join(ROOT, extra)):

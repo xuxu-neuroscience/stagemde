@@ -17,6 +17,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 PY = sys.executable
 
+
+def _pkg_version() -> str:
+    """Read the version from pyproject so this test never goes stale on a bump."""
+    with open(os.path.join(ROOT, "pyproject.toml"), encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line.startswith("version") and "=" in line:
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    raise SystemExit("could not read version from pyproject.toml")
+
 TOUCHED = [
     os.path.join(DATA, "submission_info.tsv"),
     os.path.join(DATA, "submission_authors.tsv"),
@@ -37,8 +47,8 @@ acknowledgements\tWe thank the TEST consortium.\trequired
 repository_url\thttps://github.com/example/stagemde\trequired
 archive_doi\t\toptional; DOI of the archived version
 license\tMIT\tcode licence
-package_version\t1.3.0\tmust match pyproject.toml
-"""
+package_version\t{PKG_VERSION}\tmust match pyproject.toml
+""".replace("{PKG_VERSION}", _pkg_version())
 
 AUTH_DUMMY = """author_order\tname\taffiliation_numbers\tcorresponding\temail\torcid\tequal_contribution\tcredit_roles
 1\tAda B. Lovelace\t1\tyes\tada@example.org\t0000-0002-1825-0097\tyes\tconceptualization; formal analysis
@@ -89,7 +99,7 @@ def main():
         checks = {
             "author 1 rendered": "Ada B. Lovelace<sup>1" in ms,
             "author 2 rendered": "Grace Hopper<sup>2" in ms,
-            "corresponding marked": "*Correspondence: ada@example.org" in ms,
+            "corresponding marked": "**Correspondence:** ada@example.org" in ms,
             "equal contribution note": "contributed equally" in ms,
             "affiliations rendered": "Department of Test Neurology" in ms,
             "funding rendered": "TEST-001" in ms,

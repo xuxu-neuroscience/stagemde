@@ -231,8 +231,10 @@ def build_title_block(info, auth):
     lines.append("")
     if marks:
         lines += ["<sup>†</sup>These authors contributed equally to this work.", ""]
-    em = str(auth[corresponding_rows(auth)].iloc[0]["email"]).strip()
-    lines += ["**Corresponding author:** *Correspondence: %s" % em, "", "---", ""]
+    corr_row = auth[corresponding_rows(auth)].iloc[0]
+    em = str(corr_row["email"]).strip()
+    lines += ["**Correspondence:** %s (%s)" % (em, str(corr_row["name"]).strip()),
+              "", "---", ""]
     return "\n".join(lines)
 
 

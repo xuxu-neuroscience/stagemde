@@ -93,11 +93,18 @@ def main():
                        title_block.split("**Running title:**")[1].split("**Authors:**")[0].splitlines()
                        if l.strip())
     authors = " ".join(l.strip() for l in
-                       title_block.split("**Authors:**")[1].split("**Corresponding author:**")[0].splitlines()
+                       title_block.split("**Authors:**")[1].split("**Correspondence:**")[0].splitlines()
                        if l.strip())
     corr = " ".join(l.strip() for l in
-                    title_block.split("**Corresponding author:**")[1].splitlines()
+                    title_block.split("**Correspondence:**")[1].splitlines()
                     if l.strip()).split("---")[0].strip()
+    if "*" in corr:
+        raise SystemExit("title block: stray emphasis marker in the correspondence line: %r" % corr)
+    if authors.endswith("*") or authors.startswith("*"):
+        raise SystemExit("title block: stray emphasis marker at the edge of the author line")
+    if os.environ.get("STAGEMDE_DEBUG_TITLE"):
+        print("DEBUG authors=%r" % authors)
+        print("DEBUG corr=%r" % corr)
     abstract = "## Abstract" + front.split("## Abstract", 1)[1].split("**Keywords:**", 1)[0]
     keywords = "**Keywords:**" + front.split("**Keywords:**", 1)[1].split("## Declarations", 1)[0]
     declarations = "## Declarations" + front.split("## Declarations", 1)[1]
@@ -124,7 +131,7 @@ def main():
         "",
         "**Authors:** " + authors,
         "",
-        "**Corresponding author:** " + corr,
+        "**Correspondence:** " + corr,
         "",
         "---",
         "",

@@ -104,8 +104,10 @@ S["tcr"] = ParagraphStyle("tcr", fontName=BODY, fontSize=6.8, leading=8.2, align
 
 
 def inline(text):
-    """Escape, then the three inline forms this manuscript actually uses."""
+    """Escape, then the inline forms this manuscript actually uses."""
     s = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    s = re.sub(r"&lt;sup&gt;(.+?)&lt;/sup&gt;", r"<super>\1</super>", s)
+    s = re.sub(r"&lt;sub&gt;(.+?)&lt;/sub&gt;", r"<sub>\1</sub>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     s = re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])", r"<i>\1</i>", s)
     s = re.sub(r"`(.+?)`", lambda m: '<font face="%s">%s</font>' % (MONO, m.group(1)), s)
@@ -302,12 +304,18 @@ def build():
 
     story.append(Spacer(1, 8 * mm))
     placeholders = len(re.findall(r"\[[^\]]*to be added[^\]]*\]", text, flags=re.I))
+    if placeholders:
+        box_msg = ("Review copy. %d title-page placeholder(s) are unfilled, so the author list, "
+                   "correspondence and repository line read as square brackets. Supplementary "
+                   "Tables S1-S26 are in additional_file_1.xlsx and are not reproduced here. "
+                   "Figures 1-6 are placed above their legends." % placeholders)
+    else:
+        box_msg = ("Submission-ready copy. Every title-page field is filled from "
+                   "data/submission_info.tsv and the two author tables. Supplementary Tables "
+                   "S1-S26 are in additional_file_1.xlsx and are not reproduced here. "
+                   "Figures 1-6 are placed above their legends.")
     review_box = Table(
-        [[Paragraph("Review copy. %d title-page placeholder(s) are unfilled, so the author list, "
-                    "correspondence and repository line read as square brackets. Supplementary "
-                    "Tables S1-S26 are in additional_file_1.xlsx and are not reproduced here. "
-                    "Figures 1-6 are placed above their legends."
-                    % placeholders, S["review"])]],
+        [[Paragraph(box_msg, S["review"])]],
         colWidths=[PW - 2 * PORT_M])
     review_box.setStyle(TableStyle([
         ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#c9a227")),
