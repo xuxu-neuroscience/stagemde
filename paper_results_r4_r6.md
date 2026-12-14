@@ -9,7 +9,7 @@ hand.
 
 ---
 
-## Results 1 — What the field has to work with (Fig. 1, Table 1)
+## Results 1 — What the field has to work with
 
 Adding datasets cannot answer the question this paper asks, so the first result is a census
 rather than an integration. Starting from 1,126 GEO series that mention multiple sclerosis, we
@@ -69,7 +69,7 @@ whether a stage effect exists but what such an instrument can and cannot see.
 
 ---
 
-## Results 2 — Inside the largest resource, the donor is the transcriptome (Fig. 2)
+## Results 2 — Inside the largest resource, the donor is the transcriptome
 
 The resource that can support the question is the Macnair collection[@macnair], which supplies
 335,694 nuclei from 92 samples, 47 donors, six stages and three brain banks. Because the unit
@@ -140,7 +140,7 @@ that number.
 
 ---
 
-## Results 3 — Not an artefact of averaging (Fig. 3)
+## Results 3 — Not an artefact of averaging
 
 A pseudobulk variance decomposition can be accused of averaging away the thing it is looking
 for, since a stage-specific state confined to a minority of cells may leave the sample-level
@@ -203,7 +203,7 @@ resolution.
 
 ---
 
-## Results 4 — Ten staged resources on one ruler (Fig. 4, Table 1)
+## Results 4 — Ten staged resources on one ruler
 
 Lesion-stage claims are read as though an effect size meant the same thing in every resource,
 and it does not. A design that compares lesions across donors has to absorb donor variance
@@ -295,7 +295,7 @@ Word count: 1,136.*
 
 ---
 
-## Results 5 — Three modalities, three different limits, and a positive control (Fig. 5)
+## Results 5 — Three modalities, three different limits
 
 A transcriptional null can be a property of the assay rather than of the label, so we tested
 the same axis in three further modalities: a chromatin assay of the same axis, a spatial assay
@@ -354,7 +354,7 @@ compositional difference when one exists.
 
 ---
 
-## Results 6 — Prediction agrees, and says when it cannot (Fig. 6)
+## Results 6 — Prediction agrees, and says when it cannot
 
 Variance decomposition asks whether stage explains a share of expression, which is not the same
 question as whether a stage can be recovered from a sample, so we asked the second question as
