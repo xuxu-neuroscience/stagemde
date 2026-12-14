@@ -51,8 +51,12 @@ def main():
                  format(counts["Conclusions"], ","), format(total, ",")))
     d, n = re.subn(r"Word counts \(prose only, excluding the source lines\):.*?manuscript\s+body is [\d,]+ words\.",
                    header, d, flags=re.S)
-    if n != 1:
-        raise SystemExit("draft header not matched (%d)" % n)
+    if n == 0:
+        # The draft header no longer carries numbers: p50 recomputes them from the assembled
+        # manuscript on every build, so there is nothing to sync there.
+        print("draft header carries no counts (p50 owns them); footers still synced")
+    elif n > 1:
+        raise SystemExit("draft header matched %d times" % n)
     blocks = re.split(r"(?=^## Results \d+)", d, flags=re.M)
     for i, b in enumerate(blocks):
         m = re.match(r"## Results (\d+)", b)
