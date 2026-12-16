@@ -2,7 +2,9 @@
 
 **Running title:** Label placement sets the detection floor
 
-**Authors:** Xu Hu<sup>1</sup>, Yanmei Tao<sup>1*</sup> **Affiliations:** 1. Key Laboratory of Developmental Genes and Human Diseases, Ministry of Education, Department of Physiology, School of Medicine, Southeast University, Nanjing 210009, China
+**Authors:** Xu Hu<sup>1</sup>, Yanmei Tao<sup>1*</sup>
+
+**Affiliations:** 1. Key Laboratory of Developmental Genes and Human Diseases, Ministry of Education, Department of Physiology, School of Medicine, Southeast University, Nanjing 210009, China
 
 **Correspondence:** ytao@seu.edu.cn (Yanmei Tao)
 

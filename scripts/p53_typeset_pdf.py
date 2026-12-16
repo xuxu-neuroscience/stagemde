@@ -76,6 +76,8 @@ S = {}
 S["title"] = ParagraphStyle("title", fontName=BODY, fontSize=15.5, leading=19.5,
                             spaceAfter=6, alignment=TA_LEFT)
 S["meta"] = ParagraphStyle("meta", fontName=BODY, fontSize=9.2, leading=12.6, spaceAfter=2)
+S["metap"] = ParagraphStyle("metap", parent=S["meta"], alignment=TA_JUSTIFY, spaceAfter=5.4)
+S["li"] = ParagraphStyle("li", parent=S["meta"], leftIndent=5.0 * mm, firstLineIndent=-5.0 * mm)
 S["h1"] = ParagraphStyle("h1", fontName=BODY + "-B", fontSize=12.2, leading=15.5,
                          spaceBefore=13, spaceAfter=5, keepWithNext=1)
 S["h2"] = ParagraphStyle("h2", fontName=BODY + "-B", fontSize=10.2, leading=13.2,
@@ -266,6 +268,47 @@ class NumberedCanvas(pdfcanvas.Canvas):
         self.setFillColor(colors.black)
 
 
+def front_blocks(src):
+    """Group the hard-wrapped front matter into (kind, payload) blocks.
+
+    Setting one source line per paragraph left the Abstract ragged: every wrapped
+    line was its own left-aligned paragraph, so the right edge jumped and a longer
+    source line wrapped to a stray fragment.  Consecutive source lines are one
+    paragraph and are rejoined here, then justified as a block.
+    """
+    blocks, buf = [], []
+
+    def flush():
+        if buf:
+            blocks.append(("p", " ".join(buf)))
+            del buf[:]
+
+    for raw in src.split("\n"):
+        st = raw.strip()
+        if not st:
+            flush()
+            continue
+        if st == "---":
+            flush()
+            blocks.append(("rule", None))
+            continue
+        if st.startswith("## "):
+            flush()
+            blocks.append(("h1", st[3:].strip()))
+            continue
+        if st.startswith("### "):
+            flush()
+            blocks.append(("h2", st[4:].strip()))
+            continue
+        if re.match(r"^\d+\.\s", st):
+            flush()
+            blocks.append(("li", st))
+            continue
+        buf.append(st)
+    flush()
+    return blocks
+
+
 def build():
     global RUNNING
     text = open(MS, encoding="utf-8").read()
@@ -283,24 +326,20 @@ def build():
     story.append(Spacer(1, 6 * mm))
     story.append(Paragraph(inline(title), S["title"]))
     story.append(Spacer(1, 4 * mm))
-    for line in front.split("\n")[1:]:
-        st = line.strip()
-        if not st or st in ("---",):
-            if not st:
-                continue
+    for kind, payload in front_blocks(front.split("\n", 1)[1]):
+        if kind == "rule":
             story.append(Spacer(1, 3 * mm))
-            continue
-        if st.startswith("## "):
-            story.append(Paragraph(inline(st[3:]), S["h1"]))
-            continue
-        if st.startswith("### "):
-            story.append(Paragraph(inline(st[4:]), S["h2"]))
-            continue
-        if st.startswith("**Keywords:**"):
+        elif kind == "h1":
+            story.append(Paragraph(inline(payload), S["h1"]))
+        elif kind == "h2":
+            story.append(Paragraph(inline(payload), S["h2"]))
+        elif kind == "li":
+            story.append(Paragraph(inline(payload), S["li"]))
+        elif payload.startswith("**Keywords:**"):
             story.append(Spacer(1, 3 * mm))
-            story.append(Paragraph(inline(st), S["meta"]))
-            continue
-        story.append(Paragraph(inline(st), S["meta"]))
+            story.append(Paragraph(inline(payload), S["meta"]))
+        else:
+            story.append(Paragraph(inline(payload), S["metap"]))
 
     story.append(Spacer(1, 8 * mm))
     placeholders = len(re.findall(r"\[[^\]]*to be added[^\]]*\]", text, flags=re.I))

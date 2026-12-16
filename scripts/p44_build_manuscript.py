@@ -92,9 +92,15 @@ def main():
     running = " ".join(l.strip("* ").strip() for l in
                        title_block.split("**Running title:**")[1].split("**Authors:**")[0].splitlines()
                        if l.strip())
-    authors = " ".join(l.strip() for l in
-                       title_block.split("**Authors:**")[1].split("**Correspondence:**")[0].splitlines()
-                       if l.strip())
+    authors_region = title_block.split("**Authors:**", 1)[1].split("**Correspondence:**", 1)[0]
+    # Authors and Affiliations are separate fields on the title page; splitting them here
+    # keeps the affiliation block from being swallowed into the author line.
+    if "**Affiliations:**" in authors_region:
+        authors_part, affil_part = authors_region.split("**Affiliations:**", 1)
+    else:
+        authors_part, affil_part = authors_region, ""
+    authors = " ".join(l.strip() for l in authors_part.splitlines() if l.strip())
+    affil = " ".join(l.strip() for l in affil_part.splitlines() if l.strip())
     corr = " ".join(l.strip() for l in
                     title_block.split("**Correspondence:**")[1].splitlines()
                     if l.strip()).split("---")[0].strip()
@@ -139,6 +145,8 @@ def main():
         "**Running title:** " + running,
         "",
         "**Authors:** " + authors,
+        "",
+        "**Affiliations:** " + affil,
         "",
         "**Correspondence:** " + corr,
         "",
