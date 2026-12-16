@@ -1,5 +1,5 @@
 key	value	note
-title	Lesion-zone labels lower the multiple sclerosis detection floor from 29% to 6%	required
+title	Lesion-zone labels lower the multiple sclerosis detection floor	required
 running_title	Label placement sets the detection floor	required; <= 60 characters
 funding	This work was supported by the Ministry of Science and Technology of the People's Republic of China (2021ZD0201700 to Y.T.) and by the National Natural Science Foundation of China (32170956, 31371075 and 31871030 to Y.T.).	required; grant numbers, or "This work received no specific funding."
 contributions		required; CRediT statement, or leave empty if every author has credit_roles

@@ -1,4 +1,4 @@
-Lesion-zone labels lower the multiple sclerosis detection floor from 29% to 6%
+Lesion-zone labels lower the multiple sclerosis detection floor
 
 Running title: Label placement sets the detection floor
 
@@ -11,8 +11,8 @@ Affiliations
 
 Corresponding author: ytao@seu.edu.cn
 
-Abstract: 237 words (limit 250)
-Main text (Background to Methods): 9447 words
+Abstract: 245 words (limit 250)
+Main text (Background to Methods): 9496 words
 Figures: 6
 Tables: 1
 Additional file: 1 (Supplementary Tables S1-S26)

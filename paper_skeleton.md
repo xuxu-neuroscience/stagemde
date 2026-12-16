@@ -33,14 +33,14 @@ v1 的落点是「分期测不到」。v2 必须往前一步，否则会被读�
 
 | # | 标题 | 判断 |
 |---|---|---|
-| **1** | **Lesion-zone labels lower the multiple sclerosis detection floor from 29% to 6%** | 定稿标题：声明式、81 字符、两个数字都在；旧版（冒号式 152 字符）已废 |
-| 2 | The multiple sclerosis lesion-stage axis has a 29% detection floor | 短、好记，但只讲了否定的一半 |
-| 3 | Donor identity, not lesion stage, dominates the transcriptome of MS white matter | 更抓人，但 donor 主导是别人已说过的 |
+| **1** | **Lesion-zone labels lower the multiple sclerosis detection floor** | 定稿：63 字符、声明式、疾病名在标题里；旧版 78 字符（带 "from 29% to 6%"）已废 |
+| 2 | Lesion-zone labels lower the detection floor from 29% to 6% | 59 字符，两个数字都在，但丢了疾病名，通用刊不适宜 |
+| 3 | The multiple sclerosis lesion-stage axis has a 29% detection floor | 短、好记，但只讲了否定的一半 |
 | 4 | stagemde: a minimum-detectable-effect audit of donor-blocked designs | 只有工具 → 投 Briefings in Bioinformatics |
 
-**推荐 #1 的压缩版**：主标题 `Where a lesion label sits sets what a study can see`，副标题 `a 29% detection floor for MS lesion-stage studies and 6% for lesion-zone studies`。running title：`Label placement sets the detection floor`。
+**running title**：`Label placement sets the detection floor`（39 字符，≤60 上限，未动）。
 
-标题用两位有效数字（29% / 6%），正文用一位小数（28.8% / 5.9%）；两者是同一批数的不同精度，不是冲突。审稿人若要求全文一致，把标题改为 28.8% / 5.9% 即可，不需重算。
+标题不带数字；正文与图用一位小数（28.8% / 5.9%），摘要保留 29% / 6% 的两位有效数字表述（同一批数的不同精度，不是冲突）。审稿人若要求标题带数字，换回本表 #2 即可，其余不动。
 
 理由：审稿人记得住「29% vs 6%」这一对数字，而这对数字本身就是结论、是方法、也是别人的设计要对的标尺。
 

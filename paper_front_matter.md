@@ -4,7 +4,7 @@
 
 ## Title
 
-**Lesion-zone labels lower the multiple sclerosis detection floor from 29% to 6%**
+**Lesion-zone labels lower the multiple sclerosis detection floor**
 
 **Running title:** Label placement sets the detection floor
 
