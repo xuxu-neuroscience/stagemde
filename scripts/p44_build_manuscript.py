@@ -112,6 +112,15 @@ def main():
     background = between("paper_introduction.md", "## Introduction").replace(
         "## Introduction", "## Background", 1)
     results = between("paper_results_r4_r6.md", "## Results 1", "## Notes for integration")
+    # The draft keeps numbered Results sections, because p29 audits them section by section and
+    # p47 keys its counts on them.  The manuscript carries one unnumbered "## Results" with one
+    # "### " subheading per section, which is the journal's convention.  Both substitutions are
+    # asserted so that a renumbered draft cannot silently produce a heading-less Results.
+    results, n_first = re.subn(r"^## Results 1 — ", "## Results\n\n### ", results, count=1, flags=re.M)
+    results, n_rest = re.subn(r"^## Results [2-9] — ", "### ", results, flags=re.M)
+    if n_first != 1 or n_rest != 5:
+        raise SystemExit("results heading transform matched %d + %d (want 1 + 5)"
+                         % (n_first, n_rest))
     discussion = between("paper_discussion.md", "## Discussion")
     conclusions = between("paper_conclusions.md", "## Conclusions")
     methods = between("paper_methods.md", "## Methods")

@@ -30,11 +30,24 @@ def main():
     body = re.sub(r"\[\d+(?:[-,]\d+)*\]", "", body)
     parts = re.split(r"^## (.+)$", body, flags=re.M)
     counts = {}
+    res_counts = []
     for i in range(1, len(parts), 2):
         name = parts[i].strip()
+        block = parts[i + 1]
+        if name == "Results":
+            # The manuscript carries one "## Results" with a "### " subheading per section,
+            # so the six sections are counted inside that block rather than as top headings.
+            subs = re.split(r"^### (.+)$", block, flags=re.M)
+            for k in range(1, len(subs), 2):
+                res_counts.append(wc(re.sub(r"^#+.*$", "", subs[k + 1], flags=re.M)))
+            continue
         key = name if not name.startswith("Results") else name.split(" — ")[0]
-        counts[key] = wc(re.sub(r"^#+.*$", "", parts[i + 1], flags=re.M))
-    results = [counts["Results %d" % i] for i in range(1, 7)]
+        counts[key] = wc(re.sub(r"^#+.*$", "", block, flags=re.M))
+    if len(res_counts) != 6:
+        raise SystemExit("expected 6 Results subsections, found %d" % len(res_counts))
+    for i, v in enumerate(res_counts, 1):
+        counts["Results %d" % i] = v
+    results = res_counts
     total_res = sum(results)
     total = counts["Background"] + total_res + counts["Discussion"] + counts["Conclusions"] + counts["Methods"]
     print(counts, "results total", total_res, "body total", total)

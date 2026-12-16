@@ -2,7 +2,7 @@
 
 - 日期：2026-12-11（**v2.8**；v2.7 补参考文献/Fig3B/ATAC 映射、v2.6 写 Introduction/Methods/Discussion、v2.5 写 Methods/Discussion/cover letter、v2.4 写 Results 1/2/3/5、v2.3 同轮、v2.2 六图、v2 同日、v1 2026-12-10）
 - 状态：**Genome Biology 投稿稿已组装，差 6 项人工元数据**（[manuscript_genome_biology.md](<F:/工作区/Others/resource_recon_20261210/manuscript_genome_biology.md>)）：六图 + Background + Results 六节 + Discussion + Conclusions + Methods + Declarations + 图注 + Table 1 + 20 条参考文献；摘要 **237 词**（三段式，上限 250，余量 13 词）；核对 **168 条主张 168 OK**；逐节数字审计 **517 个 token、0 未溯源**（含 Conclusions）；门户 15 项全过；pytest 12 项全过；百分比十进制四舍五入（**28.8 / 16.3 / 5.9**）；**`reproduce.ps1` 8 步全绿（18 秒）**
-- 正文总量（去掉引文编号后）：Background 685 + Results 4,708 + Discussion 1,258 + Conclusions 286 + Methods 2,261 = **9,198 词**
+- 正文总量（去掉引文编号后）：Background 685 + Results 4,708 + Discussion 1,264 + Conclusions 286 + Methods 2,261 = **9,204 词**
 - 新交付：参考文献 [references.tsv](<F:/工作区/Others/resource_recon_20261210/data/references.tsv>)（20 条，PubMed/arXiv/Crossref 逐条核对）、引文映射 [citation_map.tsv](<F:/工作区/Others/resource_recon_20261210/data/citation_map.tsv>)、Fig 3B marker 热图（[p42](<F:/工作区/Others/resource_recon_20261210/scripts/p42_marker_heatmap.py>)）、ATAC 映射核验（[p43](<F:/工作区/Others/resource_recon_20261210/scripts/p43_atac_map_check.py>)）、投稿检查 [p45](<F:/工作区/Others/resource_recon_20261210/scripts/p45_manuscript_check.py>)
 - v2.8 新增：元数据流水线（[p49](<F:/工作区/Others/resource_recon_20261210/scripts/p49_apply_metadata.py>) + 三张表 + 假作者往返自测）、字数唯一性检查（[p50](<F:/工作区/Others/resource_recon_20261210/scripts/p50_count_probe.py>)）、可发布仓库（`git init`、`.gitignore`、`LICENSE`、`README.md`、`reproduce.ps1`）。本轮修了三个真 bug：**溯源脚注整段泄入正文**（约 170 词、10 处）、**“## Background” 子串匹配到摘要里的 “### Background”**（正文计数虚高 255 词）、**p47 边界正则不容忍换行**（同步静默失败）
 - C5 前提已核，并从「供体内」升级为「切片内」：从 DCC 文件名与 `<Scan_Attributes>`（plate + well）解出 **5 张切片**；**23/23 MS 供体**的病灶与 NAWM ROI 有同切片配对，**106/118 病灶 ROI（89.8%）** 落在与该供体 NAWM 共享的切片上（**20/23** 供体全部如此）；全库 232 ROI / 26 供体，3 个对照仅 NAWM。仍无 X/Y 坐标，所以**相邻性未记录**；且一张切片承载 5–7 个供体，切片本身是必须建模的批次
@@ -179,7 +179,7 @@ v1 的落点是「分期测不到」。v2 必须往前一步，否则会被读�
 
 ---
 
-## 6. 章节结构与字数（9,198 词正文 + 6 图）
+## 6. 章节结构与字数（9,204 词正文 + 6 图）
 
 | 节 | 字数 | 主题句 |
 |---|---|---|
@@ -190,7 +190,7 @@ v1 的落点是「分期测不到」。v2 必须往前一步，否则会被读�
 | Results 4（Fig 4, Table 1） | **1,136（已写）** | 十个设计放到同一把尺子上：活动度轴 28.8% 起，公共 GEO 全部 ≥43%（1 df ≥36%）或不可达；区带轴 5.9%。 |
 | Results 5（Fig 5） | **606（已写）** | 表观层测不了；正对照显示方法看得见 27 个百分点的组成差。 |
 | Results 6（Fig 6） | **869（已写）** | 换一种问法——能不能预测？——结论一致：粗轴（诊断/脑库）能被预测，病灶内的分期不能，跨研究更失败，而弃权率本身就是答案。 |
-| Discussion | **1,258（已写）** | 标签贴在整块组织上，就把供体、脑库、手术批次一起编码进了「分期」；三条建议见下。 |
+| Discussion | **1,264（已写）** | 标签贴在整块组织上，就把供体、脑库、手术批次一起编码进了「分期」；三条建议见下。 |
 | Conclusions | **286（已写）** | 轴从未校准；出路是设计而非更多数据；工具已交付。 |
 | Methods | **2,261（已写）** | 普查两路发现、DCC 切片几何、pseudobulk/方差、MDE 两尺度、组成、迁移、跨队列、软件与审计。 |
 

@@ -1,23 +1,23 @@
 # Discussion — draft
 
-Working draft, English. Target ~1,000 words; three recommendations plus one statement
-about what kind of quantity a stage label is.
+Working draft, English. Target ~1,000 words; three recommendations plus one statement about
+what kind of quantity a stage label is.
 
 ---
 
 ## Discussion
 
 This study began as an attempt to integrate public multiple-sclerosis datasets and ended by
-measuring the axis along which those datasets are organised. Across 335,694 white-matter
-nuclei from 47 donors, lesion stage accounted for 0.5% of transcriptional variance once donor
-was removed, less than the 0.9% that shuffled labels produced, whereas donor accounted for
-64.8%. The same null held in seven oligodendrocyte clusters, in the composition of the tissue
-and, within its lower resolution, in a second cohort. It is not a consequence of insufficient
+measuring the axis along which those datasets are organised. Across 335,694 white-matter nuclei
+from 47 donors, lesion stage accounted for 0.5% of transcriptional variance once donor was
+removed, less than the 0.9% that shuffled labels produced, whereas donor accounted for 64.8%;
+the same null held in seven oligodendrocyte clusters, in the composition of the tissue and,
+within its lower resolution, in a second cohort. Nor is it a consequence of insufficient
 material: the design that produced it would have detected an effect of 28.8% of within-donor
 variance with 80% power, and a single pre-specified contrast 16.3%.
 
-These observations indicate a property of the label rather than of the tissue. A stage label
-is not a measurement of what a block contains; it is a pathologist's summary of that block,
+These observations indicate a property of the label rather than of the tissue. A stage label is
+not a measurement of what a block contains; it is a pathologist's summary of that block,
 attached after the fact, at a grain that may be coarser than the biology it is used to index.
 The present results indicate that this summary, as currently produced and shared, carries
 almost no information about which genes a sample expresses, and they leave open that lesions
@@ -25,7 +25,7 @@ differ in ways this instrument cannot resolve. The null is thus a statement abou
 not about biology, which is why the recommendations below concern design rather than analysis.
 
 **Report a detection floor, not only a p-value.** A p-value cannot distinguish "there is no
-effect" from "this design had no power", and the literature currently reports the first
+effect" from "this design had no power", whereas the literature currently reports the first
 interpretation by default. The floor is computable before data collection from two columns of
 labels, and it converts every negative result into an upper bound that can be compared across
 studies. Two reporting conventions matter, however. The floor is a population-scale quantity
@@ -35,16 +35,16 @@ whose power never reaches the target at any effect size should be reported as un
 the question rather than as a negative finding, as three of the ten designs examined here
 should be.
 
-**Change where the label is attached.** The most striking number in this paper is not the
-28.8% floor of the best-powered activity-axis design but the 5.9% floor of a lesion-zone
-resource in the same tissue with 21 fewer MS donors. Both come from the same statistic, the
-same simulation and nothing but the stage and donor labels, so their difference is not a
-platform effect, not a sample-size effect and not a pipeline effect; it is the difference
-between comparing blocks across donors and comparing regions within one donor's section.
-Labelling regions inside a single section, and pairing each lesion region with a
-normal-appearing white matter region from the same section, lowers the floor by a factor of
-4.9. A study of lesion biology should therefore be designed around within-donor contrasts from
-the outset, because no number of additional donors buys back a design that compares blocks.
+**Change where the label is attached.** The most striking number in this paper is not the 28.8%
+floor of the best-powered activity-axis design but the 5.9% floor of a lesion-zone resource in
+the same tissue with 21 fewer MS donors. Both come from the same statistic, the same simulation
+and nothing but the stage and donor labels, so their difference is not a platform effect, not a
+sample-size effect and not a pipeline effect; it is the difference between comparing blocks
+across donors and comparing regions within one donor's section. Labelling regions inside a
+single section, and pairing each lesion region with a normal-appearing white matter region from
+the same section, lowers the floor by a factor of 4.9. A study of lesion biology should
+therefore be designed around within-donor contrasts from the outset, because no number of
+additional donors buys back a design that compares blocks.
 
 The feasibility constraint is sampling rather than technology. In autopsy tissue[@dutta] one
 section can carry paired lesion and normal-appearing white matter regions from the same donor,
@@ -64,24 +64,24 @@ per donor costs one paragraph and determines whether any stage claim in the pape
 identifiable.
 
 The three recommendations converge on a change in what a resource paper is for. The field's
-unit of contribution is currently the matrix — accessions, nuclei, clusters — yet the matrix is
-not the part that determines what can be asked. The part that determines it is the design
-table: which sample came from which donor, which region, which section, which histological
-label, and how those labels were produced. We therefore release the design tables and the tool
-that consumes them, so that a reader can evaluate a resource before downloading it and a new
-resource can be checked against the same floor.
+unit of contribution is currently the matrix, meaning accessions, nuclei and clusters, yet the
+matrix is not the part that determines what can be asked; the part that determines it is the
+design table, namely which sample came from which donor, which region, which section, which
+histological label, and how those labels were produced. We therefore release the design tables
+and the tool that consumes them, so that a reader can evaluate a resource before downloading it
+and a new resource can be checked against the same floor.
 
 The transfer harness makes the same point from the other side. A classifier trained on one
 cohort and applied to another recovers diagnosis (0.946) and brain bank (0.739) but refuses to
-assign a stage: at 90% coverage its prediction set is the entire label space. When forced to
-choose it returns the majority class — 15 of 16 target samples were called normal-appearing
-white matter, and in the reverse direction all 62 were called chronic inactive — which is what
-a model does when a label carries no recoverable ordering. The failure is informative rather
-than embarrassing, because the same features identify the cohort of origin with 0.991 accuracy:
-the features are not impoverished, the label is. Any new staged resource might report these
-two numbers, cross-cohort accuracy against the majority baseline and the fraction of samples on
-which the conformal set is the whole label space, since together they separate a label that
-transfers from a model that is guessing.
+assign a stage, since at 90% coverage its prediction set is the entire label space; when forced
+to choose it returns the majority class, 15 of 16 target samples being called normal-appearing
+white matter and all 62 in the reverse direction being called chronic inactive, which is what a
+model does when a label carries no recoverable ordering. The failure is informative rather than
+embarrassing, because the same features identify the cohort of origin with 0.991 accuracy: the
+features are not impoverished, whereas the label is. Any new staged resource should therefore
+report these two numbers, cross-cohort accuracy against the majority baseline and the fraction
+of samples on which the conformal set is the whole label space, since together they separate a
+label that transfers from a model that is guessing.
 
 Several limitations bound these conclusions. The transcriptomic variance analyses are white
 matter and they are 10x 3′, whereas the chromatin and spatial designs we added[@elkjaer;@lerma]

@@ -36,8 +36,15 @@ def main():
     per = {}
     for i in range(1, len(parts), 2):
         name = parts[i].strip()
+        block = parts[i + 1]
+        if name == "Results":
+            # One "## Results" heading with six "### " subsections in the manuscript.
+            subs = re.split(r"^### (.+)$", block, flags=re.M)
+            for k in range(1, len(subs), 2):
+                per["Results %d" % (k // 2 + 1)] = wc(HEAD.sub("", subs[k + 1]))
+            continue
         key = name if not name.startswith("Results") else name.split(" — ")[0]
-        per[key] = wc(HEAD.sub("", parts[i + 1]))
+        per[key] = wc(HEAD.sub("", block))
     sections = sum(per.values())
 
     naive = t.split("## Background", 1)[1].split("## Declarations", 1)[0]
